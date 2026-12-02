@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A0E13">
-<title>יומן מגבש</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%22512%22%20height%3D%22512%22%20style%3D%22color%3A%23FFB547%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%230F0C08%22/%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M8%2019V12a4%204%200%200%201%204-4h7M45%208h7a4%204%200%200%201%204%204v7M56%2045v7a4%204%200%200%201-4%204h-7M19%2056h-7a4%204%200%200%201-4-4v-7%22/%3E%3Cg%20fill%3D%22currentColor%22%3E%3Crect%20x%3D%2217%22%20y%3D%2233%22%20width%3D%229.5%22%20height%3D%2214%22%20rx%3D%221.6%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2227.25%22%20y%3D%2222%22%20width%3D%229.5%22%20height%3D%2225%22%20rx%3D%221.6%22/%3E%3Crect%20x%3D%2237.5%22%20y%3D%2238%22%20width%3D%229.5%22%20height%3D%229%22%20rx%3D%221.6%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M32%2012.2l1.55%203.15%203.45.5-2.5%202.45.6%203.45L32%2020.1l-3.1%201.65.6-3.45-2.5-2.45%203.45-.5z%22/%3E%3C/g%3E%3C/svg%3E%0A">
+<meta name="theme-color" content="#070707">
+<title>גיבוש – הכנה לצבא וכושר קרבי</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-40%20-80%20530%20490%22%3E%3Crect%20x%3D%22-40%22%20y%3D%22-80%22%20width%3D%22530%22%20height%3D%22490%22%20rx%3D%2290%22%20fill%3D%22%23070707%22/%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2210%22%3E%3Cpath%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20d%3D%22M104%2022H430L348%20110H302V78H168L114%20126L194%20254L158%20300L22%20126Z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20d%3D%22M178%20133H334L312%20179H146Z%22/%3E%3Cpath%20fill%3D%22%237CB822%22%20stroke%3D%22%237CB822%22%20d%3D%22M241%20199H310L237%20300H168Z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -910,6 +910,24 @@ body:has(nav.htabs:not([hidden])) .hpub{bottom:calc(72px + env(safe-area-inset-b
 .cobintro{border-inline-start:4px solid var(--acc)}.cobintro p{color:var(--mut);line-height:1.55;margin:6px 0 0}
 .cobskip{padding-top:0}.cobskip .obl{margin-top:4px}
 textarea{width:100%;box-sizing:border-box}
+/* brand: גיבוש – black, white, green */
+:root,body[data-prog],body[data-prog=""],body[data-prog=y],body[data-prog=m],body[data-prog=s]{--acc:#7CB822;--accd:#081203;--bg:#070707;--bg2:#0C0D0B;--pan:#131411;--pan2:#1A1C18;--line:#262922;--line2:#373B32;--tx:#F5F7F2;--mut:#A0A698;--bad:#FF6B5E;--brand:#7CB822}
+.mark{color:var(--tx)}.gmark{display:block}.gmark .gm-g{fill:var(--brand);stroke:var(--brand)}
+.bw{font-weight:900;letter-spacing:-.01em;display:inline-block;transform:skewX(-9deg);color:var(--tx)}
+.top .in>div>b.bw,.top .in>div>.bw{font-size:21px;line-height:1.1}
+.brandlock{display:flex;align-items:center;gap:14px;justify-content:center}
+.brandlock .blm{color:var(--tx);padding-inline-end:14px;border-inline-end:2px solid color-mix(in srgb,var(--tx) 35%,transparent)}
+.brandlock .blm .gmark{width:84px;height:62px}
+.brandlock h1.bw{font-size:54px;margin:0;line-height:1}
+.btag{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13.5px;letter-spacing:.06em;margin-top:6px}
+.btag::before,.btag::after{content:"";width:14px;height:2px;background:var(--brand);border-radius:2px}
+.brandhero{padding:48px 0 28px;display:flex;justify-content:center}
+.brandhero .brandlock{direction:ltr}.brandhero .bltx{direction:rtl;text-align:right}
+.brandhero .blm{padding:0 0 0 16px;border:0;border-left:2px solid color-mix(in srgb,var(--tx) 40%,transparent);order:2}
+.brandhero .bltx{order:1;padding-right:2px}
+.brandhero .blm .gmark{width:78px;height:58px}
+.brandhero h1.bw{font-size:58px}
+.btag{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -1096,7 +1114,7 @@ const fullTxt=()=>S.manual!==null?S.manual:autoTxt();
 const ICON={setup:'<path d="M4 6h16M4 12h10M4 18h16"/><circle cx="17" cy="12" r="2.5"/>',run:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h2M14 9h2M8 15h2M14 15h2"/>',sum:'<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/>',stats:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 3 3 6"/>'};
 function vTop(){
  const sub=[S.prog&&PROG[S.prog]?PROG[S.prog].n+(curTrain()?' · '+curTrain().n:''):'',S.date,S.group.trim()?'קבוצה של '+S.group.trim():''].filter(Boolean).map(esc).join(' · ');
- let h=`<div class="top"><div class="in"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="36" height="36"><path fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M8 19V12a4 4 0 0 1 4-4h7M45 8h7a4 4 0 0 1 4 4v7M56 45v7a4 4 0 0 1-4 4h-7M19 56h-7a4 4 0 0 1-4-4v-7"/><g fill="currentColor"><rect x="17" y="33" width="9.5" height="14" rx="1.6" opacity=".55"/><rect x="27.25" y="22" width="9.5" height="25" rx="1.6"/><rect x="37.5" y="38" width="9.5" height="9" rx="1.6" opacity=".55"/><path d="M32 12.2l1.55 3.15 3.45.5-2.5 2.45.6 3.45L32 20.1l-3.1 1.65.6-3.45-2.5-2.45 3.45-.5z"/></g></svg></span><div><b>יומן מגבש</b><small>${sub}</small></div><div class="cnt"><b>${activeN().length}/${S.n}</b><small>פעילים</small></div><button class="hback" data-a="h-open" aria-label="חזרה למרכז השליטה">${changes().length?'<i class="hdot"></i>':''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>${S.view==='run'?'':'מרכז השליטה'}</button></div></div>`;
+ let h=`<div class="top"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span><div><b><span class="bw">גיבוש</span></b><small>${sub}</small></div><div class="cnt"><b>${activeN().length}/${S.n}</b><small>פעילים</small></div><button class="hback" data-a="h-open" aria-label="חזרה למרכז השליטה">${changes().length?'<i class="hdot"></i>':''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>${S.view==='run'?'':'מרכז השליטה'}</button></div></div>`;
  if(S.view==='run'&&S.acts.length)h+=`<div class="strip"><div class="in">${S.acts.map((a,i)=>`<button class="${i===S.cur&&!S.picking?'cur':''} ${a.done?'done':''}" data-a="act" data-i="${i}">${i+1}. ${esc(short(a.name))}</button>`).join('')}<button class="${S.picking?'cur':''} addb" data-a="addnew" aria-label="הוסף אקט">+ אקט</button></div></div>`;
  return h;
 }
@@ -2050,7 +2068,7 @@ const TU={open:null,ob:null,form:null,edit:null,imp:null,grp:null,gcode:'',err:'
 /* icons */
 const SWAP='<path d="M7 7h13l-3.5-3.5M17 17H4l3.5 3.5"/>';
 const GEAR='<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>';
-const MARKSVG='<svg viewBox="0 0 64 64" width="36" height="36"><path fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M8 19V12a4 4 0 0 1 4-4h7M45 8h7a4 4 0 0 1 4 4v7M56 45v7a4 4 0 0 1-4 4h-7M19 56h-7a4 4 0 0 1-4-4v-7"/><g fill="currentColor"><rect x="17" y="33" width="9.5" height="14" rx="1.6" opacity=".55"/><rect x="27.25" y="22" width="9.5" height="25" rx="1.6"/><rect x="37.5" y="38" width="9.5" height="9" rx="1.6" opacity=".55"/><path d="M32 12.2l1.55 3.15 3.45.5-2.5 2.45.6 3.45L32 20.1l-3.1 1.65.6-3.45-2.5-2.45 3.45-.5z"/></g></svg>';
+const MARKSVG='<svg viewBox="0 0 450 330" width="46" height="34" class="gmark"><g stroke-linejoin="round" stroke-width="10"><path fill="currentColor" stroke="currentColor" d="M104 22H430L348 110H302V78H168L114 126L194 254L158 300L22 126Z"/><path fill="currentColor" stroke="currentColor" d="M178 133H334L312 179H146Z"/><path class="gm-g" d="M241 199H310L237 300H168Z"/></g></svg>';
 const TICON={thome:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',tlist:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',tprog:'<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 3 5-6"/>',tlog:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4"/>'};
 const RICON={coach:'<rect x="5.5" y="4" width="13" height="17" rx="2.2"/><path d="M9 4V2.8h6V4M9 10h6M9 14h6M9 18h3"/>',trainee:'<circle cx="14" cy="4.6" r="2"/><path d="M6.5 12.5l3.2-3.6 4.1.9 2.7 3.2M10.6 9.4l-1.8 5 3.6 2.4V21M8.8 14.4L6 21"/>'};
 const EMPTYSVG='<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" class="tes"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12"/><circle cx="32" cy="32" r="3" class="f"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8"/></svg>';
@@ -2147,7 +2165,7 @@ function kindOf(i){const t=TPL[i];if(!t)return 'place';if(t.k==='march')return '
 
 /* ---------- top bar, tabs ---------- */
 function tTop(ob){const sub=[T.name,T.prog?PROG[T.prog].n:''].filter(Boolean).map(esc).join(' · ')||'מצב חניך';
- return `<div class="top"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span><div><b>יומן מגבש</b><small>${sub}</small></div>
+ return `<div class="top"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span><div><b class="bw">גיבוש</b><small>${sub}</small></div>
  <span class="tra">${ob?'':`<button class="rsw ${T.view==='tset'?'on':''}" data-a="t-go" data-v="tset" aria-label="הגדרות ונתונים"><svg viewBox="0 0 24 24" aria-hidden="true">${GEAR}</svg></button>`}<button class="rsw" data-a="t-rsw" aria-label="החלף תפקיד"><svg viewBox="0 0 24 24" aria-hidden="true">${SWAP}</svg></button></span></div></div>`}
 function tTabs(){const c=mainCoach(),tb=c&&c.ui.tabs||{},grp={tlist:['tlist','tdetail','tprog'],tlearn:['tlearn','tart','tguide'],thome:['thome','tposts','tsched','tsess']};
  return [['thome','בית'],['tplan','תוכנית'],['tlearn','ללמוד'],['tlist','תוצאות'],['tlog','יומן']].filter(([v])=>tb[v]!==false).map(([v,l])=>{const c2=(grp[v]||[v]).includes(T.view);const ic=TICON[v]||TICON2[v];
@@ -2158,7 +2176,7 @@ const TICON2={tplan:'<path d="M5 4h14v16H5z"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5
 /* ---------- role screen ---------- */
 function vRole(){
  const R=[['coach','מאמן','רושם אימונים, מסכם ושולח לקבוצה'],['trainee','חניך','רואה את האימונים שלי, את ההתקדמות והמשוב']];
- return `<div class="wrap"><div class="hero">${HERO}<div class="ah"><h1>יומן מגבש</h1></div></div>
+ return `<div class="wrap"><div class="brandhero"><div class="brandlock"><div class="bltx"><h1 class="bw">גיבוש</h1><small class="btag">הכנה לצבא וכושר קרבי</small></div><span class="blm" aria-hidden="true">${MARKSVG}</span></div></div>
  <p class="rq">מי אתה?</p>
  <div class="rpick" role="radiogroup" aria-label="בחירת תפקיד">${R.map(([k,t,d],x)=>`<button class="mode rp ${ROLE.r===k?'on':''}" role="radio" aria-checked="${ROLE.r===k}" data-a="t-setrole" data-r="${k}" style="--d:${120+x*110}ms"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true">${RICON[k]}</svg></span><span><b>${t}</b><span>${d}</span></span><span class="ck" aria-hidden="true"></span></button>`).join('')}</div>
  ${ROLE.r?`<button class="g back rbk" data-a="t-rback">ביטול, חזרה למצב ${ROLE.r==='coach'?'מאמן':'חניך'}</button>`:''}
@@ -4148,7 +4166,7 @@ function cobSignupRender(){const top=$('#top'),app=$('#app'),tabs=$('#tabs');$('
  const o=cobState();let h=hCob().replace(/<button class="g s back" data-a="h-cobx">[^<]*<\/button>/,'');
  if(o.step===1)h=h.replace(/<h1>עליך<\/h1>/,'<h1>הרשמה כמאמן</h1>').replace('<div class="card obq">',`<div class="card cobintro"><b>שתי דקות, ואז הכול מוכן</b><p>הפרטים שלך, הקבוצות וימי האימון, ואיך התוכנית של החניכים מתנהגת. אחרי ההרשמה אפשר לרשום אימונים, לשלוח הודעות ולעקוב אחרי כל חניך.</p></div><div class="card obq">`)
   +`<div class="wrap cobskip"><button class="g obl" data-a="h-coblater">רק לרשום אימון עכשיו, אירשם אחר כך</button><button class="g obl" data-a="t-rsw">אני לא מאמן, חזרה למסך הפתיחה</button></div>`;
- top.innerHTML=`<div class="top htop"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span><div class="htt"><b>יומן מגבש</b><small>הרשמה כמאמן</small></div></div></div>`;app.innerHTML=h;renderSheet()}
+ top.innerHTML=`<div class="top htop"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span><div class="htt"><b class="bw">גיבוש</b><small>הרשמה כמאמן</small></div></div></div>`;app.innerHTML=h;renderSheet()}
 
 const _hRenderUI=hRender;
 hRender=function(){const tabs=$('#tabs');
@@ -4199,6 +4217,9 @@ tSet=function(){const h=_tSetUI().replace('<h1>הגדרות ונתונים</h1>'
  <div class="card mesec"><button class="g mebtn" data-a="t-rsw">מעבר למצב מאמן / יציאה למסך הפתיחה</button><p class="hint">יציאה לא מוחקת כלום. הנתונים שלך נשארים בטלפון ואפשר לחזור בכל רגע.</p></div>`;
  const i=h.indexOf('</div>',h.indexOf('class="ah"'));return i>0?h.slice(0,i+6)+card+h.slice(i+6):card+h};
 
+/* brand colour for the colour wave and charts */
+try{PCOL.y=PCOL.m=PCOL.s='#7CB822'}catch(e){}
+
 const $$=s=>[...document.querySelectorAll(s)];
 /* ---------- full backup to a file, restore with merge/replace, undo, weekly reminder ---------- */
 const KBAK='gibush-bak-v1',KPRE='gibush-prerestore-v1';
@@ -4220,15 +4241,15 @@ async function backupNow(){const r=bRole(),data={};BKEYS[r].forEach(k=>{const v=
  const str=JSON.stringify({v:1,k:'backup',app:'gibush',role:r,at:Date.now(),data}),blob=await gz(str),gzOk=blob.type!=='application/json';
  const name=`יומן-מגבש-גיבוי-${r==='coach'?'מאמן':'חניך'}-${new Date().toISOString().slice(0,10)}.${gzOk?'gibush':'json'}`;
  BAK[r]={at:Date.now(),sig:bSig(r)};bakSave();$$('.bakup').forEach(x=>x.remove());
- try{const f=new File([blob],name,{type:gzOk?'application/octet-stream':'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'גיבוי יומן מגבש'});toast('הגיבוי נשמר');render();return}}catch(e){if(e&&e.name==='AbortError'){render();return}}
+ try{const f=new File([blob],name,{type:gzOk?'application/octet-stream':'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'גיבוי גיבוש'});toast('הגיבוי נשמר');render();return}}catch(e){if(e&&e.name==='AbortError'){render();return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('קובץ הגיבוי ירד לטלפון');render()}
 
 /* restore */
 const BTEST={[K]:v=>isObj(v),[KH]:v=>Array.isArray(v),[KHUB]:v=>isObj(v),[KROS]:v=>isObj(v)&&Array.isArray(v.people||[]),[KARCH]:v=>Array.isArray(v),[KT]:v=>isObj(v)&&Array.isArray(v.items||[]),[KFEED]:v=>isObj(v)};
-function bParse(txt){let j;try{j=JSON.parse(txt)}catch(e){return {err:'זה לא קובץ גיבוי של יומן מגבש.'}}
+function bParse(txt){let j;try{j=JSON.parse(txt)}catch(e){return {err:'זה לא קובץ גיבוי של גיבוש.'}}
  if(isObj(j)&&j.app==='gibush-coach-backup')return {legacy:'coach',j};
  if(isObj(j)&&(j.app==='gibush-trainee'||Array.isArray((j.data||{}).items)))return {legacy:'trainee',j};
- if(!isObj(j)||j.app!=='gibush'||j.k!=='backup'||!isObj(j.data)||!BKEYS[j.role])return {err:'זה לא קובץ גיבוי של יומן מגבש.'};
+ if(!isObj(j)||j.app!=='gibush'||j.k!=='backup'||!isObj(j.data)||!BKEYS[j.role])return {err:'זה לא קובץ גיבוי של גיבוש.'};
  const data={};for(const k of BKEYS[j.role]){if(j.data[k]==null)continue;if(typeof j.data[k]!=='string'||j.data[k].length>2e7)return {err:'הקובץ פגום.'};let v;try{v=JSON.parse(j.data[k])}catch(e){return {err:'הקובץ פגום.'}}if(!BTEST[k](v))return {err:'הקובץ פגום.'};data[k]=v}
  return {role:j.role,at:+j.at||0,data}}
 function bSummary(b){const d=b.data;if(b.role==='coach'){const hasCur=d[K]&&Array.isArray(d[K].acts)&&d[K].acts.some(a=>(a.rounds||[]).some(r=>(r.nums||[]).length)),n=(d[KH]||[]).length+(d[KARCH]||[]).length+(hasCur?1:0);
