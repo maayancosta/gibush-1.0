@@ -878,6 +878,16 @@ button:disabled{opacity:.45;pointer-events:none}
 .wsc small{display:block;color:var(--mut);margin-top:4px;line-height:1.5}.wsc.pain{border-inline-start:4px solid var(--bad)}
 @media (max-width:370px){.wd i{width:30px;height:30px;font-size:14px}.wd small{font-size:10.5px}.painw{grid-template-columns:72px 1fr}.bodyfig{width:72px}}
 @media (prefers-reduced-motion:reduce){.wd,.wd i{transition:none}}
+/* sliders */
+.obqq{margin-top:16px}.obqq:first-child{margin-top:0}
+.obs{margin-top:6px;padding:10px 12px 6px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.obs.unset .obv{color:var(--mut);font-weight:600}
+.obsh{align-items:baseline;gap:8px;min-height:28px}.obv{font-size:20px;font-weight:800;flex:1}.obv bdi{direction:ltr;unicode-bidi:isolate}
+.obvl{font-size:13px;color:var(--acc);font-weight:700;white-space:nowrap}
+.obr{margin:4px 0 0}.obs.unset .obr{opacity:.55}
+.obunk{margin:2px 0 4px;min-height:40px}.obunk.on{border-color:var(--acc);color:var(--acc)}
+.cgdk{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.cgdk b{font-size:14px}.cgdk .obch{margin:6px 0 0}.cgdk .obch button{min-height:40px;font-size:14px;padding:4px 10px}
+.tob .ack.on b,.wpend .ack.on b{text-decoration:none}
 </style>
 </head>
 <body>
@@ -3399,24 +3409,28 @@ const aAvg=L=>L.length?L.reduce((x,y)=>x+y,0)/L.length:null;
 const aClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* dose at level 1..4 (continuous, so +10% is a real small step) */
-const LV=(r,l)=>{const s=r[2]||1,v=r[0]+(r[1]-r[0])*(aClamp(l,1,4)-1)/3;return Math.max(s===1?0:s,Math.round(v/s)*s)};
+const LV=(r,l)=>{const s=r[2]||1,v=r[0]+(r[1]-r[0])*(aClamp(l,1,4.5)-1)/3;return Math.max(s===1?0:s,Math.round(v/s)*s)};
 function blockLines(b,l,has){return b.lines.filter(x=>!x.if||has.has(x.if)).map(x=>x.t.replace(/\{(\w)\}/g,(m,k)=>x.r&&x.r[k]?LV(x.r[k],l):m))}
 
 /* ---------- level from the answers: each answer 1..4, averaged ---------- */
 const LVMAP={trained:{'<1m':1,'1-3m':2,'3-6m':3,'6m+':4},run3:{'18+':1,'15-18':2,'13-15':3,'<13':4},pull:{'0':1,'1-4':2,'5-9':3,'10+':4},push:{'<15':1,'15-29':2,'30-49':3,'50+':4},swim:{'no':1,'200':2,'500':3,'1000':4}};
-function lvlCap(p){p=p||{};return p.age==='u16'?2.5:p.trained==='<1m'?3:4}
-function levelOf(p){p=p||{};const s=Object.keys(LVMAP).filter(k=>k!=='swim'||p.prog==='s').map(k=>LVMAP[k][p[k]]).filter(Boolean);
- let l=s.length?Math.round(aAvg(s)*2)/2:1;if(p.trained==='<1m')l=Math.min(l,2);if(!p.trained)l=Math.min(l,1.5);if(p.age==='u16')l=Math.min(l,2);return aClamp(l,1,lvlCap(p))}
-const LVLN=l=>l<1.75?'מתחיל':l<2.75?'בינוני':l<3.5?'מתקדם':'מתקדם מאוד';
+function lvlCap(p){p=p||{};return p.age==='u16'?2.5:p.trained==='<1m'?3:4.5}
+/* numbers from the sliders: each one turned into a 1..4 score (continuous) */
+const SCORE={run3:v=>aClamp(1+(1140-v)/140,1,4.5),pull:v=>aClamp(1+v/5,1,4.5),push:v=>aClamp(1+v/20,1,4.5),sit:v=>aClamp(1+v/27,1,4.5),swim:v=>aClamp(1+v/500,1,4.5)};
+function scoreOf(p,k){const v=p[k];if(v===''||v==null)return null;if(typeof v==='number'&&SCORE[k])return SCORE[k](v);return LVMAP[k]&&LVMAP[k][v]||null}
+function levelOf(p,base){p=p||{};const s=['trained','run3','pull','push','sit','swim'].filter(k=>k!=='swim'||p.prog==='s').map(k=>scoreOf(p,k)).filter(v=>v!=null);
+ const tests=s.length-(scoreOf(p,'trained')!=null?1:0);if(!tests&&base)s.push(aClamp(+base,1,4));
+ let l=s.length?Math.round(aAvg(s)*10)/10:1;if(p.trained==='<1m')l=Math.min(l,2);if(!p.trained)l=Math.min(l,1.5);if(p.age==='u16')l=Math.min(l,2);return aClamp(l,1,lvlCap(p))}
+const LVLN=l=>l<1.75?'מתחיל':l<2.75?'בינוני':l<3.5?'מתקדם':l<4.2?'מתקדם מאוד':'עילית';
 
 /* ---------- skeleton: which day is group / solo / rest, and hard / easy ---------- */
 function weekSkeleton(p,grp,cfg,lvl){p=p||{};cfg=cfg||{};const days=DAYL.map((_,d)=>({d,type:'rest',kind:'rest'}));
  (grp||[]).forEach(g=>{const x=days[+g.d];if(!x)return;x.type='group';x.kind=g.kind==='easy'?'easy':'hard';x.g=g});
- const lim=cfg.maxSolo!=null&&cfg.maxSolo!==''?+cfg.maxSolo:5,want=aClamp(Math.min(+p.soloDays||0,lim),0,6);
- for(let i=0;i<want;i++){const F=days.filter(x=>x.type==='rest');if(F.length<=1)break;
+ const lim=cfg.maxSolo!=null&&cfg.maxSolo!==''?+cfg.maxSolo:5,want=aClamp(Math.min(+p.soloDays||0,lim),0,6),rmin=aClamp(+cfg.restMin||1,1,3),free=(p.freeDays||[]).length?new Set(p.freeDays.map(Number)):null;
+ for(let i=0;i<want;i++){const R=days.filter(x=>x.type==='rest');if(R.length<=rmin)break;const F=free&&R.some(x=>free.has(x.d))?R.filter(x=>free.has(x.d)):R;
   const busy=days.filter(x=>x.type!=='rest').map(x=>x.d),dist=d=>busy.length?Math.min(...busy.map(b=>Math.min(Math.abs(b-d),7-Math.abs(b-d)))):9-d;
   F.sort((a,b)=>dist(b.d)-dist(a.d)||a.d-b.d);F[0].type='solo'}
- const cap=p.age==='u16'?2:(lvl||1)<2?2:3;let hard=days.filter(x=>x.type==='group'&&x.kind==='hard').length;
+ const cap=Math.min(p.age==='u16'?2:(lvl||1)<2?2:3,cfg.maxHard?+cfg.maxHard:9);let hard=days.filter(x=>x.type==='group'&&x.kind==='hard').length;
  const isHard=d=>days[(d+7)%7].kind==='hard';
  days.forEach(x=>{if(x.type!=='solo')return;if(isHard(x.d-1)||(days[(x.d+1)%7].type==='group'&&isHard(x.d+1))||hard>=cap)x.kind='easy';else{x.kind='hard';hard++}});
  return days}
@@ -3424,7 +3438,7 @@ function weekSkeleton(p,grp,cfg,lvl){p=p||{};cfg=cfg||{};const days=DAYL.map((_,
 /* ---------- fill a day with a block ---------- */
 function blockedBy(b,block){return (block||[]).some(c=>c===b.id||(c==='sprint'?['h-sprint','h-int'].includes(b.id):b.gear===(c==='swim'?'pool':c)))}
 function pickBlock(kind,p,cfg,used,wkn,avoid){p=p||{};cfg=cfg||{};const gear=new Set(p.gear||[]),prog=p.prog||'y',want=new Set([...(cfg.focus||[]),GOALTAG[p.goal]].filter(Boolean));
- const pool=BLOCKS0.filter(b=>b.kind===kind&&(!b.progs.length||b.progs.includes(prog))&&(!b.gear||gear.has(b.gear))&&!blockedBy(b,cfg.block)&&!(avoid||[]).some(a=>b.areas.includes(a)));
+ const pool=BLOCKS0.filter(b=>b.kind===kind&&(!b.progs.length||b.progs.includes(prog))&&(!b.gear||gear.has(b.gear))&&!blockedBy(b,cfg.block)&&!(p.age==='u16'&&cfg.youngLight!==false&&b.gear==='bag')&&!(avoid||[]).some(a=>b.areas.includes(a)));
  if(!pool.length)return kind==='rest'?BLKF('r-rest'):BLKF('e-mob');
  const sc=b=>(b.tags.some(t=>want.has(t))?2:0)+(b.progs.length?1:0)-(used.filter(u=>u===b.id).length*3);
  return pool.map((b,i)=>({b,s:sc(b),o:(i+wkn)%pool.length})).sort((x,y)=>y.s-x.s||x.o-y.o)[0].b}
@@ -3433,9 +3447,9 @@ function fillDay(x,p,cfg,ctx,used,avoid){p=p||{};const has=new Set([...(p.gear||
   return Object.assign({},x,{id:'grp',title:g.name||'אימון בקבוצה',lines:[[g.t?'בשעה '+g.t:'',g.place||''].filter(Boolean).join(' · ')||'לפי מה שהמאמן קבע'].concat(g.kindN?[g.kindN]:[]),min,rpe,load:rpe*min,art:''})}
  if(x.type==='rest'){const b=BLKF('r-rest');return Object.assign({},x,{id:b.id,title:b.title,lines:blockLines(b,1,has),min:0,rpe:0,load:0,art:b.art})}
  const b=pickBlock(x.kind,p,cfg,used,ctx.wkn||0,avoid);used.push(b.id);
- let l=ctx.lvl||1;const cap=+p.soloMin||90;while(l>1&&LV(b.min,l)>cap)l-=0.5;
+ let l=ctx.lvl||1;const cap=Math.min(+p.soloMin||90,+(cfg||{}).soloMax||120);while(l>1&&LV(b.min,l)>cap)l-=0.5;
  const min=Math.min(LV(b.min,l),cap);return Object.assign({},x,{kind:b.kind,id:b.id,title:b.title,lines:blockLines(b,l,has),min,rpe:b.rpe,load:b.rpe*min,art:b.art,l})}
-function fillWeek(skel,p,cfg,ctx){const used=[];return skel.map(x=>fillDay(x,p,cfg,ctx||{},used))}
+function fillWeek(skel,p,cfg,ctx){const used=skel.filter(x=>x.type==='group'&&x.g).map(x=>({sprint:'h-sprint',strength:'h-str',march:'h-march'})[x.g.k]).filter(Boolean);return skel.map(x=>fillDay(x,p,cfg,ctx||{},used))}
 
 /* ---------- signals from what the trainee logged ---------- */
 function activePain(t,today){return (t.pain||[]).filter(x=>x&&AREAS[x.area]&&x.from<=today&&(!x.to||x.to>=today))}
@@ -3470,7 +3484,7 @@ function adaptWeek(lvl,s,cfg,p){cfg=cfg||{};const why=[],mode=cfg.auto||'auto',s
 /* ---------- safety: always applied on top, also when pain is reported mid-week ---------- */
 function safetyCheck(week,ctx){ctx=ctx||{};const p=ctx.p||{},cfg=ctx.cfg||{},fix=[],used=[],days=week.days.map(x=>Object.assign({},x,{note:''}));
  const refill=(x,kind,avoid)=>{const y=fillDay(Object.assign({},x,{type:kind==='rest'?'rest':'solo',kind}),p,cfg,{lvl:Math.min(week.eff||1,2),wkn:0},used,avoid);Object.assign(x,y,{type:kind==='rest'?'rest':'solo',changed:1})};
- const pain=ctx.pain||[],areas=[...new Set(pain.map(x=>x.area))],strong=pain.some(x=>+x.sev>=3);
+ const pain=ctx.pain||[],areas=[...new Set(pain.map(x=>x.area))],strong=pain.some(x=>+x.sev>=3)||(pain.length&&cfg.painMode==='rest');
  if(pain.length){const nm=areas.map(a=>AREAS[a]).join(', ');
   days.forEach(x=>{if(ctx.from&&x.d<ctx.from)return;
    if(x.type==='solo'&&(strong||BLKF(x.id)&&BLKF(x.id).areas.some(a=>areas.includes(a))))refill(x,strong?'rest':'easy',areas);
@@ -3480,12 +3494,12 @@ function safetyCheck(week,ctx){ctx=ctx||{};const p=ctx.p||{},cfg=ctx.cfg||{},fix
   if(b.type==='solo'){refill(b,'easy');fix.push(`ביום ${DAYN[b.d]} אימון קל, כי יום לפני יש אימון קשה.`)}
   else if(a.type==='solo'){refill(a,'easy');fix.push(`ביום ${DAYN[a.d]} אימון קל, כי למחרת יש אימון קשה.`)}
   else b.note=b.note||'אחרי אימון קשה אתמול: להקשיב לגוף ולהגיד למאמן אם צריך להוריד.'}}
- if(!days.some(x=>x.type==='rest')){const c=days.filter(x=>x.type==='solo').sort((a,b)=>(a.kind==='easy'?0:1)-(b.kind==='easy'?0:1)||b.d-a.d)[0];if(c){refill(c,'rest');fix.push(`ביום ${DAYN[c.d]} מנוחה. צריך לפחות יום אחד בשבוע בלי אימון.`)}}
+ for(let k=0;k<aClamp(+cfg.restMin||1,1,3);k++)if(days.filter(x=>x.type==='rest').length<aClamp(+cfg.restMin||1,1,3)){const c=days.filter(x=>x.type==='solo').sort((a,b)=>(a.kind==='easy'?0:1)-(b.kind==='easy'?0:1)||b.d-a.d)[0];if(c){refill(c,'rest');fix.push(`ביום ${DAYN[c.d]} מנוחה. צריך לפחות יום אחד בשבוע בלי אימון.`)}}
  if(ctx.gdate){let tap=0;days.forEach(x=>{const dd=aDiff(aAdd(week.wk,x.d),aIso(ctx.gdate));
   if(dd===0){Object.assign(x,{type:'gib',kind:'gib',id:'gib',title:'יום הגיבוש',lines:['בהצלחה. אוכלים ארוחת בוקר, שותים, ומגיעים בזמן.'],min:0,rpe:0,load:0,art:'g-two-weeks'})}
   else if(dd<0&&x.type!=='rest'&&x.type!=='group'){refill(x,'rest');x.lines=['אחרי הגיבוש: מנוחה. הגוף צריך כמה ימים.']}
-  else if(dd>0&&dd<=3){if(x.type==='solo'){refill(x,dd===1?'rest':'easy',['knee','shin','foot','hip','back']);tap=1}if(x.type==='group'){x.note=x.note||'הגיבוש קרוב: להתאמן קל ולהגיד למאמן.';tap=1}}});
-  if(tap)fix.push('שלושת הימים שלפני הגיבוש קלים, כדי שתגיע רענן.')}
+  else if(dd>0&&dd<=aClamp(+cfg.taper||3,1,7)){if(x.type==='solo'){refill(x,dd===1?'rest':'easy',['knee','shin','foot','hip','back']);tap=1}if(x.type==='group'){x.note=x.note||'הגיבוש קרוב: להתאמן קל ולהגיד למאמן.';tap=1}}});
+  if(tap)fix.push((+cfg.taper||3)===3?'שלושת הימים שלפני הגיבוש קלים, כדי שתגיע רענן.':`${+cfg.taper} הימים שלפני הגיבוש קלים, כדי שתגיע רענן.`)}
  const L=ctx.loads||[],hist=L.filter(v=>v>0);if(hist.length>=2){const lim=aAvg(hist)*(1+(+cfg.cap||15)/100),tot=()=>days.reduce((s,x)=>s+(x.load||0),0);let cut=0;
   for(const x of days.filter(x=>x.type==='solo'&&x.kind==='hard').sort((a,b)=>b.load-a.load)){if(tot()<=lim)break;refill(x,'easy');cut=1}
   if(cut)fix.push(`העומס המתוכנן היה גבוה ביותר מ-${+cfg.cap||15}% מהממוצע שלך בשלושת השבועות האחרונים, אז הורדנו קצת.`)}
@@ -3493,17 +3507,17 @@ function safetyCheck(week,ctx){ctx=ctx||{};const p=ctx.p||{},cfg=ctx.cfg||{},fix
 
 /* ---------- build the week (called once per week; stored) ---------- */
 function groupDaysFor(p,coach){const G=coach&&coach.groups||[],g=p&&p.groupId&&G.find(x=>x.id===p.groupId);
- if(g)return g.days.map(d=>({d:d.d,t:d.t,min:d.min||g.min,kind:g.kind==='easy'?'easy':'hard',kindN:g.kind&&GKIND[g.kind]?'בדגש על '+GKIND[g.kind]:'',name:g.name||'אימון בקבוצה',place:(g.place||'')}));
+ if(g)return g.days.map(d=>{const k=d.k||g.kind;return {d:d.d,t:d.t,min:d.min||g.min,k,kind:k==='easy'?'easy':'hard',kindN:k&&GKIND[k]?'בדגש על '+GKIND[k]:'',name:g.name||'אימון בקבוצה',place:(g.place||'')}});
  return p&&p.group?(p.groupDays||[]).map(d=>({d,min:90,kind:'hard',name:'אימון בקבוצה'})):[]}
 const GKIND={sprint:'ספרינטים וזחילות',strength:'כוח',march:'מסעות ושקים',mixed:'אימון מעורב',easy:'אימון קל'};
 function makeWeek(t,cfg,grp,now,gdateTs){t=t||{};cfg=cfg||{};now=now||Date.now();const p=t.prof||{},s=adaptSignals(t,now,gdateTs),W=(t.weeks||[]).filter(w=>w.wk<s.wk);
- const fresh=!W.length||+p.levelAt>(W.at(-1).at||0);let base=fresh?levelOf(p):W.at(-1).lvl,a;
+ const fresh=!W.length||+p.levelAt>(W.at(-1).at||0);let base=fresh?levelOf(p,cfg.base):W.at(-1).lvl,a;
  if(fresh)a={lvl:base,why:[W.length?'עדכנת את הפרטים שלך, אז התוכנית נבנתה מחדש לפי מה שסיפרת.':'השבוע הראשון שלך, לפי מה שסיפרת. התוכנית תשתנה לפי איך שהשבוע ילך.'],pend:0};
  else a=adaptWeek(base,s,cfg,p);
  let eff=a.lvl;const n=W.length+1;
- if(!fresh&&n%4===0){eff-=0.5;a.why.push('שבוע קל אחרי שלושה שבועות של עבודה. הגוף מתחזק במנוחה.')}
+ const dl=aClamp(+cfg.deload||4,3,6);if(!fresh&&n%dl===0){eff-=0.5;a.why.push(`שבוע קל אחרי ${dl-1} שבועות של עבודה. הגוף מתחזק במנוחה.`)}
  if(s.days!=null&&s.days>3&&s.days<=10){eff-=0.4;a.why.push(`${s.days} ימים לגיבוש: פחות כמות, שומרים על חדות.`)}
- eff=Math.round(aClamp(eff,1,4)*10)/10;
+ eff=Math.round(aClamp(eff,1,4.5)*10)/10;
  const skel=weekSkeleton(p,grp,cfg,eff),days=fillWeek(skel,p,cfg,{lvl:eff,wkn:n});
  return {wk:s.wk,at:now,lvl:a.lvl,eff,pend:a.pend,why:a.why,days}}
 /* ---------- trainee: smart onboarding, weekly plan that adapts, log, morning check, pain ---------- */
@@ -3550,8 +3564,8 @@ function rebuildWeek(){const wk=aWeek(Date.now());T.weeks=T.weeks.filter(x=>x.wk
 /* ---------- the onboarding wizard (first run, and later from the plan tab) ---------- */
 function obState(){if(TU.ob&&TU.ob.v===3)return TU.ob;const p=T.prof,o=TU.ob||{};
  TU.ob=Object.assign({v:3,step:1,name:T.name,prog:T.prog,gdate:T.gdate,goal:T.goal,age:p.age,grp:p.groupId?'g:'+p.groupId:p.group?'yes':(p.done?'no':''),groupDays:p.groupDays.slice(),soloDays:p.soloDays,soloMin:p.soloMin,trained:p.trained,gear:p.gear.slice(),run3:p.run3,pull:p.pull,push:p.push,swim:p.swim,sleep:p.sleep,parentOk:p.parentOk},o,{v:3});return TU.ob}
-const obMinor=o=>o.age==='u16'||o.age==='16-17';
-const obSteps=o=>obMinor(o)?4:3;
+let obMinor=o=>o.age==='u16'||o.age==='16-17';
+let obSteps=o=>obMinor(o)?4:3;
 function obMissing(o,step){const m=[];if(step===1){if(!o.prog)m.push('גיבוש');if(!o.age)m.push('גיל')}
  if(step===2){if(!o.grp)m.push('קבוצה');if(o.grp==='yes'&&!o.groupDays.length)m.push('ימי הקבוצה');if(o.soloDays==null||o.soloDays==='')m.push('כמה פעמים לבד');if(!o.trained)m.push('כמה זמן אתה מתאמן')}return m}
 const chq=(k,map,o,opt)=>`<div class="chips obch" role="radiogroup">${Object.entries(map).map(([v,l])=>`<button role="radio" class="${String(o[k])===String(v)?'on':''}" aria-checked="${String(o[k])===String(v)}" data-a="t-obq" data-k="${k}" data-v="${esc(v)}"${opt?' data-opt="1"':''}>${esc(l)}</button>`).join('')}</div>`;
@@ -3738,7 +3752,7 @@ function gotWeek(p){if(ROLE.r!=='coach'||ROLE.pick){render();toast('הקישור
 function gotOk(p){if(ROLE.r!=='trainee')setRole('trainee');ROLE.pick=false;UI.sheet=null;
  if(FEED.main&&p.cid&&p.cid!==FEED.main){render();toast('האישור הגיע ממאמן אחר');return}
  const w=T.weeks.find(x=>x.wk===p.wk);if(!w||!w.pend){render();toast(w?'האישור כבר עודכן':'האישור שייך לשבוע שכבר עבר');return}
- const up=w.pend,ti=aClamp(aDiff(w.wk,todayIso()),0,6);w.lvl=Math.round(Math.min(lvlCap(myProf()),w.lvl+up)*10)/10;w.eff=Math.round(Math.min(4,w.eff+up)*10)/10;w.pend=0;
+ const up=w.pend,ti=aClamp(aDiff(w.wk,todayIso()),0,6);w.lvl=Math.round(Math.min(lvlCap(myProf()),w.lvl+up)*10)/10;w.eff=Math.round(Math.min(4.5,w.eff+up)*10)/10;w.pend=0;
  const nd=fillWeek(weekSkeleton(myProf(),groupDaysFor(T.prof,mainCoach()),coachCfg(),w.eff),myProf(),coachCfg(),{lvl:w.eff,wkn:T.weeks.length});
  w.days=w.days.map((x,i)=>i<ti||logOf(aAdd(w.wk,i))?x:nd[i]);w.why.push('המאמן אישר עלייה קטנה. האימונים מהיום קצת ארוכים יותר.');tSave();T.view='tplan';render();toast('המאמן אישר. התוכנית עלתה קצת')}
 const _tFromHashA=tFromHash;
@@ -3746,6 +3760,126 @@ tFromHash=function(){const h=location.hash||'';if(!/^#[tm]=/.test(h))return _tFr
  tDec(h).then(p=>{if(p&&p.v===1&&p.k==='wk'){clearHash();gotWeek(p);return}if(p&&p.v===1&&p.k==='ok'){clearHash();gotOk(p);return}_tFromHashA()}).catch(()=>_tFromHashA())};
 const _tStartImportA=tStartImport;
 tStartImport=async function(code){let p=null;try{p=await tDec(code)}catch(e){}if(p&&p.v===1&&p.k==='ok'){UI.sheet=null;gotOk(p);return}if(p&&p.v===1&&p.k==='wk'){UI.sheet=null;gotWeek(p);return}return _tStartImportA(code)};
+/* ---------- onboarding v2: sliders for what you can do today, direct questions ---------- */
+const OLDV={run3:{'<13':750,'13-15':840,'15-18':990,'18+':1140},pull:{'0':0,'1-4':3,'5-9':7,'10+':12},push:{'<15':10,'15-29':22,'30-49':40,'50+':55},swim:{no:0,'200':200,'500':500,'1000':1000},sleep:{'<6':5.5,'6-7':6.5,'7-8':7.5,'8+':8.5}};
+const RNG={run3:[480,1500,5],pull:[0,40,1],push:[0,120,1],sit:[0,120,1],swim:[0,3000,50],sleep:[4,10,0.5],soloMin:[20,120,5],trainedM:[0,24,1],soloDays:[0,6,1]};
+const TRM={'<1m':0,'1-3m':2,'3-6m':4,'6m+':12};
+const trOf=m=>m===''||m==null?'':m<1?'<1m':m<3?'1-3m':m<6?'3-6m':'6m+';
+function numOr(k,v){if(v===''||v==null)return '';if(OLDV[k]&&typeof v==='string'&&v in OLDV[k])return OLDV[k][v];const n=+v;if(!Number.isFinite(n))return '';const r=RNG[k];return aClamp(Math.round(n/r[2])*r[2],r[0],r[1])}
+const dayList=L=>[...new Set(arr(L).map(Number).filter(d=>d>=0&&d<=6))].sort();
+normProf=function(x){x=isObj(x)?x:{};const o={};
+ o.age=AGEN[x.age]?x.age:'';o.group=!!x.group;o.groupId=S2(x.groupId,20);o.groupDays=dayList(x.groupDays);o.freeDays=dayList(x.freeDays);
+ o.soloDays=x.soloDays===''||x.soloDays==null||!Number.isFinite(+x.soloDays)?null:aClamp(Math.round(+x.soloDays),0,6);
+ o.soloMin=numOr('soloMin',x.soloMin)||45;o.gear=[...new Set(arr(x.gear).filter(g=>GEARN[g]))];
+ o.trainedM=x.trainedM!==''&&x.trainedM!=null?numOr('trainedM',x.trainedM):(x.trained in TRM?TRM[x.trained]:'');o.trained=trOf(o.trainedM);
+ ['run3','pull','push','sit','swim','sleep'].forEach(k=>o[k]=numOr(k,x[k]));
+ o.hurt=['no','yes'].includes(x.hurt)?x.hurt:'';o.parentOk=!!x.parentOk;o.level=+x.level||0;o.levelAt=+x.levelAt||0;o.done=!!x.done;return o};
+normAdapt(T);
+
+/* ---------- slider ---------- */
+const mmss=v=>Math.floor(v/60)+':'+String(Math.round(v%60)).padStart(2,'0');
+const FMT={run3:v=>`<bdi>${mmss(v)}</bdi> דקות`,pull:v=>v>=40?'40 ומעלה':v+' עליות',push:v=>v>=120?'120 ומעלה':v+' שכיבות',sit:v=>v>=120?'120 ומעלה':v+' כפיפות',swim:v=>v>=3000?'3 ק״מ ומעלה':v>=1000?(v/1000).toFixed(v%1000?2:0).replace(/0$/,'')+' ק״מ':v+' מטר',
+ sleep:v=>String(v).replace('.5','.5')+' שעות',soloMin:v=>v>=120?'שעתיים':v===60?'שעה':v===90?'שעה וחצי':v+' דקות',trainedM:v=>v<1?'פחות מחודש':v===1?'חודש':v>=24?'שנתיים ומעלה':v===12?'שנה':v+' חודשים',soloDays:v=>v===0?'אף אחד':v===1?'אימון אחד':v+' אימונים',
+ baseRun:v=>`<bdi>${mmss(v)}</bdi> דקות`,basePull:v=>v>=30?'30 ומעלה':v+' עליות',cmaxSolo:v=>v===0?'בלי אימונים לבד':v===1?'אימון אחד':v+' אימונים',csoloMax:v=>v>=120?'שעתיים':v===60?'שעה':v===90?'שעה וחצי':v+' דקות',ctaper:v=>v+' ימים',crise:v=>v+'%',gcount:v=>v>=60?'60 ומעלה':v===1?'חניך אחד':v+' חניכים'};
+const LVK={run3:1,pull:1,push:1,sit:1,swim:1,baseRun:'run3',basePull:'pull'};
+const lvWord=(k,v)=>{const s=SCORE[LVK[k]===1?k:LVK[k]];return s?'רמה: '+LVLN(s(v)):''};
+/* attr: the data- attribute the input listener uses (obr = trainee wizard, cbr = coach wizard, cgr = group sheet) */
+function slider(k,v,o){o=o||{};const [mn,mx,st]=o.r,has=v!==''&&v!=null,val=has?v:o.mid!=null?o.mid:Math.round((mn+mx)/2/st)*st,f=FMT[o.f||k];
+ return `<div class="obs ${has?'':'unset'}" data-sk="${k}"><div class="row obsh"><b class="obv" id="obv-${k}">${has?f(v):o.req?'הזז את הסרגל':'לא סימנת'}</b>${LVK[k]?`<span class="obvl" id="obl-${k}">${has?lvWord(k,v):''}</span>`:''}</div>
+ <input type="range" class="rpe obr" min="${mn}" max="${mx}" step="${st}" value="${val}" data-${o.attr||'obr'}="${k}" data-fm="${o.f||k}" aria-label="${esc(o.label||'')}">
+ <div class="row rpel" aria-hidden="true"><span>${o.lo||f(mn)}</span><span>${o.hi||f(mx)}</span></div>
+ ${o.unk?`<button class="s g obunk ${has?'':'on'}" data-a="${o.unkA||'t-obunk'}" data-k="${k}" aria-pressed="${!has}">${o.unk}</button>`:''}</div>`}
+function sliderLive(t,store,attr){const k=t.dataset[attr],v=+t.value;store[k]=v;const f=FMT[t.dataset.fm||k]||FMT[k],w=$('#obv-'+k),l=$('#obl-'+k),box=t.closest('.obs');
+ if(w&&f)w.innerHTML=f(v);if(l)l.textContent=lvWord(k,v);if(box){box.classList.remove('unset');const u=box.querySelector('.obunk');if(u){u.classList.remove('on');u.setAttribute('aria-pressed','false')}}
+ if(f)t.setAttribute('aria-valuetext',f(v).replace(/<[^>]+>/g,''))}
+let _obFocus=null;
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.obr&&TU.ob){sliderLive(t,obState(),'obr')}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.obr&&TU.ob){_obFocus='[data-obr="'+t.dataset.obr+'"]';render();const n=$(_obFocus);if(n)n.focus({preventScroll:true});_obFocus=null}});
+
+/* ---------- state ---------- */
+obState=function(){if(TU.ob&&TU.ob.v===4)return TU.ob;const p=T.prof,o=TU.ob||{};
+ TU.ob=Object.assign({v:4,step:1,name:T.name,prog:T.prog,gdate:T.gdate,goal:T.goal,age:p.age,grp:p.groupId?'g:'+p.groupId:p.group?'yes':(p.done?'no':''),groupDays:p.groupDays.slice(),freeDays:p.freeDays.slice(),
+  soloDays:p.soloDays,soloMin:p.soloMin,trainedM:p.trainedM,gear:p.gear.slice(),run3:p.run3,pull:p.pull,push:p.push,sit:p.sit,swim:p.swim,sleep:p.sleep,hurt:p.hurt,hurtA:activePain(T,todayIso()).map(z=>z.area),parentOk:p.parentOk},o,{v:4});
+ if(typeof TU.ob.soloMin!=='number'||!TU.ob.soloMin)TU.ob.soloMin=45;return TU.ob};
+obSteps=o=>obMinor(o)?5:4;
+obMissing=function(o,step){const m=[];if(step===1){if(!o.prog)m.push('גיבוש');if(!o.age)m.push('גיל')}
+ if(step===2){if(!o.grp)m.push('קבוצה');if(o.grp==='yes'&&!o.groupDays.length)m.push('ימי הקבוצה');if(o.soloDays==null||o.soloDays==='')m.push('כמה אימונים לבד');if(o.trainedM===''||o.trainedM==null)m.push('כמה זמן אתה מתאמן')}
+ if(step===4&&o.hurt==='yes'&&!(o.hurtA||[]).length)m.push('איפה כואב');return m};
+
+/* ---------- the wizard ---------- */
+tWizard=function(edit){const o=obState(),n=obSteps(o),st=Math.min(o.step,n),miss=obMissing(o,st),c=mainCoach(),G=(c&&c.groups)||[];
+ const head=(t,s)=>`<div class="ah"><small>שלב ${st} מתוך ${n}${s?' · '+s:''}</small><h1>${t}</h1></div>${obBar(o)}`;
+ const later=edit?`<button class="g obl" data-a="t-obcancel">ביטול</button>`:`<button class="g obl" data-a="t-obok">אשלים אחר כך</button>`;
+ const back=st>1?`<button class="g" data-a="t-obstep" data-s="${st-1}">חזרה</button>`:'';
+ const q=(t,req,body,hint)=>`<div class="obqq"><span class="lbl">${t}${req?' <span class="req">*</span>':''}</span>${body}${hint?`<p class="hint">${hint}</p>`:''}</div>`;
+ let h='';
+ if(st===1)h=`${head(edit?'הפרטים שלך':'נעים להכיר','בערך שתי דקות')}
+ ${TU.imp?`<div class="card tinfo">אחרי ההגדרה אפשר לראות את האימון מ-${esc(TU.imp.date)} שהמאמן שלח.</div>`:''}
+ <div class="card"><label class="lbl" for="tobn">איך קוראים לך? (לא חובה)</label><input id="tobn" data-tob="name" value="${esc(o.name||'')}" placeholder="למשל: נועם" autocomplete="given-name" maxlength="40">
+ <p class="hint">אין מספר חניך קבוע. בכל אימון שתפתח מהמאמן תבחר את המספר שהיה לך בו.</p></div>
+ <div class="sec">לאיזה גיבוש אתה מתכונן? <span class="req">*</span></div>
+ <div class="progs" role="radiogroup" aria-label="סוג הגיבוש">${Object.entries(PROG).map(([k,v])=>`<button class="prog p-${k} ${o.prog===k?'on':''}" role="radio" aria-checked="${o.prog===k}" data-a="t-obprog" data-p="${k}"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true">${PIC[k]}</svg></span><b>${v.n}</b><span>${v.d}</span></button>`).join('')}</div>
+ <div class="card obq">${q('בן כמה אתה?',1,chq('age',AGEN,o),'שומרים רק טווח גיל, לא תאריך לידה. מתחת לגיל 16 התוכנית קלה יותר.')}
+ <label class="lbl" for="tobg" style="margin-top:14px">מתי הגיבוש? (לא חובה)</label><input id="tobg" data-tob="gdate" value="${esc(o.gdate||'')}" inputmode="numeric" placeholder="למשל: 15.01.27"><p class="hint">עם תאריך, התוכנית יודעת מתי להקל לפני הגיבוש.</p></div>`;
+ if(st===2){const gmap=Object.assign({},...G.map(g=>({['g:'+g.id]:g.name||'קבוצה'})),G.length?{yes:'קבוצה אחרת',no:'לא מתאמן בקבוצה'}:{yes:'כן',no:'לא, מתאמן לבד'});
+  const g=o.grp&&o.grp.startsWith('g:')?G.find(x=>'g:'+x.id===o.grp):null;
+  h=`${head('האימונים שלך')}
+ <div class="card obq">${q(G.length?'באיזו קבוצה אתה מתאמן?':'אתה מתאמן בקבוצת כושר קרבי?',1,chq('grp',gmap,o))}
+ ${o.grp==='yes'?q('באילו ימים יש לך אימון קבוצה?',1,chm('groupDays',Object.fromEntries(DAYL.map((l,i)=>[i,l])),o)):''}
+ ${g?`<p class="hint">אימוני הקבוצה: ${g.days.map(d=>'יום '+DAYL[d.d]+(d.t?' '+esc(d.t):'')).join(', ')}. התוכנית שלך נבנית סביבם.</p>`:''}</div>
+ <div class="card obq">${q(`כמה אימונים לבד אתה יכול לעשות בשבוע${o.grp&&o.grp!=='no'?', חוץ מהקבוצה':''}?`,1,slider('soloDays',o.soloDays,{r:RNG.soloDays,req:1,mid:2,label:'אימונים לבד בשבוע'}))}
+ ${q('באילו ימים נוח לך להתאמן לבד?',0,chm('freeDays',Object.fromEntries(DAYL.map((l,i)=>[i,l])),o),'לא חובה. אם לא תבחר, התוכנית תפזר את האימונים לבד.')}
+ ${q('כמה זמן יש לך לכל אימון?',0,slider('soloMin',o.soloMin,{r:RNG.soloMin,label:'דקות לאימון'}))}</div>
+ <div class="card obq">${q('כמה זמן אתה כבר מתאמן ברצינות?',1,slider('trainedM',o.trainedM,{r:RNG.trainedM,req:1,mid:3,label:'כמה זמן אתה מתאמן'}))}
+ ${q('מה יש לך ליד הבית?',0,chm('gear',GEARN,o),'אפשר כמה. גם בלי כלום יש מספיק אימונים.')}</div>`}
+ if(st===3)h=`${head('מה אתה עושה היום','לא חובה')}
+ <div class="card tinfo">הזז כל סרגל לתוצאה שלך. זה מכוון את הרמה, גם למתחילים וגם למתקדמים. לא יודע? השאר "לא יודע".</div>
+ <button class="g s obt" data-a="t-obtest" aria-expanded="${!!o.test}">${o.test?'הסתר את ההסבר':'אעשה מבחן עכשיו'}</button>
+ ${o.test?`<div class="card obtest"><b>מבחן קצר, 25 דקות</b><ol><li>חימום: 5 דקות ריצה קלה ותנועות.</li><li>שכיבות סמיכה: כמה שיותר ברצף, גוף ישר, חזה כמעט נוגע ברצפה.</li><li>כפיפות בטן: כמה שיותר בשתי דקות.</li><li>מתח (אם יש): כמה שיותר עליות מלאות, בלי לנדנד.</li><li>3 ק״מ: בקצב הכי טוב שאפשר בלי להיגמר, על משטח ישר.</li></ol><p class="hint">לא עושים את המבחן אם משהו כואב. שותים מים ועוצרים אם מסתחרר.</p></div>`:''}
+ <div class="card obq">${q('תוך כמה זמן אתה רץ 3 ק״מ?',0,slider('run3',o.run3,{r:RNG.run3,unk:'לא יודע',mid:900,label:'זמן 3 ק״מ',lo:'8:00 (מהר)',hi:'25:00'}))}
+ ${q('כמה עליות מתח אתה עושה ברצף?',0,slider('pull',o.pull,{r:RNG.pull,unk:'לא יודע',mid:5,label:'עליות מתח ברצף'}))}
+ ${q('כמה שכיבות סמיכה אתה עושה ברצף?',0,slider('push',o.push,{r:RNG.push,unk:'לא יודע',mid:25,label:'שכיבות סמיכה ברצף'}))}
+ ${q('כמה כפיפות בטן אתה עושה בשתי דקות?',0,slider('sit',o.sit,{r:RNG.sit,unk:'לא יודע',mid:40,label:'כפיפות בטן בשתי דקות'}))}
+ ${o.prog==='s'?q('כמה אתה שוחה ברצף?',0,slider('swim',o.swim,{r:RNG.swim,unk:'לא יודע',mid:400,label:'שחייה ברצף'})):''}</div>`;
+ if(st===4)h=`${head('עוד שני דברים','לא חובה')}
+ <div class="card obq">${q('כואב לך משהו עכשיו, או שיש לך פציעה?',0,chq('hurt',{no:'לא',yes:'כן'},o,1))}
+ ${o.hurt==='yes'?q('איפה?',1,chm('hurtA',AREAS,o),'התוכנית לא תעמיס על האזור הזה. כאב חזק, נפיחות או צליעה: קודם רופא.'):''}</div>
+ <div class="card obq">${q('כמה שעות אתה ישן בלילה, בדרך כלל?',0,slider('sleep',o.sleep,{r:RNG.sleep,unk:'לא יודע',mid:7,label:'שעות שינה'}))}
+ ${q('מה הכי חשוב לך לשפר?',0,`<div class="chips obch">${GOALS.map(g=>`<button class="${o.goal===g?'on':''}" data-a="t-obgoal" data-k="${esc(g)}" aria-pressed="${o.goal===g}">${esc(g)}</button>`).join('')}</div>`)}</div>`;
+ if(st===5)h=`${head('אישור הורים')}
+ <div class="card"><p>אתה מתחת לגיל 18. לפני שמתחילים תוכנית אימונים, ההורים צריכים לדעת ולהסכים.</p><p class="hint">כדאי להראות להם את התוכנית. אם יש לך בעיה רפואית, אסתמה או פציעה ישנה, מדברים קודם עם רופא.</p>
+ <button class="ack ${o.parentOk?'on':''}" data-a="t-obpar" aria-pressed="${!!o.parentOk}"><i aria-hidden="true"></i><span><b>ההורים שלי יודעים ומסכימים</b><small>זה נשמר רק בטלפון שלך</small></span></button></div>`;
+ const can=!miss.length&&(st!==5||o.parentOk),fin=st>=4;
+ const nextBtn=fin?`<button class="p tbig2" data-a="t-obfin" ${can?'':'disabled'}>${can?(edit?'עדכן את התוכנית':'בנה לי תוכנית'):st===5?'צריך אישור הורים':'חסר: '+miss.join(', ')}</button>`
+  :`<button class="p tbig2" data-a="t-obnext" ${can?'':'disabled'}>${can?(st===3?'המשך':'המשך'):'חסר: '+miss.join(', ')}</button>`;
+ const enough=st===2&&can?`<button class="g obl" data-a="t-obfin">זה מספיק, בנה לי תוכנית</button>`:'';
+ return `<div class="wrap tob">${h}${nextBtn}${enough}<div class="row obnav">${back}${later}</div></div>`};
+
+obFinish=function(){const o=obState();if(obMinor(o)&&!o.parentOk){o.step=5;return false}
+ const prof=normProf({age:o.age,group:o.grp&&o.grp!=='no',groupId:o.grp&&o.grp.startsWith('g:')?o.grp.slice(2):'',groupDays:o.grp==='yes'?o.groupDays:[],freeDays:o.freeDays,soloDays:o.soloDays,soloMin:o.soloMin,gear:o.gear,trainedM:o.trainedM,
+  run3:o.run3,pull:o.pull,push:o.push,sit:o.sit,swim:o.prog==='s'?o.swim:'',sleep:o.sleep,hurt:o.hurt,parentOk:obMinor(o)?o.parentOk:false,done:true});
+ T.name=String(o.name||'').trim().slice(0,40);T.prog=o.prog;T.goal=GOALS.includes(o.goal)?o.goal:'';T.gdate=pDate(o.gdate)?String(o.gdate).trim():'';
+ const t=todayIso();if(o.hurt==='yes')(o.hurtA||[]).forEach(a=>{if(AREAS[a]&&!activePain(T,t).some(z=>z.area===a))T.pain.push({area:a,sev:2,from:t,to:''})});
+ prof.level=levelOf(Object.assign({},prof,{prog:T.prog}),coachCfg().base);prof.levelAt=Date.now();T.prof=prof;T.ob=true;rebuildWeek();return true};
+
+/* sleep tip inside "what changed" */
+const _weekViewO=weekView;
+weekView=function(w){const v=_weekViewO(w);const sl=+T.prof.sleep;if(sl&&sl<7)v.fix.push(`אתה ישן בערך ${sl} שעות. בגילך צריך 8 ומעלה: שינה היא חלק מהאימון.`);return v};
+
+/* ---------- actions ---------- */
+Object.assign(TA,{
+ 't-obq':d=>{const o=obState(),v=d.v;o[d.k]=d.opt&&String(o[d.k])===String(v)?'':v;
+  if(d.k==='grp'){if(v!=='yes')o.groupDays=[];const c=mainCoach(),g=v.startsWith('g:')&&c&&(c.groups||[]).find(x=>'g:'+x.id===v);if(g&&g.gdate&&!o.gdate)o.gdate=g.gdate}
+  if(d.k==='hurt'&&o.hurt!=='yes')o.hurtA=[]},
+ 't-obm':d=>{const o=obState(),v=['groupDays','freeDays'].includes(d.k)?+d.v:d.v,L=o[d.k]||(o[d.k]=[]),i=L.indexOf(v);if(i<0)L.push(v);else L.splice(i,1)},
+ 't-obunk':d=>{const o=obState();o[d.k]=''},
+ 't-obstep':d=>{obState().step=aClamp(+d.s||1,1,5);scrollTo(0,0)},
+ 't-obnext':()=>{const o=obState(),m=obMissing(o,o.step);if(m.length){toast('חסר: '+m.join(', '));return 'skip'}o.step++;scrollTo(0,0)},
+ 't-obfin':()=>{const o=obState();for(const s of [1,2,4]){const m=obMissing(o,s);if(m.length){o.step=s;toast('חסר: '+m.join(', '));return}}
+  if(!obFinish()){scrollTo(0,0);return}const imp=TU.open&&T.items.some(i=>i.id===TU.open);TU.ob=null;TU.wd=null;T.view=imp?'tdetail':'tplan';tSave();scrollTo(0,0);toast('התוכנית שלך מוכנה')}});
+TA['t-obok']=(()=>{const base=_obokA;return d=>{const o=TU.ob;if(!o||!o.prog){toast('בחר גיבוש');return 'skip'}
+ const keep=normProf({age:o.age,group:o.grp&&o.grp!=='no',groupId:o.grp&&String(o.grp).startsWith('g:')?o.grp.slice(2):'',groupDays:o.groupDays,freeDays:o.freeDays,soloDays:o.soloDays,soloMin:o.soloMin,gear:o.gear,trainedM:o.trainedM,run3:o.run3,pull:o.pull,push:o.push,sit:o.sit,swim:o.swim,sleep:o.sleep,hurt:o.hurt,parentOk:o.parentOk});
+ const r=base(d);if(r!=='skip'){T.prof=Object.assign(keep,{done:false});tSave()}return r}})();
 /* ---------- coach: onboarding (5 steps), groups with a recurring schedule, plan settings, weekly summaries ---------- */
 const YEARSN={'0':'שנה ראשונה','1-3':'1–3 שנים','3-5':'3–5 שנים','5+':'5 ומעלה'};
 const GAGEN={'14-16':'14–16','16-18':'16–18','18+':'18 ומעלה','mix':'מעורב'};
@@ -3869,6 +4003,97 @@ Object.assign(HA,{
  'h-wkdel':d=>{const i=arr(HUB.wks).findIndex(z=>z.id===d.id);if(i<0)return;const x=HUB.wks.splice(i,1)[0];hSave();toast('הסיכום נמחק',()=>{HUB.wks.splice(i,0,x);hSave();render()})}});
 Object.assign(TA,HA);
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.cob&&UI.cob)UI.cob[d.cob]=t.value;else if(d.cg&&UI.cg&&d.cg!=='t')UI.cg[d.cg]=t.value});
+/* ---------- coach onboarding v2: detailed (about 2 minutes), every answer feeds the trainees' plans ---------- */
+const BGN={elite:'שירתתי ביחידה מובחרת',cert:'מאמן כושר מוסמך',instr:'מדריך כושר קרבי בצבא',pe:'לימודי חינוך גופני',other:'אחר'};
+const PAINM={easy:['מורידים עומס מהאזור','החניך ממשיך להתאמן, בלי עומס על מה שכואב. כאב חזק: מנוחה.'],rest:['כל כאב: מנוחה','עד שהחניך מדבר איתך, רק מנוחה ומתיחות.']};
+const nOr=(v,a,b,d)=>v===''||v==null||!Number.isFinite(+v)?d:aClamp(Math.round(+v),a,b);
+normCfg=function(c){c=isObj(c)?c:{};const o={maxSolo:nOr(c.maxSolo,0,5,3),soloMax:nOr(c.soloMax,20,120,90),maxHard:nOr(c.maxHard,1,4,3),
+ focus:[...new Set(arr(c.focus).filter(k=>FOCUSN[k]))],block:[...new Set(arr(c.block).filter(k=>BLOCKCAT[k]))],auto:AUTON[c.auto]?c.auto:'auto',
+ rise:nOr(c.rise,5,15,10),cap:15,restMin:nOr(c.restMin,1,3,1),deload:nOr(c.deload,3,6,4),taper:nOr(c.taper,2,7,3),painMode:c.painMode==='rest'?'rest':'easy',youngLight:c.youngLight!==false,
+ baseRun:nOr(c.baseRun,480,1500,''),basePull:nOr(c.basePull,0,40,'')};
+ const S=[o.baseRun!==''?SCORE.run3(o.baseRun):null,o.basePull!==''?SCORE.pull(o.basePull):null].filter(v=>v!=null);o.base=S.length?Math.round(aAvg(S)*10)/10:(c.base!==''&&c.base!=null&&Number.isFinite(+c.base)?aClamp(+c.base,1,4.5):'');return o};
+const _normGroupsO=normGroups;
+normGroups=function(L){const src=arr(L).filter(isObj);return _normGroupsO(L).map((g,i)=>{const r=src[i]||{};
+ g.days=g.days.map(d=>{const z=arr(r.days).find(x=>isObj(x)&&+x.d===d.d)||{};return Object.assign(d,{k:GKIND[z.k]?z.k:''})});
+ g.count=nOr(r.count,1,60,'');g.gdate=pDate(r.gdate)?String(r.gdate).trim().slice(0,10):'';return g})};
+HUB.groups=normGroups(HUB.groups);HUB.planCfg=normCfg(HUB.planCfg);
+HUB.profile.area=S2(HUB.profile.area,60);HUB.profile.bg=arr(HUB.profile.bg).filter(k=>BGN[k]);
+const _migrateHubO=migrateHub;migrateHub=function(h){const x=_migrateHubO(h);x.profile.area=S2(x.profile.area,60);x.profile.bg=arr(x.profile.bg).filter(k=>BGN[k]);return x};
+const _hubPublicO=hubPublic;hubPublic=function(h){const o=_hubPublicO(h);o.groups=(o.groups||[]).map(g=>{const z=Object.assign({},g);delete z.count;return z});
+ const c=Object.assign({},o.planCfg);delete c.baseRun;delete c.basePull;o.planCfg=c;return o};
+
+/* ---------- state ---------- */
+cobState=function(){if(UI.cob)return UI.cob;const p=HUB.profile,c=HUB.planCfg;
+ UI.cob=Object.assign({step:1,name:p.name,team:p.team,area:p.area||'',years:p.years,bg:(p.bg||[]).slice(),groups:JSON.parse(JSON.stringify(HUB.groups)),fill:true},JSON.parse(JSON.stringify(c)));return UI.cob};
+const COBN=7;
+hCob=function(){const o=cobState(),st=o.step,N=COBN,bar=`<div class="obbar" aria-hidden="true">${Array.from({length:N},(_,i)=>`<i class="${i<st?'on':''}"></i>`).join('')}</div>`;
+ const head=(t,s)=>`<button class="g s back" data-a="h-cobx">→ ${HUB.profile.onboarded?'ללוח הבקרה':'אחר כך'}</button><div class="ah"><small>שלב ${st} מתוך ${N}${s?' · '+s:''}</small><h1>${t}</h1></div>${bar}`;
+ const q=(t,body,hint)=>`<div class="obqq"><span class="lbl">${t}</span>${body}${hint?`<p class="hint">${hint}</p>`:''}</div>`;
+ const sl=(k,f,r,extra)=>slider(k,o[k],Object.assign({r,f,attr:'cbr',unkA:'h-cobunk'},extra||{}));let h='';
+ if(st===1)h=`${head('עליך','מה החניכים רואים')}<div class="card obq"><label class="lbl" for="cobn">איך קוראים לך?</label><input id="cobn" data-cob="name" value="${esc(o.name||'')}" maxlength="40" placeholder="למשל: אבי">
+  <label class="lbl" for="cobt" style="margin-top:14px">איך קוראים לקבוצה שלך?</label><input id="cobt" data-cob="team" value="${esc(o.team||'')}" maxlength="60" placeholder="למשל: כושר קרבי רעננה">
+  <label class="lbl" for="coba" style="margin-top:14px">באיזו עיר או אזור אתם מתאמנים?</label><input id="coba" data-cob="area" value="${esc(o.area||'')}" maxlength="60" placeholder="למשל: השרון"></div>
+  <div class="card obq">${q('כמה זמן אתה מאמן?',cq('years',YEARSN,o))}${q('מה הרקע שלך? (אפשר כמה)',cm('bg',BGN,o),'הוותק והרקע נשארים אצלך ולא נשלחים לחניכים.')}</div>`;
+ if(st===2)h=`${head('הקבוצות שלך','ימים, שעות וסוג אימון')}<p class="hint">לכל קבוצה ימים קבועים, ולכל יום סוג אימון. התוכנית של החניך נבנית סביב זה: אחרי ספרינטים בקבוצה הוא לא יקבל ספרינטים לבד, ואחרי יום קשה מגיע יום קל.</p>
+  ${o.groups.map((g,i)=>`<div class="card cgrp"><div class="row"><b class="sp">${esc(g.name||'קבוצה '+(i+1))}</b><button class="s g" data-a="h-grp" data-i="${i}">עריכה</button></div><small>${esc([PROG[g.prog].n,g.days.map(d=>DAYL[d.d]+(d.t?' '+d.t:'')+(d.k?' '+GKIND[d.k]:'')).join(', '),g.count?g.count+' חניכים':'',g.gdate?'גיבוש '+g.gdate:''].filter(Boolean).join(' · '))}</small></div>`).join('')||'<div class="empty">עוד אין קבוצות. אפשר גם בלי, ואז כל חניך מסמן לבד את ימי האימון שלו.</div>'}
+  <button class="g" style="width:100%" data-a="h-grp" data-i="-1">+ קבוצה</button>`;
+ if(st===3)h=`${head('החניכים שלך','רמה ודגשים')}<div class="card obq">${q('חניך ממוצע אצלך רץ 3 ק״מ תוך',sl('baseRun','baseRun',RNG.run3,{unk:'לא יודע',mid:900,label:'זמן 3 ק״מ של חניך ממוצע',lo:'8:00 (מהר)',hi:'25:00'}))}
+  ${q('ועושה עליות מתח ברצף',sl('basePull','basePull',[0,30,1],{unk:'לא יודע',mid:5,label:'עליות מתח של חניך ממוצע'}),'משמש נקודת התחלה לחניך שלא מילא תוצאות. מי שמילא, מקבל לפי התוצאות שלו.')}</div>
+  <div class="card obq">${q('על מה החניכים שלך צריכים לעבוד הכי הרבה? (אפשר כמה)',cm('focus',FOCUSN,o),'האימונים לבד יקבלו דגש על זה.')}</div>`;
+ if(st===4)h=`${head('אימונים לבד','מה מותר בלעדיך')}<div class="card obq">${q('כמה אימונים לבד בשבוע מותר לחניך, חוץ מהקבוצה?',sl('maxSolo','cmaxSolo',[0,5,1],{label:'אימונים לבד בשבוע'}))}
+  ${q('כמה זמן לכל היותר אימון לבד?',sl('soloMax','csoloMax',[20,120,5],{label:'דקות לאימון לבד'}))}</div>
+  <div class="card obq">${q('מה לא לתת לעשות לבד? (אפשר כמה)',cm('block',BLOCKCAT,o),'למשל שחייה בלי מציל.')}
+  <button class="ack ${o.youngLight?'on':''}" data-a="h-coby" aria-pressed="${o.youngLight}"><i aria-hidden="true"></i><span><b>מתחת לגיל 16: בלי משקל על הגב</b><small>בלי מסעות עם תיק ובלי סחיבת שק באימונים לבד</small></span></button></div>`;
+ if(st===5)h=`${head('עומס ומנוחה')}<div class="card obq">${q('כמה אימונים קשים בשבוע לכל היותר, כולל הקבוצה?',cq('maxHard',{1:'1',2:'2',3:'3',4:'4'},o,1))}
+  ${q('כמה ימי מנוחה מלאה בשבוע לפחות?',cq('restMin',{1:'יום אחד',2:'יומיים',3:'שלושה'},o,1))}
+  ${q('כל כמה שבועות שבוע קל?',cq('deload',{3:'3',4:'4',5:'5',6:'6'},o,1),'בשבוע קל יש פחות כמות. זה הזמן שהגוף מתחזק.')}</div>
+  <div class="sec">כשחניך מסמן כאב</div><div class="obauto" role="radiogroup">${Object.entries(PAINM).map(([k,[t,d]])=>`<button role="radio" class="card oba ${o.painMode===k?'on':''}" aria-checked="${o.painMode===k}" data-a="h-cobq" data-k="painMode" data-v="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`;
+ if(st===6)h=`${head('התקדמות וגיבוש')}<div class="obauto" role="radiogroup">${Object.entries(AUTON).map(([k,[t,d]])=>`<button role="radio" class="card oba ${o.auto===k?'on':''}" aria-checked="${o.auto===k}" data-a="h-cobq" data-k="auto" data-v="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  <div class="card obq" style="margin-top:12px">${o.auto!=='manual'?q('בכמה עולים בשבוע טוב?',sl('rise','crise',[5,15,1],{label:'עלייה שבועית'}),'10% זה המקובל. לא יותר מ-15% מעל הממוצע של שלושת השבועות האחרונים, בכל מקרה.'):''}
+  ${q('כמה ימים לפני הגיבוש רק אימונים קלים?',sl('taper','ctaper',[2,7,1],{label:'ימים קלים לפני הגיבוש'}))}</div>
+  <div class="sec">תמיד, בכל מצב</div><ul class="wwhy"><li>כאב שחניך מסמן גובר על הכול.</li><li>אין שני ימים קשים ברצף, כולל אימוני הקבוצה.</li><li>מתחת לגיל 16 התוכנית קלה יותר.</li><li>חניך שלא השלים אימונים מקבל שבוע קצר יותר, לא ארוך יותר.</li></ul>`;
+ if(st===7){h=`${head('סיכום')}<dl class="afacts"><div><dt>שם</dt><dd>${esc(o.name||'—')}</dd></div><div><dt>קבוצה</dt><dd>${esc(o.team||'—')}</dd></div><div><dt>קבוצות</dt><dd>${o.groups.length||'אין'}</dd></div><div><dt>לבד בשבוע</dt><dd>עד ${o.maxSolo}, עד ${FMT.csoloMax(o.soloMax)}</dd></div>
+  <div><dt>קשים בשבוע</dt><dd>עד ${o.maxHard}</dd></div><div><dt>מנוחה</dt><dd>${o.restMin===1?'יום':o.restMin===2?'יומיים':'שלושה ימים'} בשבוע</dd></div><div><dt>שבוע קל</dt><dd>כל ${o.deload} שבועות</dd></div><div><dt>כאב</dt><dd>${PAINM[o.painMode][0]}</dd></div>
+  <div><dt>שינויים</dt><dd>${AUTON[o.auto][0]}${o.auto!=='manual'?', עד '+o.rise+'%':''}</dd></div><div><dt>לפני גיבוש</dt><dd>${o.taper} ימים קלים</dd></div><div><dt>דגש</dt><dd>${o.focus.map(k=>FOCUSN[k]).join(', ')||'בלי'}</dd></div></dl>
+  ${o.groups.some(g=>g.days.length)?`<button class="ack ${o.fill?'on':''}" data-a="h-cobfill" aria-pressed="${o.fill}"><i aria-hidden="true"></i><span><b>למלא את לוח האימונים לשבועיים הקרובים</b><small>לפי ימי הקבוצות. אפשר לערוך או לבטל כל אימון</small></span></button>`:''}
+  <p class="hint">החניכים יקבלו את הקבוצות וההגדרות בעדכון הבא שתשלח.</p>`}
+ const nav=`<div class="row obnav">${st>1?`<button class="g" data-a="h-cobs" data-s="${st-1}">חזרה</button>`:''}${st<N?`<button class="p sp" data-a="h-cobs" data-s="${st+1}">המשך</button>`:`<button class="p sp" data-a="h-cobfin">שמור</button>`}</div>`;
+ return `<div class="wrap tob">${h}${nav}</div>`};
+
+/* ---------- group sheet v2: kind per day, size, gibush date ---------- */
+const _hSheetCob2=hSheet;
+hSheet=function(){if(UI.sheet!=='h-grp')return _hSheetCob2();const sh=$('#sh'),el=$('#shin');sh.classList.add('open');const g=UI.cg,t0=(g.days[0]||{}).t||'',m0=(g.days[0]||{}).min||g.min||90;
+ const L=(t,b,hint)=>`<span class="lbl">${t}</span>${b}${hint?`<p class="hint">${hint}</p>`:''}`;
+ el.innerHTML=`<div class="grab"></div><div class="row"><h2 class="sp">${UI.cgi>=0?'עריכת קבוצה':'קבוצה חדשה'}</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <label class="lbl" for="cgn">שם הקבוצה</label><input id="cgn" data-cg="name" value="${esc(g.name)}" maxlength="40" placeholder="למשל: קבוצת ערב">
+ ${L('לאיזה גיבוש הם מתכוננים?',`<div class="seg seg3">${Object.entries(PROG).map(([k,v])=>`<button class="${g.prog===k?'on':''}" data-a="h-cgq" data-k="prog" data-v="${k}">${v.n}</button>`).join('')}</div>`)}
+ ${L('באילו ימים יש אימון?',`<div class="chips obch">${DAYL.map((l,i)=>{const on=g.days.some(d=>d.d===i);return `<button class="${on?'on':''}" aria-pressed="${on}" data-a="h-cgday" data-v="${i}">${l}</button>`}).join('')}</div>`)}
+ ${g.days.length?L('מה עושים בכל יום?',g.days.map(d=>`<div class="cgdk"><b>יום ${DAYN[d.d]}</b><div class="chips obch">${Object.entries(GKIND).map(([k,l])=>`<button class="${(d.k||g.kind)===k?'on':''}" data-a="h-cgdk" data-d="${d.d}" data-k="${k}">${l}</button>`).join('')}</div></div>`).join(''),'ככה התוכנית לבד משלימה את הקבוצה ולא חוזרת עליה.'):''}
+ <label class="lbl" for="cgt">באיזו שעה?</label><input id="cgt" data-cg="t" value="${esc(t0)}" inputmode="numeric" placeholder="17:30">
+ ${L('כמה זמן אימון?',`<div class="chips obch">${[45,60,90,120].map(m=>`<button class="${m0===m?'on':''}" data-a="h-cgq" data-k="min" data-v="${m}">${FMT.csoloMax(m)}</button>`).join('')}</div>`)}
+ <label class="lbl" for="cgp">איפה?</label><input id="cgp" data-cg="place" value="${esc(g.place)}" maxlength="80" placeholder="למשל: פארק הירקון, ליד המגרש">
+ ${L('כמה חניכים בקבוצה?',slider('count',g.count,{r:[1,60,1],f:'gcount',attr:'cgr',unk:'לא בטוח',unkA:'h-cgunk',mid:15,label:'מספר חניכים'}))}
+ ${L('גילאים',`<div class="chips obch">${Object.entries(GAGEN).map(([k,l])=>`<button class="${g.age===k?'on':''}" data-a="h-cgq" data-k="age" data-v="${k}">${l}</button>`).join('')}</div>`)}
+ ${L('רמה',`<div class="chips obch">${Object.entries(GLVLN).map(([k,l])=>`<button class="${g.level===k?'on':''}" data-a="h-cgq" data-k="level" data-v="${k}">${l}</button>`).join('')}</div>`)}
+ <label class="lbl" for="cgg">מתי הגיבוש הקרוב של הקבוצה? (לא חובה)</label><input id="cgg" data-cg="gdate" value="${esc(g.gdate||'')}" inputmode="numeric" placeholder="למשל: 15.01.27">
+ <p class="hint">חניך שבוחר את הקבוצה מקבל את התאריך הזה, אם לא כתב אחר. גילאים, רמה ומספר חניכים נשארים אצלך.</p>
+ <div class="row" style="margin-top:12px"><button class="p sp" data-a="h-cgsave">שמור קבוצה</button>${UI.cgi>=0?`<button class="g" data-a="h-cgdel">מחק</button>`:''}</div>`};
+
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.cbr&&UI.cob)sliderLive(t,UI.cob,'cbr');else if(t.dataset.cgr&&UI.cg)sliderLive(t,UI.cg,'cgr')});
+Object.assign(HA,{
+ 'h-cobunk':d=>{cobState()[d.k]=''},
+ 'h-cgunk':d=>{if(UI.cg)UI.cg[d.k]=''},
+ 'h-coby':()=>{const o=cobState();o.youngLight=!o.youngLight},
+ 'h-cobs':d=>{cobState().step=aClamp(+d.s||1,1,COBN);scrollTo(0,0)},
+ 'h-grp':d=>{const o=cobState(),i=+d.i;UI.cgi=i;UI.cg=i>=0&&o.groups[i]?JSON.parse(JSON.stringify(o.groups[i])):{id:rid(),name:'',prog:S.prog||'y',days:[],kind:'mixed',place:'',age:'',level:'',count:'',gdate:''};UI.sheet='h-grp'},
+ 'h-cgdk':d=>{const x=UI.cg.days.find(z=>z.d===+d.d);if(x)x.k=d.k},
+ 'h-cgsave':()=>{const g=UI.cg,o=cobState(),t=(($('#cgt')||{}).value||'').trim(),gd=(($('#cgg')||{}).value||'').trim();if(t&&!DTIME.test(t)){toast('שעה בפורמט 17:30');return 'skip'}
+  if(gd&&!pDate(gd)){toast('תאריך בפורמט 15.01.27');return 'skip'}
+  g.days.forEach(x=>x.t=t);g.name=(($('#cgn')||{}).value||'').trim().slice(0,40);g.place=(($('#cgp')||{}).value||'').trim().slice(0,80);g.gdate=gd;
+  if(!g.days.length){toast('בחר לפחות יום אחד');return 'skip'}const n=normGroups([g])[0];if(UI.cgi>=0)o.groups[UI.cgi]=n;else o.groups.push(n);UI.sheet=null;toast('הקבוצה נשמרה')},
+ 'h-cobfin':()=>{const o=cobState();Object.assign(HUB.profile,{name:String(o.name||'').trim().slice(0,40),team:String(o.team||'').trim().slice(0,60),area:String(o.area||'').trim().slice(0,60),years:YEARSN[o.years]?o.years:'',bg:o.bg.filter(k=>BGN[k]),onboarded:true});
+  HUB.groups=normGroups(o.groups);HUB.planCfg=normCfg(o);const n=o.fill?fillSched():0;hSave();UI.cob=null;hGo('dash');toast(n?`נשמר. נוספו ${n} אימונים ללוח`:'נשמר. החניכים יקבלו את זה בעדכון הבא')}});
+Object.assign(TA,HA);
 
 const $$=s=>[...document.querySelectorAll(s)];
 /* ---------- full backup to a file, restore with merge/replace, undo, weekly reminder ---------- */
