@@ -888,6 +888,28 @@ button:disabled{opacity:.45;pointer-events:none}
 .obunk{margin:2px 0 4px;min-height:40px}.obunk.on{border-color:var(--acc);color:var(--acc)}
 .cgdk{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.cgdk b{font-size:14px}.cgdk .obch{margin:6px 0 0}.cgdk .obch button{min-height:40px;font-size:14px;padding:4px 10px}
 .tob .ack.on b,.wpend .ack.on b{text-decoration:none}
+/* coach shell v2 */
+.htop{background:var(--bg2)}.htop .htt{flex:1;min-width:0}.htop .htt b{display:block;font-size:19px;font-weight:800;color:var(--tx);line-height:1.2}
+.htop .htt small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tra{display:flex;align-items:center;gap:8px}
+.tme{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--pan);box-shadow:none;display:grid;place-items:center;flex:none}
+.tme.on{border-color:var(--acc)}
+.av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--accd);font-weight:800;font-size:16px}
+.hpubtop{min-height:40px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--acc);color:var(--accd);border:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.hpubtop i{font-style:normal;background:var(--accd);color:var(--acc);border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+.hback{position:relative;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--pan);box-shadow:none;color:var(--tx);font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;margin-inline-start:auto}
+.hback svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+body:has(nav.htabs:not([hidden])) .hpub{bottom:calc(72px + env(safe-area-inset-bottom))}
+.hstart{display:flex;align-items:center;gap:12px;border-inline-start:4px solid var(--acc);margin-bottom:12px}
+.hstart>div{flex:1;min-width:0;display:grid;gap:2px}.hstart b{font-size:17px}.hstart span{color:var(--mut);font-size:13.5px;line-height:1.4}.hstart .p{min-height:46px;white-space:nowrap}
+.htiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.htile{min-height:56px;padding:10px 12px;text-align:start;justify-content:flex-start;font-weight:700;font-size:14.5px;border-radius:14px;background:var(--pan);border:1px solid var(--line)}
+.htiles .htile:last-child:nth-child(odd){grid-column:1/-1}
+.mehead{display:flex;align-items:center;gap:14px;margin:6px 0 16px}.mehead .av{width:60px;height:60px;font-size:26px}.mehead h1{margin:0;font-size:24px}.mehead small{color:var(--mut)}
+.mesec{margin-bottom:10px}.mesec .afacts{margin:10px 0 0}.meg{margin:8px 0 0;line-height:1.5;font-size:14.5px}
+.mebtn{width:100%;margin-top:8px;justify-content:flex-start;text-align:start;min-height:48px}.mesec .mebtn:first-child{margin-top:0}
+.cobintro{border-inline-start:4px solid var(--acc)}.cobintro p{color:var(--mut);line-height:1.55;margin:6px 0 0}
+.cobskip{padding-top:0}.cobskip .obl{margin-top:4px}
+textarea{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1074,7 +1096,7 @@ const fullTxt=()=>S.manual!==null?S.manual:autoTxt();
 const ICON={setup:'<path d="M4 6h16M4 12h10M4 18h16"/><circle cx="17" cy="12" r="2.5"/>',run:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h2M14 9h2M8 15h2M14 15h2"/>',sum:'<path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6"/>',stats:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 3 3 6"/>'};
 function vTop(){
  const sub=[S.prog&&PROG[S.prog]?PROG[S.prog].n+(curTrain()?' · '+curTrain().n:''):'',S.date,S.group.trim()?'קבוצה של '+S.group.trim():''].filter(Boolean).map(esc).join(' · ');
- let h=`<div class="top"><div class="in"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="36" height="36"><path fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M8 19V12a4 4 0 0 1 4-4h7M45 8h7a4 4 0 0 1 4 4v7M56 45v7a4 4 0 0 1-4 4h-7M19 56h-7a4 4 0 0 1-4-4v-7"/><g fill="currentColor"><rect x="17" y="33" width="9.5" height="14" rx="1.6" opacity=".55"/><rect x="27.25" y="22" width="9.5" height="25" rx="1.6"/><rect x="37.5" y="38" width="9.5" height="9" rx="1.6" opacity=".55"/><path d="M32 12.2l1.55 3.15 3.45.5-2.5 2.45.6 3.45L32 20.1l-3.1 1.65.6-3.45-2.5-2.45 3.45-.5z"/></g></svg></span><div><b>יומן מגבש</b><small>${sub}</small></div><div class="cnt"><b>${activeN().length}/${S.n}</b><small>פעילים</small></div>${S.view==='run'?'':`<button class="rsw" data-a="h-open" aria-label="מרכז השליטה"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>${changes().length?'<i class="hdot"></i>':''}</button>`}<button class="rsw" data-a="t-rsw" aria-label="החלף תפקיד"><svg viewBox="0 0 24 24" aria-hidden="true">${SWAP}</svg></button></div></div>`;
+ let h=`<div class="top"><div class="in"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="36" height="36"><path fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" d="M8 19V12a4 4 0 0 1 4-4h7M45 8h7a4 4 0 0 1 4 4v7M56 45v7a4 4 0 0 1-4 4h-7M19 56h-7a4 4 0 0 1-4-4v-7"/><g fill="currentColor"><rect x="17" y="33" width="9.5" height="14" rx="1.6" opacity=".55"/><rect x="27.25" y="22" width="9.5" height="25" rx="1.6"/><rect x="37.5" y="38" width="9.5" height="9" rx="1.6" opacity=".55"/><path d="M32 12.2l1.55 3.15 3.45.5-2.5 2.45.6 3.45L32 20.1l-3.1 1.65.6-3.45-2.5-2.45 3.45-.5z"/></g></svg></span><div><b>יומן מגבש</b><small>${sub}</small></div><div class="cnt"><b>${activeN().length}/${S.n}</b><small>פעילים</small></div><button class="hback" data-a="h-open" aria-label="חזרה למרכז השליטה">${changes().length?'<i class="hdot"></i>':''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>${S.view==='run'?'':'מרכז השליטה'}</button></div></div>`;
  if(S.view==='run'&&S.acts.length)h+=`<div class="strip"><div class="in">${S.acts.map((a,i)=>`<button class="${i===S.cur&&!S.picking?'cur':''} ${a.done?'done':''}" data-a="act" data-i="${i}">${i+1}. ${esc(short(a.name))}</button>`).join('')}<button class="${S.picking?'cur':''} addb" data-a="addnew" aria-label="הוסף אקט">+ אקט</button></div></div>`;
  return h;
 }
@@ -1253,6 +1275,7 @@ function vStats(){
 function vTabs(){return [['setup','הגדרות'],['run','רישום'],['sum','סיכום'],['stats','משתתפים']].map(([v,l])=>`<button class="${S.view===v?'cur':''}" data-a="view" data-v="${v}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[v]}</svg>${l}</button>`).join('')}
 function render(){
  if(ROLE.r!=='coach'||ROLE.pick)return tRender();
+ if(coachSignup())return cobSignupRender();
  if(UI.hub)return hRender();
  if(S.cur>=S.acts.length)S.cur=Math.max(0,S.acts.length-1);
  $('#top').innerHTML=vTop();
@@ -4017,15 +4040,16 @@ normGroups=function(L){const src=arr(L).filter(isObj);return _normGroupsO(L).map
  g.days=g.days.map(d=>{const z=arr(r.days).find(x=>isObj(x)&&+x.d===d.d)||{};return Object.assign(d,{k:GKIND[z.k]?z.k:''})});
  g.count=nOr(r.count,1,60,'');g.gdate=pDate(r.gdate)?String(r.gdate).trim().slice(0,10):'';return g})};
 HUB.groups=normGroups(HUB.groups);HUB.planCfg=normCfg(HUB.planCfg);
-HUB.profile.area=S2(HUB.profile.area,60);HUB.profile.bg=arr(HUB.profile.bg).filter(k=>BGN[k]);
+HUB.profile.area=S2(HUB.profile.area,60);HUB.profile.bg=arr(HUB.profile.bg).filter(k=>BGN[k]);HUB.profile.role=S2(HUB.profile.role,10);HUB.profile.prog=PROG[HUB.profile.prog]?HUB.profile.prog:'';
 const _migrateHubO=migrateHub;migrateHub=function(h){const x=_migrateHubO(h);x.profile.area=S2(x.profile.area,60);x.profile.bg=arr(x.profile.bg).filter(k=>BGN[k]);return x};
 const _hubPublicO=hubPublic;hubPublic=function(h){const o=_hubPublicO(h);o.groups=(o.groups||[]).map(g=>{const z=Object.assign({},g);delete z.count;return z});
  const c=Object.assign({},o.planCfg);delete c.baseRun;delete c.basePull;o.planCfg=c;return o};
 
 /* ---------- state ---------- */
 cobState=function(){if(UI.cob)return UI.cob;const p=HUB.profile,c=HUB.planCfg;
- UI.cob=Object.assign({step:1,name:p.name,team:p.team,area:p.area||'',years:p.years,bg:(p.bg||[]).slice(),groups:JSON.parse(JSON.stringify(HUB.groups)),fill:true},JSON.parse(JSON.stringify(c)));return UI.cob};
-const COBN=7;
+ UI.cob=Object.assign({step:1,name:p.name,team:p.team,area:p.area||'',years:p.years,bg:(p.bg||[]).slice(),role:p.role||'',intro:p.intro||'',wa:p.wa||'',showWa:!!p.showWa,bring:(HUB.bringPick||[]).slice(),prog:p.prog||(HUB.groups[0]||{}).prog||S.prog||'y',groups:JSON.parse(JSON.stringify(HUB.groups)),fill:true},JSON.parse(JSON.stringify(c)));return UI.cob};
+const COBN=8;
+const ROLEN={head:'מאמן ראשי',asst:'עוזר מאמן',solo:'מאמן פרטי'};
 hCob=function(){const o=cobState(),st=o.step,N=COBN,bar=`<div class="obbar" aria-hidden="true">${Array.from({length:N},(_,i)=>`<i class="${i<st?'on':''}"></i>`).join('')}</div>`;
  const head=(t,s)=>`<button class="g s back" data-a="h-cobx">→ ${HUB.profile.onboarded?'ללוח הבקרה':'אחר כך'}</button><div class="ah"><small>שלב ${st} מתוך ${N}${s?' · '+s:''}</small><h1>${t}</h1></div>${bar}`;
  const q=(t,body,hint)=>`<div class="obqq"><span class="lbl">${t}</span>${body}${hint?`<p class="hint">${hint}</p>`:''}</div>`;
@@ -4033,7 +4057,7 @@ hCob=function(){const o=cobState(),st=o.step,N=COBN,bar=`<div class="obbar" aria
  if(st===1)h=`${head('עליך','מה החניכים רואים')}<div class="card obq"><label class="lbl" for="cobn">איך קוראים לך?</label><input id="cobn" data-cob="name" value="${esc(o.name||'')}" maxlength="40" placeholder="למשל: אבי">
   <label class="lbl" for="cobt" style="margin-top:14px">איך קוראים לקבוצה שלך?</label><input id="cobt" data-cob="team" value="${esc(o.team||'')}" maxlength="60" placeholder="למשל: כושר קרבי רעננה">
   <label class="lbl" for="coba" style="margin-top:14px">באיזו עיר או אזור אתם מתאמנים?</label><input id="coba" data-cob="area" value="${esc(o.area||'')}" maxlength="60" placeholder="למשל: השרון"></div>
-  <div class="card obq">${q('כמה זמן אתה מאמן?',cq('years',YEARSN,o))}${q('מה הרקע שלך? (אפשר כמה)',cm('bg',BGN,o),'הוותק והרקע נשארים אצלך ולא נשלחים לחניכים.')}</div>`;
+  <div class="card obq">${q('מה התפקיד שלך?',cq('role',ROLEN,o))}${q('לאיזה גיבוש אתה מאמן בעיקר?',`<div class="seg seg3">${Object.entries(PROG).map(([k,v])=>`<button class="${o.prog===k?'on':''}" data-a="h-cobq" data-k="prog" data-v="${k}">${v.n}</button>`).join('')}</div>`,'זה גם הגיבוש שנבחר מראש כשאתה רושם אימון.')}${q('כמה זמן אתה מאמן?',cq('years',YEARSN,o))}${q('מה הרקע שלך? (אפשר כמה)',cm('bg',BGN,o),'הוותק והרקע נשארים אצלך ולא נשלחים לחניכים.')}</div>`;
  if(st===2)h=`${head('הקבוצות שלך','ימים, שעות וסוג אימון')}<p class="hint">לכל קבוצה ימים קבועים, ולכל יום סוג אימון. התוכנית של החניך נבנית סביב זה: אחרי ספרינטים בקבוצה הוא לא יקבל ספרינטים לבד, ואחרי יום קשה מגיע יום קל.</p>
   ${o.groups.map((g,i)=>`<div class="card cgrp"><div class="row"><b class="sp">${esc(g.name||'קבוצה '+(i+1))}</b><button class="s g" data-a="h-grp" data-i="${i}">עריכה</button></div><small>${esc([PROG[g.prog].n,g.days.map(d=>DAYL[d.d]+(d.t?' '+d.t:'')+(d.k?' '+GKIND[d.k]:'')).join(', '),g.count?g.count+' חניכים':'',g.gdate?'גיבוש '+g.gdate:''].filter(Boolean).join(' · '))}</small></div>`).join('')||'<div class="empty">עוד אין קבוצות. אפשר גם בלי, ואז כל חניך מסמן לבד את ימי האימון שלו.</div>'}
   <button class="g" style="width:100%" data-a="h-grp" data-i="-1">+ קבוצה</button>`;
@@ -4052,7 +4076,11 @@ hCob=function(){const o=cobState(),st=o.step,N=COBN,bar=`<div class="obbar" aria
   <div class="card obq" style="margin-top:12px">${o.auto!=='manual'?q('בכמה עולים בשבוע טוב?',sl('rise','crise',[5,15,1],{label:'עלייה שבועית'}),'10% זה המקובל. לא יותר מ-15% מעל הממוצע של שלושת השבועות האחרונים, בכל מקרה.'):''}
   ${q('כמה ימים לפני הגיבוש רק אימונים קלים?',sl('taper','ctaper',[2,7,1],{label:'ימים קלים לפני הגיבוש'}))}</div>
   <div class="sec">תמיד, בכל מצב</div><ul class="wwhy"><li>כאב שחניך מסמן גובר על הכול.</li><li>אין שני ימים קשים ברצף, כולל אימוני הקבוצה.</li><li>מתחת לגיל 16 התוכנית קלה יותר.</li><li>חניך שלא השלים אימונים מקבל שבוע קצר יותר, לא ארוך יותר.</li></ul>`;
- if(st===7){h=`${head('סיכום')}<dl class="afacts"><div><dt>שם</dt><dd>${esc(o.name||'—')}</dd></div><div><dt>קבוצה</dt><dd>${esc(o.team||'—')}</dd></div><div><dt>קבוצות</dt><dd>${o.groups.length||'אין'}</dd></div><div><dt>לבד בשבוע</dt><dd>עד ${o.maxSolo}, עד ${FMT.csoloMax(o.soloMax)}</dd></div>
+ if(st===7)h=`${head('מה החניכים רואים','לא חובה')}<div class="card obq"><label class="lbl" for="cobi">כמה מילים עליך ועל הקבוצה</label><textarea id="cobi" data-cob="intro" rows="3" maxlength="300" placeholder="למשל: מאמן כושר קרבי כבר 6 שנים. מתאמנים פעמיים בשבוע בפארק, כל הרמות מוזמנות.">${esc(o.intro||'')}</textarea>
+  <label class="lbl" for="cobw" style="margin-top:14px">מספר וואטסאפ לשאלות של חניכים</label><input id="cobw" data-cob="wa" value="${esc(o.wa||'')}" inputmode="tel" maxlength="20" placeholder="050-0000000" dir="ltr">
+  <button class="ack ${o.showWa?'on':''}" data-a="h-cobwa" aria-pressed="${o.showWa}" style="margin-top:10px"><i aria-hidden="true"></i><span><b>להציג את המספר לחניכים</b><small>בלי סימון, המספר נשאר רק אצלך</small></span></button></div>
+  <div class="card obq">${q('מה החניכים מביאים לכל אימון? (אפשר כמה)',`<div class="chips obch">${[...new Set([...BRING0,...o.bring])].map(b=>{const on=o.bring.includes(b);return `<button class="${on?'on':''}" aria-pressed="${on}" data-a="h-cobbr" data-v="${esc(b)}">${esc(b)}</button>`}).join('')}</div>`,'זה נכנס אוטומטית לכל אימון חדש בלוח. אפשר לשנות לכל אימון.')}</div>`;
+ if(st===8){h=`${head('סיכום')}<dl class="afacts"><div><dt>שם</dt><dd>${esc(o.name||'—')}</dd></div><div><dt>קבוצה</dt><dd>${esc(o.team||'—')}</dd></div><div><dt>גיבוש</dt><dd>${PROG[o.prog]?PROG[o.prog].n:'—'}</dd></div><div><dt>קבוצות</dt><dd>${o.groups.length||'אין'}</dd></div><div><dt>לבד בשבוע</dt><dd>עד ${o.maxSolo}, עד ${FMT.csoloMax(o.soloMax)}</dd></div>
   <div><dt>קשים בשבוע</dt><dd>עד ${o.maxHard}</dd></div><div><dt>מנוחה</dt><dd>${o.restMin===1?'יום':o.restMin===2?'יומיים':'שלושה ימים'} בשבוע</dd></div><div><dt>שבוע קל</dt><dd>כל ${o.deload} שבועות</dd></div><div><dt>כאב</dt><dd>${PAINM[o.painMode][0]}</dd></div>
   <div><dt>שינויים</dt><dd>${AUTON[o.auto][0]}${o.auto!=='manual'?', עד '+o.rise+'%':''}</dd></div><div><dt>לפני גיבוש</dt><dd>${o.taper} ימים קלים</dd></div><div><dt>דגש</dt><dd>${o.focus.map(k=>FOCUSN[k]).join(', ')||'בלי'}</dd></div></dl>
   ${o.groups.some(g=>g.days.length)?`<button class="ack ${o.fill?'on':''}" data-a="h-cobfill" aria-pressed="${o.fill}"><i aria-hidden="true"></i><span><b>למלא את לוח האימונים לשבועיים הקרובים</b><small>לפי ימי הקבוצות. אפשר לערוך או לבטל כל אימון</small></span></button>`:''}
@@ -4083,6 +4111,8 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.cbr&&UI.cob)
 Object.assign(HA,{
  'h-cobunk':d=>{cobState()[d.k]=''},
  'h-cgunk':d=>{if(UI.cg)UI.cg[d.k]=''},
+ 'h-cobwa':()=>{const o=cobState();o.showWa=!o.showWa},
+ 'h-cobbr':d=>{const o=cobState(),i=o.bring.indexOf(d.v);if(i<0)o.bring.push(d.v);else o.bring.splice(i,1)},
  'h-coby':()=>{const o=cobState();o.youngLight=!o.youngLight},
  'h-cobs':d=>{cobState().step=aClamp(+d.s||1,1,COBN);scrollTo(0,0)},
  'h-grp':d=>{const o=cobState(),i=+d.i;UI.cgi=i;UI.cg=i>=0&&o.groups[i]?JSON.parse(JSON.stringify(o.groups[i])):{id:rid(),name:'',prog:S.prog||'y',days:[],kind:'mixed',place:'',age:'',level:'',count:'',gdate:''};UI.sheet='h-grp'},
@@ -4091,9 +4121,83 @@ Object.assign(HA,{
   if(gd&&!pDate(gd)){toast('תאריך בפורמט 15.01.27');return 'skip'}
   g.days.forEach(x=>x.t=t);g.name=(($('#cgn')||{}).value||'').trim().slice(0,40);g.place=(($('#cgp')||{}).value||'').trim().slice(0,80);g.gdate=gd;
   if(!g.days.length){toast('בחר לפחות יום אחד');return 'skip'}const n=normGroups([g])[0];if(UI.cgi>=0)o.groups[UI.cgi]=n;else o.groups.push(n);UI.sheet=null;toast('הקבוצה נשמרה')},
- 'h-cobfin':()=>{const o=cobState();Object.assign(HUB.profile,{name:String(o.name||'').trim().slice(0,40),team:String(o.team||'').trim().slice(0,60),area:String(o.area||'').trim().slice(0,60),years:YEARSN[o.years]?o.years:'',bg:o.bg.filter(k=>BGN[k]),onboarded:true});
-  HUB.groups=normGroups(o.groups);HUB.planCfg=normCfg(o);const n=o.fill?fillSched():0;hSave();UI.cob=null;hGo('dash');toast(n?`נשמר. נוספו ${n} אימונים ללוח`:'נשמר. החניכים יקבלו את זה בעדכון הבא')}});
+ 'h-cobfin':()=>{const o=cobState();Object.assign(HUB.profile,{role:ROLEN[o.role]?o.role:'',prog:PROG[o.prog]?o.prog:'y',intro:String(o.intro||'').trim().slice(0,300),wa:String(o.wa||'').replace(/[^\d+\-\s]/g,'').trim().slice(0,20),showWa:!!o.showWa&&!!String(o.wa||'').trim(),name:String(o.name||'').trim().slice(0,40),team:String(o.team||'').trim().slice(0,60),area:String(o.area||'').trim().slice(0,60),years:YEARSN[o.years]?o.years:'',bg:o.bg.filter(k=>BGN[k]),onboarded:true});
+  HUB.bringPick=o.bring.slice(0,12);if(!hasData(S)&&PROG[o.prog])S.prog=o.prog;HUB.groups=normGroups(o.groups);HUB.planCfg=normCfg(o);const n=o.fill?fillSched():0;hSave();UI.cob=null;hGo('dash');toast(n?`נשמר. נוספו ${n} אימונים ללוח`:'נשמר. החניכים יקבלו את זה בעדכון הבא')}});
 Object.assign(TA,HA);
+/* ---------- coach shell v2: sign up first, clear top, bottom tabs, a profile page; logging a session is a choice inside ---------- */
+const HTABS=[['dash','בית','<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>'],['people','חניכים','<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.3.2 4 1.8 4.5 4.8"/>'],
+ ['sched','לוח','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'],['content','תוכן','<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>'],
+ ['me','פרופיל','<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/>']];
+const HGRP={dash:['dash','posts','rules','see','publish','weeks','plans'],people:['people','person','map'],sched:['sched'],content:['content','edit'],me:['me','cob']};
+const HTITLE={dash:'מרכז השליטה',people:'חניכים',person:'חניך',map:'שיוך מספרים',sched:'לוח אימונים',posts:'הודעות לקבוצה',content:'תוכן',edit:'עריכת מאמר',rules:'המלצות',see:'מה החניכים רואים',publish:'שליחת עדכון',weeks:'סיכומי שבוע',plans:'תוכניות 8 שבועות',me:'הפרופיל שלי',cob:'הגדרות מאמן'};
+if(!HV.includes('me'))HV.push('me');
+const avatar=n=>`<span class="av" aria-hidden="true">${esc((String(n||'').trim()[0])||'מ')}</span>`;
+const coachSignup=()=>ROLE.r==='coach'&&!ROLE.pick&&!HUB.profile.onboarded&&!UI.cobLater&&!hasData(S);
+
+/* the coach lands in the control center, not in the session logger */
+/* an open session resumes where it was */
+UI.hub=!hasData(S);
+
+hTop=function(){const n=changes().length,p=HUB.profile;return `<div class="top htop"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span>
+ <div class="htt"><b>${HTITLE[UI.hv]||'מרכז השליטה'}</b><small>${esc(p.name||'מאמן')}${p.team?' · '+esc(p.team):''}</small></div>
+ <span class="tra"> <button class="tme" data-a="h-go" data-v="me" aria-label="הפרופיל שלי">${avatar(p.name)}</button></span></div></div>`};
+function hTabs(){return HTABS.map(([v,l,ic])=>{const on=(HGRP[v]||[v]).includes(UI.hv);return `<button class="${on?'cur':''}" data-a="h-go" data-v="${v}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}</button>`}).join('')}
+
+/* sign-up screen (full screen, before anything else) */
+function cobSignupRender(){const top=$('#top'),app=$('#app'),tabs=$('#tabs');$('#dock').innerHTML='';document.body.classList.remove('dock');tabs.hidden=true;tabs.innerHTML='';document.body.dataset.prog=(UI.cob&&UI.cob.prog)||'';
+ const o=cobState();let h=hCob().replace(/<button class="g s back" data-a="h-cobx">[^<]*<\/button>/,'');
+ if(o.step===1)h=h.replace(/<h1>עליך<\/h1>/,'<h1>הרשמה כמאמן</h1>').replace('<div class="card obq">',`<div class="card cobintro"><b>שתי דקות, ואז הכול מוכן</b><p>הפרטים שלך, הקבוצות וימי האימון, ואיך התוכנית של החניכים מתנהגת. אחרי ההרשמה אפשר לרשום אימונים, לשלוח הודעות ולעקוב אחרי כל חניך.</p></div><div class="card obq">`)
+  +`<div class="wrap cobskip"><button class="g obl" data-a="h-coblater">רק לרשום אימון עכשיו, אירשם אחר כך</button><button class="g obl" data-a="t-rsw">אני לא מאמן, חזרה למסך הפתיחה</button></div>`;
+ top.innerHTML=`<div class="top htop"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span><div class="htt"><b>יומן מגבש</b><small>הרשמה כמאמן</small></div></div></div>`;app.innerHTML=h;renderSheet()}
+
+const _hRenderUI=hRender;
+hRender=function(){const tabs=$('#tabs');
+ if(UI.hv==='me'){$('#dock').innerHTML='';document.body.classList.remove('dock');document.body.dataset.prog=S.prog||'';$('#app').innerHTML=hMe()+pubBar();$('#top').innerHTML=hTop()}else _hRenderUI();
+ if(UI.hv==='cob'&&!HUB.profile.onboarded){tabs.hidden=true;tabs.innerHTML='';return}
+ tabs.hidden=false;tabs.innerHTML=hTabs();tabs.classList.add('htabs');renderSheet()};
+const _tRenderUI=tRender;tRender=function(){$('#tabs').classList.remove('htabs');return _tRenderUI()};
+
+/* ---------- home: start / resume a session first, then everything else as tiles ---------- */
+const TILES=[['posts','הודעות לקבוצה','h-go'],['weeks','סיכומי שבוע','h-go'],['plans','תוכניות 8 שבועות','h-go'],['rules','המלצות לחניכים','h-go'],['see','מה החניכים רואים','h-go'],['publish','שליחת עדכון','h-go'],['cob','קבוצות ותוכנית','h-cob']];
+const _hDashUI=hDash;
+hDash=function(){let h=_hDashUI();const open=hasData(S),a=open&&S.acts.length;
+ const start=`<div class="card hstart"><div><b>${open?'יש אימון פתוח':'רישום אימון'}</b><span>${open?esc([S.date,S.prog&&PROG[S.prog]?PROG[S.prog].n:'',a?S.acts.length+' אקטים':''].filter(Boolean).join(' · ')):'סדר הגעה, ציונים והערות לכל חניך, בזמן האימון'}</span></div><button class="p" data-a="h-close">${open?'המשך לרשום':'התחל אימון'}</button></div>`;
+ const tiles=`<div class="sec">כל הכלים</div><div class="htiles">${TILES.map(([v,l,a])=>`<button class="htile" data-a="${a}" data-v="${v}">${l}${v==='publish'&&changes().length?` <i class="hbad">${changes().length}</i>`:''}${v==='weeks'&&arr(HUB.wks).some(x=>!x.seen)?' <i class="hbad">חדש</i>':''}</button>`).join('')}</div>`;
+ h=h.replace('<h1>לוח בקרה</h1>',`<h1>שלום${HUB.profile.name?', '+esc(HUB.profile.name):''}</h1>`).replace('<button class="g" data-a="h-cob">קבוצות ותוכנית</button><button class="g" data-a="h-go" data-v="weeks">סיכומי שבוע</button>','').replace('הגדרת מאמן: 5 שלבים קצרים','ההרשמה כמאמן לא הושלמה').replace('>להתחיל</button>','>להשלים עכשיו</button>');
+ const i=h.indexOf('</div>',h.indexOf('class="ah"'));h=i>0?h.slice(0,i+6)+start+h.slice(i+6):start+h;
+ return h.replace(/<\/div>$/,tiles+'</div>')};
+
+/* ---------- profile ---------- */
+function hMe(){const p=HUB.profile,c=HUB.planCfg,G=HUB.groups;
+ const row=(t,v)=>v?`<div><dt>${t}</dt><dd>${v}</dd></div>`:'';
+ const sec=(t,s,body)=>`<div class="card mesec"><div class="row"><b class="sp">${t}</b><button class="s g" data-a="h-cobedit" data-s="${s}">עריכה</button></div>${body}</div>`;
+ return `<div class="wrap"><div class="mehead">${avatar(p.name)}<div><h1>${esc(p.name||'מאמן')}</h1><small>${esc([ROLEN[p.role],p.team,p.area].filter(Boolean).join(' · ')||'מאמן כושר קרבי')}</small></div></div>
+ ${!p.onboarded?`<div class="card cobban"><b>ההרשמה לא הושלמה</b><p>בלי הקבוצות וההגדרות, התוכנית של החניכים לא מתאימה לקבוצה שלך.</p><button class="p" data-a="h-cob">להשלים את ההרשמה</button></div>`:''}
+ ${sec('הפרטים שלי',1,`<dl class="afacts">${row('גיבוש',PROG[p.prog]?PROG[p.prog].n:'')}${row('ותק',YEARSN[p.years]||'')}${row('רקע',(p.bg||[]).map(k=>BGN[k]).join(', '))}${row('וואטסאפ',p.wa?(p.showWa?'מוצג לחניכים':'רק אצלך'):'')}</dl>`)}
+ ${sec('הקבוצות',2,G.length?G.map(g=>`<p class="meg"><b>${esc(g.name||'קבוצה')}</b> · ${esc(g.days.map(d=>DAYL[d.d]+(d.t?' '+d.t:'')).join(', ')||'בלי ימים')}${g.place?' · '+esc(g.place):''}</p>`).join(''):'<p class="hint">עוד אין קבוצות.</p>')}
+ ${sec('התוכנית של החניכים',4,`<dl class="afacts">${row('לבד בשבוע','עד '+c.maxSolo+', עד '+FMT.csoloMax(c.soloMax))}${row('קשים בשבוע','עד '+c.maxHard)}${row('מנוחה',c.restMin+' ימים')}${row('שבוע קל','כל '+c.deload+' שבועות')}${row('שינויים',AUTON[c.auto][0])}${row('לפני גיבוש',c.taper+' ימים קלים')}</dl>`)}
+ ${sec('מה החניכים רואים עליי',7,`<p class="hint" style="margin:6px 0 0">${p.intro?esc(p.intro):'עוד לא כתבת כמה מילים על הקבוצה.'}</p>`)}
+ <div class="sec">גיבוי ומעבר</div>
+ <div class="card mesec"><button class="g mebtn" data-a="h-go" data-v="publish">גיבוי ושחזור של הנתונים</button><button class="g mebtn" data-a="h-close">לרשום אימון</button>
+ <button class="g mebtn" data-a="t-rsw">מעבר למצב חניך / יציאה למסך הפתיחה</button><p class="hint">הנתונים נשמרים במכשיר הזה. יציאה לא מוחקת כלום, ואפשר לחזור בכל רגע.</p></div></div>`}
+
+Object.assign(HA,{
+ 'h-coblater':()=>{UI.cobLater=true;UI.hub=false;UI.cob=null;scrollTo(0,0)},
+ 'h-cobedit':d=>{UI.cob=null;cobState().step=aClamp(+d.s||1,1,COBN);UI.hv='cob';UI.hub=true;UI.sheet=null;scrollTo(0,0)}});
+const _cobfinUI=HA['h-cobfin'];HA['h-cobfin']=d=>{const r=_cobfinUI(d);UI.cobLater=false;UI.hub=true;return r};
+const _cobxUI=HA['h-cobx'];HA['h-cobx']=d=>{const r=_cobxUI(d);if(HUB.profile.onboarded)hGo('me');return r};
+Object.assign(TA,HA);
+
+/* ---------- trainee: one clear profile button instead of two icons; profile card in settings ---------- */
+const _tTopUI=tTop;
+tTop=function(ob){if(ob)return _tTopUI(ob);const h=_tTopUI(ob);return h.replace(/<span class="tra">[\s\S]*<\/span><\/div><\/div>$/,`<span class="tra"><button class="tme ${T.view==='tset'?'on':''}" data-a="t-go" data-v="tset" aria-label="הפרופיל וההגדרות שלי">${avatar(T.name||'ח')}</button></span></div></div>`)};
+const _tSetUI=tSet;
+tSet=function(){const h=_tSetUI().replace('<h1>הגדרות ונתונים</h1>','<h1>הפרופיל וההגדרות</h1>'),p=T.prof,c=mainCoach(),g=c&&(c.groups||[]).find(x=>x.id===p.groupId);
+ const card=`<div class="mehead">${avatar(T.name||'ח')}<div><h1>${esc(T.name||'החניך')}</h1><small>${esc([T.prog?PROG[T.prog].n:'',AGEN[p.age]?'גיל '+AGEN[p.age]:'',g?g.name:p.group?'בקבוצה':'מתאמן לבד'].filter(Boolean).join(' · '))}</small></div></div>
+ <div class="card mesec"><div class="row"><b class="sp">הפרופיל שלי</b><button class="s g" data-a="t-prof">עריכה</button></div>
+ <dl class="afacts">${p.done?`<div><dt>רמה</dt><dd>${LVLN((curWeek()||{}).eff||p.level||1)}</dd></div><div><dt>לבד בשבוע</dt><dd>${p.soloDays??'—'}</dd></div><div><dt>מתאמן</dt><dd>${FMT.trainedM(p.trainedM===''?0:p.trainedM)}</dd></div><div><dt>גיבוש</dt><dd>${esc(T.gdate||'לא נקבע')}</dd></div>`:'<div><dt>תוכנית</dt><dd>עוד לא נבנתה</dd></div>'}</dl></div>
+ <div class="card mesec"><button class="g mebtn" data-a="t-rsw">מעבר למצב מאמן / יציאה למסך הפתיחה</button><p class="hint">יציאה לא מוחקת כלום. הנתונים שלך נשארים בטלפון ואפשר לחזור בכל רגע.</p></div>`;
+ const i=h.indexOf('</div>',h.indexOf('class="ah"'));return i>0?h.slice(0,i+6)+card+h.slice(i+6):card+h};
 
 const $$=s=>[...document.querySelectorAll(s)];
 /* ---------- full backup to a file, restore with merge/replace, undo, weekly reminder ---------- */
