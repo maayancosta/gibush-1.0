@@ -973,6 +973,13 @@ textarea{width:100%;box-sizing:border-box}
 .hstart:has(.hqs){flex-direction:column;align-items:stretch}
 .hattn{display:grid;gap:6px;border-inline-start:4px solid #d9a400}.hattr{gap:8px;padding:6px 0;border-top:1px solid var(--line)}.hattr .s{min-height:44px;white-space:nowrap}.hattr .x{min-width:44px;min-height:44px}
 .hattr span{font-size:.92rem;line-height:1.4}
+.lshow{margin:4px 2px 8px}.lnk{background:none;border:0;padding:0 2px;color:var(--acc);font:inherit;text-decoration:underline;min-height:32px;cursor:pointer}
+.svrow{display:grid;gap:6px;margin-bottom:8px}.svrow .s{justify-self:start;min-height:44px}
+.abrand{display:flex;gap:12px;align-items:center;margin:6px 0 10px}.abrand .mark{width:44px;height:44px;display:block}.abrand .mark svg{width:100%;height:100%}.abrand div{display:grid}.abrand small{color:var(--mut)}
+.abt p{margin:6px 0 0;line-height:1.5}.abtn{display:block;width:100%;text-align:center;min-height:46px;margin-top:10px;text-decoration:none;line-height:46px;padding:0 12px}
+.abver{margin-top:12px;color:var(--mut)}.abver .s{min-height:44px}.adelb{display:block;margin:16px auto 4px;color:#e5534b}.adel{border-color:#e5534b}.adel p{line-height:1.5}
+.seg .fs0{font-size:15px}.seg .fs1{font-size:19px}.seg .fs2{font-size:23px}
+.scimg{display:block;width:60%;max-width:260px;margin:8px auto;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -4212,6 +4219,23 @@ tSheet=function(){if(UI.sheet!=='t-test')return _tSheetQ();const sh=$('#sh'),el=
  ${Object.entries(TESTK).map(([k,t])=>`<div class="obqq"><span class="lbl">${t.n}</span>${slider(k,v[k]==null?'':v[k],{r:t.r,attr:'tv',unk:'לא עשיתי',unkA:'t-testunk',label:t.n,mid:k==='run3'?900:k==='pull'?5:k==='push'?25:40})}</div>`).join('')}
  <button class="p" style="width:100%;margin-top:10px" data-a="t-testsave">שמור את התוצאות</button>`};
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.tv&&UI.sheet==='t-test')sliderLive(t,TU.tv||(TU.tv={}),'tv')});
+/* ---------- learn tab: saved articles, a clear "showing content for X" line ---------- */
+const _tLearnS=tLearn;
+tLearn=function(){if(T.prof.progUnsure&&TU.lo==null)TU.lo=true;const sv=FEED.saved,c=mainCoach(),A=resolveArts(c),prog=T.prog||'y',others=!!TU.lo,isS=TU.lc==='saved';
+ if(isS&&!sv.length)TU.lc='';
+ let h=_tLearnS();
+ if(sv.length)h=h.replace(/(<div class="chips lcats"[^>]*>)/,`$1<button class="${isS?'on':''}" role="tab" aria-selected="${isS}" data-a="t-lcat" data-k="saved">שמורים (${sv.length})</button>`);
+ if(isS&&sv.length){const L=sv.map(id=>A.find(a=>a.id===id)).filter(Boolean).reverse(),a=h.indexOf('<div class="alist" id="alist">'),j=afterDiv(h,'<div class="alist" id="alist">');
+  const list=`<div class="alist" id="alist">${L.map(x=>`<div class="svrow">${artCard(x,new Set())}<button class="s g" data-a="t-unsave" data-id="${esc(x.id)}">הסר</button></div>`).join('')}</div>`;
+  return a>0&&j>0?h.slice(0,a)+list+h.slice(j):h}
+ const line=T.prof.progUnsure?`<p class="hint lshow">מציג הכול, כי עוד לא בחרת גיבוש</p>`:others?`<p class="hint lshow">מציג הכול · <button class="lnk" data-a="t-lothers">רק ${esc(PROG[prog].n)}</button></p>`:`<p class="hint lshow">מציג תוכן ל${esc(PROG[prog].n)} · <button class="lnk" data-a="t-lothers">הצג הכול</button></p>`;
+ h=h.replace('<div class="alist" id="alist">',line+'<div class="alist" id="alist">');
+ if(!others&&h.includes('<div class="empty">לא נמצאו מאמרים.</div>')){const q=(TU.lq||'').trim();const n=A.filter(a=>a.cat!=='guide'&&a.progs.length&&!a.progs.includes(prog)&&(!q||(a.title+' '+a.sub).includes(q))).length;
+  if(n)h=h.replace('<div class="empty">לא נמצאו מאמרים.</div>',`<div class="empty">אין תוצאות ל${esc(PROG[prog].n)}. נמצאו ${n} בגיבושים אחרים.<br><button class="g s" style="margin-top:10px" data-a="t-lothers">הצג אותם</button></div>`)}
+ return h};
+const _tArtS=tArt;
+tArt=function(){return _tArtS().replace('>שמור ✓</button>','>נשמר. לחץ להסרה</button>')};
+Object.assign(TA,{'t-unsave':d=>{const i=FEED.saved.indexOf(d.id);if(i<0)return;FEED.saved.splice(i,1);fSave();toast('הוסר מהשמורים',()=>{FEED.saved.splice(i,0,d.id);fSave();render()})}});
 /* ---------- coach: onboarding (5 steps), groups with a recurring schedule, plan settings, weekly summaries ---------- */
 const YEARSN={'0':'שנה ראשונה','1-3':'1–3 שנים','3-5':'3–5 שנים','5+':'5 ומעלה'};
 const GAGEN={'14-16':'14–16','16-18':'16–18','18+':'18 ומעלה','mix':'מעורב'};
@@ -4730,6 +4754,76 @@ const _tHomeI=tHome;tHome=function(){const h=_tHomeI(),c=installCard('home');if(
 const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.indexOf('<div class="card mesec"><button class="g mebtn" data-a="t-rsw">');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
+/* ---------- about & support (both roles), text size, invite a coach ---------- */
+const APPV='20261203192534',SUPPORT_WA='',KUI='gibush-ui-v1';
+let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
+function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
+applyFs();
+function storeKB(){let n=0;try{Object.keys(localStorage).filter(k=>k.startsWith('gibush-')).forEach(k=>{n+=(localStorage.getItem(k)||'').length*2})}catch(e){}return Math.round(n/1024)}
+function aboutSheet(){const coach=ROLE.r==='coach',v=APPV.startsWith('__')?'פיתוח':APPV,fs=+UIP.fs||0;
+ const wa=SUPPORT_WA?`https://wa.me/${SUPPORT_WA}?text=${encodeURIComponent(`היי, יש לי שאלה על אפליקציית גיבוש. גרסה ${v}, ${coach?'מאמן':'חניך'}`)}`:'';
+ return `<div class="grab"></div><div class="row"><h2 class="sp">אודות ותמיכה</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <div class="abrand"><span class="mark" aria-hidden="true">${MARKSVG}</span><div><b>גיבוש</b><small>אימונים מותאמים לגיבושים, למאמנים ולחניכים</small></div></div>
+ <div class="card abt"><b>איפה הנתונים שלך</b><p>כל מה שאתה מכניס נשמר בטלפון שלך בלבד. מידע על כאבים ובריאות לא יוצא מהטלפון. המאמן רואה רק מה שאתה משתף איתו.</p><small class="hint">מקום בשימוש: ${storeKB()}KB</small></div>
+ <div class="card abt"><b>בריאות</b><p>האפליקציה לא מחליפה רופא או מאמן מוסמך. כאב חד או כאב שלא עובר זה סיבה לעצור ולהתייעץ.</p></div>
+ <span class="lbl">גודל טקסט</span><div class="seg seg3" role="radiogroup" aria-label="גודל טקסט">${['רגיל','גדול','גדול מאוד'].map((l,i)=>`<button role="radio" class="${fs===i?'on':''} fs${i}" aria-checked="${fs===i}" data-a="t-fs" data-v="${i}" aria-label="גודל טקסט ${l}">א</button>`).join('')}</div>
+ ${wa?`<a class="p abtn" href="${esc(wa)}" target="_blank" rel="noopener">שלח הודעה לתמיכה בוואטסאפ</a>`:''}
+ ${coach?'':`<button class="g abtn" data-a="t-invcoach">מכיר מאמן שיתאים לו? שלח לו קישור</button>`}
+ <div class="row abver"><span class="sp">גרסה <bdi>${esc(v)}</bdi></span><button class="s g" data-a="t-upd">בדוק עדכונים</button></div>
+`}
+const _tSheetAb=tSheet;
+tSheet=function(){if(UI.sheet!=='t-about')return _tSheetAb();const sh=$('#sh'),el=$('#shin');sh.classList.add('open');el.innerHTML=aboutSheet()};
+Object.assign(TA,{
+ 't-about':()=>{UI.sheet='t-about'},
+ 't-fs':d=>{UIP.fs=+d.v||0;try{localStorage.setItem(KUI,JSON.stringify(UIP))}catch(e){}applyFs()},
+ 't-upd':async()=>{try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(!r){toast('יש לך את הגרסה האחרונה');return 'skip'}await r.update();
+  if(r.waiting||r.installing)toast('יש גרסה חדשה',()=>location.reload());else toast('יש לך את הגרסה האחרונה')}catch(e){toast('אין חיבור לאינטרנט כרגע')}return 'skip'},
+ 't-invcoach':()=>{const url=location.origin+location.pathname+'?role=coach',txt='מצאתי אפליקציה לאימוני כושר קרבי. למאמנים יש בה רישום אימונים, תוכנית לכל חניך ומעקב:\n'+url;
+  if(navigator.share)navigator.share({text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');return 'skip'}});
+Object.assign(HA,{'t-about':TA['t-about']});
+/* entry points: trainee settings, coach profile */
+const _tSetAb=tSet;tSet=function(){return _tSetAb().replace(/<\/div>$/,`<button class="g abtn" data-a="t-about">אודות, תמיכה וגודל טקסט</button></div>`)};
+const _hMeAb=hMe;hMe=function(){return _hMeAb().replace(/<\/div><\/div>$/,`<button class="g mebtn" data-a="t-about">אודות, תמיכה וגודל טקסט</button></div></div>`)};
+/* ---------- trainee: share an achievement as a story image. coach: export results to Excel (CSV) ---------- */
+function wrapLines(ctx,text,max){const w=String(text).split(' '),L=[];let cur='';w.forEach(x=>{const t=cur?cur+' '+x:x;if(ctx.measureText(t).width>max&&cur){L.push(cur);cur=x}else cur=t});if(cur)L.push(cur);return L}
+async function shareCard(o){const W=1080,Hh=1920,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+ try{await document.fonts.ready}catch(e){}const ff=getComputedStyle(document.body).fontFamily||'sans-serif',acc=getComputedStyle(document.body).getPropertyValue('--acc').trim()||'#7ab929';
+ const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#0b1206');g.addColorStop(1,'#070707');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+ x.fillStyle=acc;x.fillRect(0,0,W,14);x.direction='rtl';x.textAlign='right';
+ x.fillStyle='#fff';x.font=`800 64px ${ff}`;x.fillText('גיבוש',W-90,170);x.fillStyle='rgba(255,255,255,.6)';x.font=`400 34px ${ff}`;x.fillText(o.sub||'',W-90,225);
+ let size=118,lines;x.font=`800 ${size}px ${ff}`;for(let i=0;i<4;i++){lines=wrapLines(x,o.title,W-180);if(lines.length<=2)break;size=Math.round(size*0.9);x.font=`800 ${size}px ${ff}`}
+ x.fillStyle='#fff';lines.slice(0,3).forEach((l,i)=>x.fillText(l,W-90,760+i*size*1.15));
+ if(o.big){x.direction='ltr';x.textAlign='center';x.fillStyle=acc;x.font=`800 150px ${ff}`;x.fillText(o.big,W/2,1180);x.direction='rtl';x.textAlign='right'}
+ if(o.line){x.fillStyle='rgba(255,255,255,.75)';x.font=`500 44px ${ff}`;wrapLines(x,o.line,W-180).slice(0,2).forEach((l,i)=>x.fillText(l,W-90,1330+i*60))}
+ x.fillStyle='rgba(255,255,255,.55)';x.font=`500 38px ${ff}`;x.fillText('מתאמן עם גיבוש',W-90,Hh-170);x.fillStyle=acc;x.direction='ltr';x.textAlign='left';x.fillText(location.host,90,Hh-170);
+ return await new Promise(r=>c.toBlob(r,'image/png'))}
+function bestTest(){const by={};T.tests.forEach(z=>(by[z.k]=by[z.k]||[]).push(z));let best=null;
+ Object.entries(by).forEach(([k,L])=>{if(L.length<2)return;L.sort((a,b)=>a.d<b.d?-1:1);const a=L[0].v,z=L.at(-1).v,t=TESTK[k],gain=t.lower?(a-z)/a:(z-a)/Math.max(1,a);if(gain>0&&(!best||gain>best.gain))best={k,a,z,gain}});return best}
+const _testsCardS=testsCard;
+testsCard=function(){const h=_testsCardS();return bestTest()?h.replace('<button class="s g" data-a="t-test">מבחן חדש</button>','<div class="row"><button class="s g" data-a="t-test">מבחן חדש</button><button class="s p" data-a="t-sharecard">שתף את השיפור</button></div>'):h};
+Object.assign(TA,{
+ 't-sharecard':()=>{const b=bestTest();if(!b)return 'skip';const t=TESTK[b.k];UI.sc={title:'השתפרתי ב'+t.n,big:t.f(b.a).replace(/[^\d:]/g,'')+' → '+t.f(b.z).replace(/[^\d:]/g,''),line:T.gdate?`מתכונן ל${PROG[T.prog||'y'].n}`:'',sub:PROG[T.prog||'y'].n,url:''};UI.sheet='t-sc';
+  shareCard(UI.sc).then(bl=>{if(!bl)return;UI.sc.blob=bl;UI.sc.url=URL.createObjectURL(bl);if(UI.sheet==='t-sc')renderSheet()})},
+ 't-scgo':async()=>{const o=UI.sc;if(!o||!o.blob)return 'skip';const f=new File([o.blob],'gibush.png',{type:'image/png'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return 'skip'}}catch(e){if(e&&e.name==='AbortError')return 'skip'}
+  const a=document.createElement('a');a.href=o.url;a.download='gibush.png';document.body.appendChild(a);a.click();a.remove();toast('התמונה נשמרה. פתח את אינסטגרם כדי להעלות לסטורי');return 'skip'}});
+const _tSheetS=tSheet;
+tSheet=function(){if(UI.sheet!=='t-sc'){if(UI.sc&&UI.sc.url){URL.revokeObjectURL(UI.sc.url);UI.sc=null}return _tSheetS()}const sh=$('#sh'),el=$('#shin'),o=UI.sc||{};sh.classList.add('open');
+ el.innerHTML=`<div class="grab"></div><div class="row"><h2 class="sp">שיתוף</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ ${o.url?`<img class="scimg" src="${o.url}" alt="${esc(o.title)}">`:'<p class="hint">מכין תמונה…</p>'}<p class="hint">בלי שם, בלי מאמן ובלי קבוצה.</p>
+ <button class="p" style="width:100%" data-a="t-scgo" ${o.url?'':'disabled'}>שתף</button>`};
+
+/* coach: CSV export */
+function csvCell(v){let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function isoOfD(ds){const t=pDate(ds);return t?aIso(t):ds}
+function resultsCsv(){const R=[['תאריך','קבוצה','אקט','סוג','סבב','מספר חניך','שם','מקום','ערך']];
+ allSessions().forEach(s=>{const m=mapOf(s.sid);for(let n=1;n<=(+s.n||0);n++){const it=s.get(n),pid=m[n],nm=pid?((ROSTER.people.find(p=>p.pid===pid)||{}).name||''):'';
+  (it.acts||[]).forEach(a=>{if(a.k==='order')(a.rounds||[]).forEach((r,ri)=>{if(r.p>0)R.push([isoOfD(s.date),s.group||'',a.name,'סדר הגעה',ri+1,n,nm,r.p,''])});
+   else if(a.k==='score'&&a.v!=='')R.push([isoOfD(s.date),s.group||'',a.name,'ניקוד','',n,nm,a.p||'',a.v])})}});
+ return '﻿'+R.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n'}
+function csvDownload(){const blob=new Blob([resultsCsv()],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='gibush-results-'+aIso(Date.now())+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('הקובץ ירד. אפשר לפתוח אותו באקסל או בגוגל שיטס')}
+Object.assign(HA,{'h-csv':()=>{csvDownload();return 'skip'}});Object.assign(TA,HA);
+const _hMeS=hMe;hMe=function(){return _hMeS().replace('<button class="g mebtn" data-a="h-close">לרשום אימון</button>','<button class="g mebtn" data-a="h-csv">ייצוא התוצאות לאקסל</button><button class="g mebtn" data-a="h-close">לרשום אימון</button>')};
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
