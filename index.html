@@ -960,6 +960,12 @@ textarea{width:100%;box-sizing:border-box}
 .trend .gl{stroke:var(--line);stroke-dasharray:3 4}.trend text{font-size:12px;fill:var(--mut)}.trend .tv{fill:var(--txt,currentColor);font-weight:700}
 .rempty{display:grid;gap:10px}.rempty p{margin:0}.rwait{margin:6px 2px 0}
 .card.td b.tdt{border:0;padding:0;display:block;background:none;border-radius:0;text-align:start;min-height:0}
+.tqq{display:grid;gap:10px;border-inline-start:4px solid var(--acc)}.tqq small{color:var(--mut)}.tqq .hint{margin:0}
+.tqqbar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}.tqqbar i{display:block;height:100%;background:var(--acc)}
+.tqq .row input{min-height:44px}
+.ttests,.ttdue{display:grid;gap:8px}.ttr{padding:6px 0;border-bottom:1px solid var(--line)}.tup{font-style:normal;color:var(--acc);font-size:.85rem}
+.ttdue{border-inline-start:4px solid var(--acc)}.ttol{margin:0 0 10px;padding-inline-start:20px}
+.tcal{min-height:44px}
 </style>
 </head>
 <body>
@@ -3611,12 +3617,12 @@ function normProf(x){x=isObj(x)?x:{};const o={};
  o.soloDays=Number.isFinite(+x.soloDays)&&x.soloDays!==''&&x.soloDays!=null?aClamp(Math.round(+x.soloDays),0,6):null;o.soloMin=[30,45,60,90].includes(+x.soloMin)?+x.soloMin:45;
  o.gear=[...new Set(arr(x.gear).filter(g=>GEARN[g]))];o.trained=TRAINN[x.trained]?x.trained:'';
  o.run3=RUN3N[x.run3]?x.run3:'';o.pull=PULLN[x.pull]?x.pull:'';o.push=PUSHN[x.push]?x.push:'';o.swim=SWIMN[x.swim]?x.swim:'';o.sleep=SLEEPN[x.sleep]?x.sleep:'';
- o.parentOk=!!x.parentOk;o.level=+x.level||0;o.levelAt=+x.levelAt||0;o.done=!!x.done;return o}
+ o.parentOk=!!x.parentOk;o.level=+x.level||0;o.levelAt=+x.levelAt||0;o.done=!!x.done;o.quick=!!x.quick;o.progUnsure=!!x.progUnsure;return o}
 const isoOk=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
 function normAdapt(t){t.prof=normProf(t.prof);
  t.log=arr(t.log).filter(l=>isObj(l)&&isoOk(l.date)&&['done','part','no'].includes(l.done)).map(l=>({date:l.date,d:aClamp(+l.d||0,0,6),id:S2(l.id,20),done:l.done,rpe:aClamp(Math.round(+l.rpe||0),0,10),min:aClamp(Math.round(+l.min||0),0,600)})).slice(-400);
  t.check=arr(t.check).filter(c=>isObj(c)&&isoOk(c.date)).map(c=>({date:c.date,sleep:aClamp(+c.sleep||2,1,3),energy:aClamp(+c.energy||2,1,3),sore:aClamp(+c.sore||1,1,3)})).slice(-120);
- t.pain=arr(t.pain).filter(p=>isObj(p)&&AREAS[p.area]&&isoOk(p.from)).map(p=>({area:p.area,sev:aClamp(+p.sev||1,1,3),from:p.from,to:isoOk(p.to)?p.to:''})).slice(-50);
+ t.pain=arr(t.pain).filter(p=>isObj(p)&&AREAS[p.area]&&isoOk(p.from)).map(p=>Object.assign({area:p.area,sev:aClamp(+p.sev||1,1,3),from:p.from,to:isoOk(p.to)?p.to:''},isoOk(p.chk)?{chk:p.chk}:{},['better','same'].includes(p.lastAns)?{lastAns:p.lastAns}:{})).slice(-50);
  t.weeks=arr(t.weeks).filter(w=>isObj(w)&&isoOk(w.wk)&&Array.isArray(w.days)&&w.days.length===7).slice(-30);return t}
 const _migrateTA=migrateT;migrateT=function(t){return normAdapt(_migrateTA(t))};
 normAdapt(T);
@@ -3847,7 +3853,7 @@ normProf=function(x){x=isObj(x)?x:{};const o={};
  o.soloMin=numOr('soloMin',x.soloMin)||45;o.gear=[...new Set(arr(x.gear).filter(g=>GEARN[g]))];
  o.trainedM=x.trainedM!==''&&x.trainedM!=null?numOr('trainedM',x.trainedM):(x.trained in TRM?TRM[x.trained]:'');o.trained=trOf(o.trainedM);
  ['run3','pull','push','sit','swim','sleep'].forEach(k=>o[k]=numOr(k,x[k]));
- o.hurt=['no','yes'].includes(x.hurt)?x.hurt:'';o.parentOk=!!x.parentOk;o.level=+x.level||0;o.levelAt=+x.levelAt||0;o.done=!!x.done;return o};
+ o.hurt=['no','yes'].includes(x.hurt)?x.hurt:'';o.quick=!!x.quick;o.progUnsure=!!x.progUnsure;o.parentOk=!!x.parentOk;o.level=+x.level||0;o.levelAt=+x.levelAt||0;o.done=!!x.done;return o};
 normAdapt(T);
 
 /* ---------- slider ---------- */
@@ -4073,6 +4079,132 @@ const _tListR=tList;
 tList=function(){let h=_tListR().replace('<h1>אימונים</h1>','<h1>התוצאות שלי</h1>');const i=afterDiv(h,'<div class="ah">');if(i<0)return h;
  const tests=typeof testsCard==='function'?testsCard():'';
  return h.slice(0,i)+resTop()+tests+'<div class="sec">כל האימונים</div>'+h.slice(i)};
+/* ---------- 30-second sign up, then one question at a time on the home screen; retests every 4 weeks; group trainings to the phone calendar ---------- */
+(function(){T.qq=isObj(T.qq)?T.qq:{};T.qq.done=arr(T.qq.done).map(String);T.qq.skip=isObj(T.qq.skip)?T.qq.skip:{};
+ T.tests=arr(T.tests).filter(x=>isObj(x)&&isoOk(x.d)&&['run3','pull','push','sit'].includes(x.k)&&Number.isFinite(+x.v)).slice(-80);
+ T.cal=isObj(T.cal)?T.cal:{};})();
+
+/* the short first screen: gibush + age, everything else later */
+const _tWizardQ=tWizard;
+tWizard=function(edit){const o=obState();if(edit||o.step!==1||o.full)return _tWizardQ(edit);
+ const c=mainCoach(),can=o.prog&&o.age;
+ return `<div class="wrap tob tquick"><div class="ah"><small>${c&&c.name?esc(c.name)+' הזמין אותך · ':''}חצי דקה</small><h1>נעים להכיר</h1></div>
+ <div class="sec">לאיזה גיבוש אתה מתכונן?</div>
+ <div class="progs" role="radiogroup" aria-label="סוג הגיבוש">${Object.entries(PROG).map(([k,v])=>`<button class="prog p-${k} ${o.prog===k&&!o.progUnsure?'on':''}" role="radio" aria-checked="${o.prog===k&&!o.progUnsure}" data-a="t-obprog" data-p="${k}"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true">${PIC[k]}</svg></span><b>${v.n}</b><span>${v.d}</span></button>`).join('')}
+ <button class="prog ${o.progUnsure?'on':''}" role="radio" aria-checked="${!!o.progUnsure}" data-a="t-obunsure"><b>עוד לא יודע</b><span>נתחיל כללי ונשאל שוב אחר כך</span></button></div>
+ <div class="card obq"><span class="lbl">בן כמה אתה?</span>${chq('age',AGEN,o)}<p class="hint">רק טווח גיל, בלי תאריך לידה.</p></div>
+ <button class="p tbig2" data-a="t-obquick" ${can?'':'disabled'}>${can?'בוא נתחיל':'בחר גיבוש וגיל'}</button>
+ <button class="g obl" data-a="t-obfull">יש לי עוד דקה, תשאל הכול עכשיו</button></div>`};
+const _obMissingQ=obMissing;
+obMissing=function(o,step){if(o.quick&&step===2)return [];return _obMissingQ(o,step)};
+
+const _obFinishQ=obFinish;
+obFinish=function(){const o=obState(),q=o.quick,u=o.progUnsure,r=_obFinishQ();if(r&&q){T.prof.quick=true;T.prof.progUnsure=!!u}return r};
+const _obprogQ=TA['t-obprog'];TA['t-obprog']=d=>{const o=obState();o.progUnsure=false;return _obprogQ(d)};
+/* ---------- question queue ---------- */
+const QQ=[
+ {k:'soloDays',q:'כמה אימונים לבד אתה יכול לעשות בשבוע?',opts:{1:'1',2:'2',3:'3',4:'4',5:'5'}},
+ {k:'run3',q:'תוך כמה זמן אתה רץ 3 ק״מ?',opts:{'<13':'פחות מ-13 דק׳','13-15':'13–15','15-18':'15–18','18+':'יותר מ-18'},fit:1},
+ {k:'pull',q:'כמה עליות מתח אתה עושה ברצף?',opts:{'0':'אף אחת','1-4':'1–4','5-9':'5–9','10+':'10 ומעלה'},fit:1},
+ {k:'push',q:'כמה שכיבות סמיכה אתה עושה ברצף?',opts:{'<15':'פחות מ-15','15-29':'15–29','30-49':'30–49','50+':'50 ומעלה'},fit:1},
+ {k:'hurt',q:'יש משהו שכואב לך באופן קבוע?',area:1},
+ {k:'trainedM',q:'כמה זמן אתה כבר מתאמן?',opts:{'<1m':'פחות מחודש','1-3m':'1–3 חודשים','3-6m':'3–6 חודשים','6m+':'חצי שנה ומעלה'}},
+ {k:'gear',q:'מה יש לך ליד הבית?',multi:GEARN},
+ {k:'sleep',q:'כמה שעות אתה ישן בלילה?',opts:{'<6':'פחות מ-6','6-7':'6–7','7-8':'7–8','8+':'8 ומעלה'}},
+ {k:'swim',q:'כמה אתה שוחה ברצף?',opts:{no:'לא שוחה','200':'200 מטר','500':'500 מטר','1000':'קילומטר ומעלה'},fit:1,prog:'s'},
+ {k:'gdate',q:'מתי הגיבוש?',date:1}];
+function qqHas(k){const p=T.prof;if(k==='gdate')return !!T.gdate||!!(mainCoach()&&(mainCoach().groups||[]).some(g=>g.id===p.groupId&&g.gdate));
+ if(k==='hurt')return !!p.hurt;if(k==='gear'||k==='soloDays')return false;return p[k]!==''&&p[k]!=null}
+function qqList(){const t=todayIso();return QQ.filter(x=>!x.prog||x.prog===T.prog)
+ .filter(x=>!T.qq.done.includes(x.k)&&!qqHas(x.k)).filter(x=>{const s=arr(T.qq.skip[x.k]);return s.length<3&&!(s.length&&aDiff(s.at(-1),t)<3)})}
+function qqTotal(){return QQ.filter(x=>!x.prog||x.prog===T.prog).length}
+function qqCard(){if(!T.prof.done||!T.prof.quick)return '';const L=qqList();if(!L.length)return '';const x=L[0],o=TU.qqv||{},tot=qqTotal(),left=QQ.filter(z=>(!z.prog||z.prog===T.prog)&&!T.qq.done.includes(z.k)&&!qqHas(z.k)).length,dn=tot-left;
+ let body='';
+ if(x.opts)body=`<div class="chips obch" role="radiogroup">${Object.entries(x.opts).map(([v,l])=>`<button role="radio" aria-checked="false" data-a="t-qqa" data-k="${x.k}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+ else if(x.multi)body=`<div class="chips obch">${Object.entries(x.multi).map(([v,l])=>{const on=(o.gear||[]).includes(v);return `<button aria-pressed="${on}" class="${on?'on':''}" data-a="t-qqm" data-v="${v}">${esc(l)}</button>`}).join('')}</div><button class="p s" data-a="t-qqa" data-k="gear">שמור</button>`;
+ else if(x.area)body=`<div class="chips obch"><button data-a="t-qqa" data-k="hurt" data-v="no">לא, כלום</button>${Object.entries(AREAS).map(([v,l])=>`<button data-a="t-qqa" data-k="hurt" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+ else if(x.date)body=`<div class="row"><input id="tqqd" class="sp" inputmode="numeric" placeholder="למשל: 15.01.27" aria-label="תאריך הגיבוש"><button class="p s" data-a="t-qqa" data-k="gdate">שמור</button></div>`;
+ return `<div class="card tqq"><small>שאלה קצרה כדי לדייק את התוכנית</small><b>${esc(x.q)}</b>${body}
+ <div class="row"><span class="sp hint">${dn} מתוך ${tot} שאלות</span><button class="s g" data-a="t-qqskip" data-k="${x.k}">אחר כך</button></div>
+ <div class="tqqbar" aria-hidden="true"><i style="width:${Math.round(100*dn/tot)}%"></i></div></div>`}
+function qqApply(k,v){const p=Object.assign({},T.prof),before={lvl:p.level,solo:p.soloDays,gear:(p.gear||[]).join()};
+ if(k==='hurt'){p.hurt=v==='no'?'no':'yes';if(v!=='no'&&AREAS[v]&&!activePain(T,todayIso()).some(z=>z.area===v))T.pain.push({area:v,sev:2,from:todayIso(),to:''})}
+ else if(k==='gear')p.gear=v;else if(k==='trainedM')p.trainedM=TRM[v];else if(k==='soloDays')p.soloDays=+v;else p[k]=v;
+ const np=Object.assign(normProf(p),{done:true,level:p.level,levelAt:p.levelAt});
+ const fit=QQ.find(x=>x.k===k&&x.fit);if(fit){np.level=levelOf(Object.assign({},np,{prog:T.prog}),coachCfg().base);np.levelAt=Date.now()}
+ T.prof=np;T.qq.done.push(k);const changed=np.level!==before.lvl||np.soloDays!==before.solo||(np.gear||[]).join()!==before.gear||k==='hurt'&&v!=='no';
+ if(changed)rebuildWeek();tSave();toast(changed?'עדכנתי את התוכנית':'תודה, נשמר')}
+
+/* ---------- retests: every 4 weeks, the level moves at most half a step ---------- */
+const TESTK={run3:{n:'ריצת 3 ק״מ',f:v=>mmss(v)+' דק׳',lower:1,r:RNG.run3},pull:{n:'עליות מתח',f:v=>v+' עליות',r:RNG.pull},push:{n:'שכיבות סמיכה',f:v=>v+' שכיבות',r:RNG.push},sit:{n:'כפיפות בטן',f:v=>v+' כפיפות',r:RNG.sit}};
+function testDue(){if(!T.prof.done)return false;const last=T.tests.length?T.tests.map(x=>x.d).sort().at(-1):aIso(T.prof.levelAt||Date.now());return aDiff(last,todayIso())>=28}
+function testsCard(){const by={};T.tests.forEach(x=>(by[x.k]=by[x.k]||[]).push(x));const ks=Object.keys(by);
+ const due=testDue()?`<div class="card ttdue"><b>זמן למבחן קצר</b><p class="hint">עברו 4 שבועות. מבחן של 25 דקות מראה כמה השתפרת ומכוון את התוכנית.</p><button class="p" data-a="t-test">אני עושה מבחן</button></div>`:'';
+ if(!ks.length)return due;
+ return due+`<div class="card ttests"><b>המבחנים שלי</b>${ks.map(k=>{const L=by[k].sort((a,b)=>a.d<b.d?-1:1),a=L[0],z=L.at(-1),t=TESTK[k],better=L.length>1&&(t.lower?z.v<a.v:z.v>a.v);
+  return `<div class="row ttr"><span class="sp">${t.n}</span><span>${L.length>1?`<bdi>${esc(t.f(a.v))}</bdi> ← `:''}<b><bdi>${esc(t.f(z.v))}</bdi></b>${better?' <i class="tup">השתפרת</i>':''}</span></div>`}).join('')}
+ <button class="s g" data-a="t-test">מבחן חדש</button></div>`}
+function testSave(vals){const d=todayIso(),p=Object.assign({},T.prof),old=+p.level||levelOf(Object.assign({},p,{prog:T.prog}));
+ Object.entries(vals).forEach(([k,v])=>{if(v===''||v==null)return;T.tests=T.tests.filter(x=>!(x.d===d&&x.k===k));T.tests.push({d,k,v:+v});p[k]=+v});
+ const np=Object.assign(normProf(p),{done:true});const raw=levelOf(Object.assign({},np,{prog:T.prog}),coachCfg().base);
+ np.level=Math.round(aClamp(raw,old-0.5,old+0.5)*10)/10;np.levelAt=Date.now();T.prof=np;rebuildWeek();tSave();return{old,now:np.level}}
+
+/* ---------- calendar file (.ics) for group trainings ---------- */
+const icsEsc=s=>String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(line){const enc=new TextEncoder();if(enc.encode(line).length<=75)return line;const out=[];let cur='',n=0;
+ for(const ch of line){const b=enc.encode(ch).length,lim=out.length?74:75;if(n+b>lim){out.push(cur);cur='';n=0}cur+=ch;n+=b}out.push(cur);return out.join('\r\n ')}
+const icsDT=(iso,hm)=>iso.replace(/-/g,'')+'T'+(hm||'00:00').replace(':','')+'00';
+function icsAddMin(iso,hm,min){const [h,m]=(hm||'00:00').split(':').map(Number),t=new Date(iso+'T00:00:00');t.setMinutes(h*60+m+(+min||90));
+ return aIso(t.getTime()).replace(/-/g,'')+'T'+String(t.getHours()).padStart(2,'0')+String(t.getMinutes()).padStart(2,'0')+'00'}
+function icsRem(){return T.calRem==='1h'?'TRIGGER:-PT1H':T.calRem==='eve'?'TRIGGER:-PT4H':'TRIGGER:-PT2H'}
+function icsEvent(o){const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VEVENT','UID:'+o.uid+'@gibush','DTSTAMP:'+now];
+ if(o.t){L.push('DTSTART;TZID=Asia/Jerusalem:'+icsDT(o.iso,o.t),'DTEND;TZID=Asia/Jerusalem:'+icsAddMin(o.iso,o.t,o.min))}else L.push('DTSTART;VALUE=DATE:'+o.iso.replace(/-/g,''));
+ if(o.rrule)L.push(o.rrule);L.push('SUMMARY:'+icsEsc(o.title),...(o.place?['LOCATION:'+icsEsc(o.place)]:[]),...(o.desc?['DESCRIPTION:'+icsEsc(o.desc)]:[]));
+ if(o.t)L.push('BEGIN:VALARM',icsRem(),'ACTION:DISPLAY','DESCRIPTION:'+icsEsc('אימון בקרוב'),'END:VALARM');L.push('END:VEVENT');return L}
+function icsFile(events){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gibush//HE','CALSCALE:GREGORIAN',...events.flat(),'END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n'}
+async function icsSend(text,name){const blob=new Blob([text],{type:'text/calendar;charset=utf-8'});
+ try{const f=new File([blob],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'אימון'});return true}}catch(e){if(e&&e.name==='AbortError')return false}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('פתח את הקובץ כדי להוסיף ליומן');return true}
+function myGroup(){const c=mainCoach();return c&&(c.groups||[]).find(g=>g.id===T.prof.groupId)}
+function calBtn(x,iso){const on=T.cal[iso];return `<button class="s g tcal" data-a="t-cal" data-iso="${iso}">${on?'נוסף ליומן ✓':'הוסף ליומן'}</button>`}
+function calAllBtn(){const g=myGroup();return g&&(g.days||[]).length?`<button class="s g tcal" data-a="t-calall">הוסף את כל אימוני הקבוצה ליומן</button>`:''}
+const _tWeekCardC=tWeekCard;
+tWeekCard=function(){const h=_tWeekCardC();const b=T.prof.done?calAllBtn():'';return b?h+`<div class="row">${b}</div>`:h};
+const _tHomeQ=tHome;
+tHome=function(){let h=_tHomeQ();if(!T.prof.done)return h;const q=qqCard();if(!q)return h;const i=h.indexOf('<div class="card td');if(i<0)return q+h;const j=afterDiv(h,'<div class="card td');return j>0?h.slice(0,j)+q+h.slice(j):h};
+
+Object.assign(TA,{
+ 't-obquick':()=>{const o=obState();if(!o.prog||!o.age){toast('בחר גיבוש וגיל');return 'skip'}o.quick=true;
+  const g=((mainCoach()||{}).groups||[])[0];if(!o.grp)o.grp=g?'g:'+g.id:'no';if(o.soloDays==null||o.soloDays==='')o.soloDays=3;if(o.trainedM===''||o.trainedM==null)o.trainedM='';
+  if(obMinor(o)&&!o.parentOk){o.step=5;scrollTo(0,0);return}
+  if(!obFinish())return;T.prof.quick=true;T.prof.progUnsure=!!o.progUnsure;TU.ob=null;T.view='thome';tSave();scrollTo(0,0);toast('התוכנית שלך מוכנה')},
+ 't-obfull':()=>{const o=obState();o.full=true;if(!o.prog||!o.age)return;o.step=2;scrollTo(0,0)},
+ 't-obunsure':()=>{const o=obState();o.progUnsure=true;o.prog='y'},
+ 't-qqa':d=>{const k=d.k;let v=d.v;if(k==='gear')v=(TU.qqv&&TU.qqv.gear)||[];
+  if(k==='gdate'){const i=$('#tqqd'),s=i?i.value.trim():'';if(!pDate(s)){toast('כתוב תאריך, למשל 15.01.27');return 'skip'}T.gdate=s;T.qq.done.push('gdate');TU.qqv=null;rebuildWeek();tSave();toast('עדכנתי את התוכנית');return}
+  TU.qqv=null;qqApply(k,v)},
+ 't-qqm':d=>{const o=TU.qqv||(TU.qqv={gear:[]}),L=o.gear,i=L.indexOf(d.v);if(i<0)L.push(d.v);else L.splice(i,1)},
+ 't-qqskip':d=>{(T.qq.skip[d.k]=arr(T.qq.skip[d.k])).push(todayIso());tSave()},
+ 't-test':()=>{TU.tv={};UI.sheet='t-test'},
+ 't-testsave':()=>{const v=TU.tv||{};if(!Object.values(v).some(x=>x!==''&&x!=null)){toast('הזז לפחות סרגל אחד');return 'skip'}
+  const r=testSave(v);UI.sheet=null;T.view='tlist';toast(r.now>r.old?'השתפרת. התוכנית עלתה רמה':r.now<r.old?'נשמר. התוכנית הוקלה קצת':'נשמר. התוכנית נשארת ברמה שלך')},
+ 't-testunk':d=>{(TU.tv||(TU.tv={}))[d.k]=''},
+ 't-cal':async d=>{const w=curWeek(),x=weekView(w).days[aDiff(w.wk,d.iso)],g=myGroup()||{};if(!x)return 'skip';const gg=x.g||{};
+  const ok=await icsSend(icsFile([icsEvent({uid:'g'+(g.id||'x')+'-'+d.iso,iso:d.iso,t:gg.t||'',min:gg.min||x.min,title:(gg.name||g.name||'אימון בקבוצה')+' · גיבוש',place:gg.place||g.place||'',desc:(gg.kindN||'')+(g.bring?'\nלהביא: '+g.bring:'')})]),'gibush-'+d.iso+'.ics');
+  if(ok){T.cal[d.iso]=1;tSave();render()}return 'skip'},
+ 't-calall':async()=>{const g=myGroup();if(!g)return 'skip';const t=todayIso(),BY=['SU','MO','TU','WE','TH','FR','SA'],until=pDate(g.gdate)||pDate(T.gdate)||Date.now()+84*864e5,u=aIso(until).replace(/-/g,'')+'T235959Z';
+  const ev=(g.days||[]).map(day=>{let iso=t;while(new Date(iso+'T12:00:00').getDay()!==day.d)iso=aAdd(iso,1);
+   return icsEvent({uid:'gall-'+g.id+'-'+day.d,iso,t:day.t||g.t||'',min:day.min||g.min,title:(g.name||'אימון בקבוצה')+' · גיבוש',place:g.place||'',rrule:'RRULE:FREQ=WEEKLY;BYDAY='+BY[day.d]+';UNTIL='+u,desc:g.bring?'להביא: '+g.bring:''})});
+  await icsSend(icsFile(ev),'gibush-group.ics');return 'skip'}});
+
+/* test sheet */
+const _tSheetQ=tSheet;
+tSheet=function(){if(UI.sheet!=='t-test')return _tSheetQ();const sh=$('#sh'),el=$('#shin');sh.classList.add('open');const v=TU.tv||{};
+ el.innerHTML=`<div class="grab"></div><div class="row"><h2 class="sp">מבחן קצר</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <ol class="hint ttol"><li>5 דקות חימום</li><li>שכיבות סמיכה ברצף, גוף ישר</li><li>כפיפות בטן בשתי דקות</li><li>מתח, אם יש</li><li>3 ק״מ על משטח ישר</li></ol>
+ ${Object.entries(TESTK).map(([k,t])=>`<div class="obqq"><span class="lbl">${t.n}</span>${slider(k,v[k]==null?'':v[k],{r:t.r,attr:'tv',unk:'לא עשיתי',unkA:'t-testunk',label:t.n,mid:k==='run3'?900:k==='pull'?5:k==='push'?25:40})}</div>`).join('')}
+ <button class="p" style="width:100%;margin-top:10px" data-a="t-testsave">שמור את התוצאות</button>`};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.tv&&UI.sheet==='t-test')sliderLive(t,TU.tv||(TU.tv={}),'tv')});
 /* ---------- coach: onboarding (5 steps), groups with a recurring schedule, plan settings, weekly summaries ---------- */
 const YEARSN={'0':'שנה ראשונה','1-3':'1–3 שנים','3-5':'3–5 שנים','5+':'5 ומעלה'};
 const GAGEN={'14-16':'14–16','16-18':'16–18','18+':'18 ומעלה','mix':'מעורב'};
