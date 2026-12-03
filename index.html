@@ -944,6 +944,9 @@ textarea{width:100%;box-sizing:border-box}
 .insts li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--accd);font-weight:800}
 .insts b{font-size:16px}.insts span{color:var(--mut);font-size:14px;line-height:1.5}
 .ishr{width:20px;height:20px;vertical-align:-4px;fill:none;stroke:var(--tx);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#stfail{position:fixed;inset-inline:0;top:0;z-index:99;background:#b3261e;color:#fff;padding:12px 16px calc(12px);display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+#stfail p{margin:0;flex:1;font-size:.9rem;line-height:1.4}
+#stfail button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#b3261e;font-weight:700;font:inherit;font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1040,7 +1043,7 @@ const p2=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return p2(d.getDate())+'.'+p2(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)};
 const fresh=()=>({view:'start',prog:null,train:-1,mode:null,picking:false,lastPlan:null,date:today(),group:'',n:16,acts:[],cur:0,st:{},closing:CLOSE[0].t,sign:'',gen:'',manual:null,auto:true,msg:{emoji:true,hl:true,stat:true},sid:Date.now()});
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const wr=(k,v)=>{const str=JSON.stringify(v);try{localStorage.setItem(k,str);if(typeof storageOk==='function')storageOk(k);return true}catch(e){return typeof storageFail==='function'?storageFail(k,str):false}};
 function cleanVal(a,v){const t=String(v??'').trim().replace(',','.');if(!/^\d+(\.\d+)?$/.test(t))return '';const x=Math.round(+t);return String(a.scale==='10'?Math.min(10,x):Math.min(99,x))}
 function migrate(s){s=Object.assign(fresh(),s||{});s.msg=Object.assign(fresh().msg,s.msg||{});
  if(Array.isArray(s.out)){s.out.forEach(n=>{s.st[n]=s.st[n]||{t:'quit',a:''}});delete s.out}
@@ -4243,6 +4246,17 @@ const KBAK='gibush-bak-v1',KPRE='gibush-prerestore-v1';
 const BKEYS={coach:[K,KH,KHUB,KROS,KARCH],trainee:[KT,KFEED]};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(e){return false}};
+/* storage full: keep the unsaved value in memory, free what is safe to free, warn until a save succeeds */
+var STPEND=STPEND||{};
+function storageFail(k,str){STPEND=STPEND||{};STPEND[k]=str;
+ try{Object.keys(localStorage).filter(x=>/-demo$/.test(x)||x==='gibush-errlog').forEach(x=>localStorage.removeItem(x));localStorage.setItem(k,str);delete STPEND[k];stBar();return true}catch(e){}
+ stBar();return false}
+function storageOk(k){if(STPEND&&STPEND[k]!=null){delete STPEND[k];stBar()}}
+function stBar(){if(!document.body)return;let b=document.getElementById('stfail');const on=Object.keys(STPEND||{}).length>0;
+ if(!on){if(b)b.remove();return}
+ if(b)return;b=document.createElement('div');b.id='stfail';b.setAttribute('role','alert');
+ b.innerHTML='<p>השמירה נכשלה, כי האחסון בטלפון מלא. שמור גיבוי עכשיו כדי לא לאבד את מה שרשמת.</p><button type="button">שמור גיבוי</button>';
+ b.querySelector('button').onclick=()=>backupNow();document.body.appendChild(b)}
 const bRole=()=>ROLE.r==='coach'?'coach':'trainee';
 let BAK=(()=>{try{return JSON.parse(lsGet(KBAK)||'{}')||{}}catch(e){return {}}})();if(!isObj(BAK))BAK={};
 const bakSave=()=>lsSet(KBAK,JSON.stringify(BAK));
@@ -4254,9 +4268,9 @@ async function gz(str){if(typeof CompressionStream==='undefined')return new Blob
  const s=new Blob([str]).stream().pipeThrough(new CompressionStream('gzip'));return new Response(s).blob()}
 async function ungz(buf){const u=new Uint8Array(buf);if(u[0]===0x1f&&u[1]===0x8b){if(typeof DecompressionStream==='undefined')throw new Error('nogz');
  const s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));return await new Response(s).text()}return new TextDecoder().decode(u)}
-async function backupNow(){const r=bRole(),data={};BKEYS[r].forEach(k=>{const v=lsGet(k);if(v!=null)data[k]=v});
+async function backupNow(){const r=bRole(),data={};BKEYS[r].forEach(k=>{const v=STPEND&&STPEND[k]!=null?STPEND[k]:lsGet(k);if(v!=null)data[k]=v});
  const str=JSON.stringify({v:1,k:'backup',app:'gibush',role:r,at:Date.now(),data}),blob=await gz(str),gzOk=blob.type!=='application/json';
- const name=`יומן-מגבש-גיבוי-${r==='coach'?'מאמן':'חניך'}-${new Date().toISOString().slice(0,10)}.${gzOk?'gibush':'json'}`;
+ const name=`גיבוש-גיבוי-${r==='coach'?'מאמן':'חניך'}-${new Date().toISOString().slice(0,10)}.${gzOk?'gibush':'json'}`;
  BAK[r]={at:Date.now(),sig:bSig(r)};bakSave();$$('.bakup').forEach(x=>x.remove());
  try{const f=new File([blob],name,{type:gzOk?'application/octet-stream':'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'גיבוי גיבוש'});toast('הגיבוי נשמר');render();return}}catch(e){if(e&&e.name==='AbortError'){render();return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('קובץ הגיבוי ירד לטלפון');render()}
@@ -4373,6 +4387,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 
+if(navigator.webdriver)window.GB=c=>eval(c);
 render();
 tFromHash();
 }
