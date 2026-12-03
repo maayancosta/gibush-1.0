@@ -966,6 +966,13 @@ textarea{width:100%;box-sizing:border-box}
 .ttests,.ttdue{display:grid;gap:8px}.ttr{padding:6px 0;border-bottom:1px solid var(--line)}.tup{font-style:normal;color:var(--acc);font-size:.85rem}
 .ttdue{border-inline-start:4px solid var(--acc)}.ttol{margin:0 0 10px;padding-inline-start:20px}
 .tcal{min-height:44px}
+.hqs{display:grid;gap:6px;justify-items:stretch;min-width:0}.hqs small{color:var(--mut);font-size:.8rem}.hqs .s{min-height:44px}
+.tplrow{display:flex;flex-wrap:wrap;gap:8px}.tplrow .s{min-height:44px}.tplrow small{color:var(--mut)}
+.tplsave{width:100%;min-height:44px;margin-top:10px}
+.gmsg{display:block;text-align:center;width:100%;margin-top:8px;min-height:44px;line-height:44px;border-radius:var(--r2,12px);text-decoration:none}
+.hstart:has(.hqs){flex-direction:column;align-items:stretch}
+.hattn{display:grid;gap:6px;border-inline-start:4px solid #d9a400}.hattr{gap:8px;padding:6px 0;border-top:1px solid var(--line)}.hattr .s{min-height:44px;white-space:nowrap}.hattr .x{min-width:44px;min-height:44px}
+.hattr span{font-size:.92rem;line-height:1.4}
 </style>
 </head>
 <body>
@@ -4503,6 +4510,79 @@ tSet=function(){const h=_tSetUI().replace('<h1>הגדרות ונתונים</h1>'
 
 /* brand colour for the colour wave and charts */
 try{PCOL.y=PCOL.m=PCOL.s='#7CB822'}catch(e){}
+/* ---------- coach: start a session in one tap, named templates, a group message without numbers ---------- */
+HUB.tpls=arr(HUB.tpls).filter(t=>isObj(t)&&t.name&&Array.isArray(t.acts)&&t.acts.length).slice(0,40);
+const tplAct=a=>({k:a.k,name:a.name,e:a.e||'',top:a.top,scale:a.scale,tpl:a.tpl});
+function qsGroup(){const d=new Date().getDay(),G=HUB.groups||[];const now=new Date().getHours()*60+new Date().getMinutes(),mins=t=>{const [h,m]=String(t||'').split(':').map(Number);return Number.isFinite(h)?h*60+(m||0):null};
+ const today=G.map(g=>({g,day:(g.days||[]).find(x=>x.d===d)})).filter(x=>x.day);
+ if(!today.length)return null;today.sort((a,b)=>Math.abs((mins(a.day.t)??now)-now)-Math.abs((mins(b.day.t)??now)-now));return today[0]}
+function qsPlan(){const q=qsGroup(),T2=HUB.tpls;let t=null;
+ if(q&&q.day.k)t=T2.find(x=>x.kind===q.day.k);if(!t&&T2.length)t=T2.slice().sort((a,b)=>(b.used||0)-(a.used||0))[0];
+ const acts=t?t.acts:(S.lastPlan&&S.lastPlan.length?S.lastPlan:null);
+ return {q,t,acts,n:q&&q.g.count?+q.g.count:S.n,prog:HUB.profile.prog||S.prog||'y'}}
+function qsLine(){const p=qsPlan();if(!p.acts)return 'בחר אקטים ותתחיל לרשום';return [p.q?p.q.g.name||'קבוצה':'',p.n+' חניכים',plural(p.acts.length,'אקט אחד','אקטים')].filter(Boolean).join(' · ')}
+function quickStart(){const p=qsPlan();if(!p.acts)return false;
+ Object.assign(S,fresh(),{prog:p.prog,mode:'plan',n:p.n,date:today(),closing:S.closing,sign:S.sign,auto:S.auto,msg:S.msg,lastPlan:S.lastPlan,group:S.group});
+ S.acts=p.acts.map(a=>Object.assign(mkAct(a),{tpl:a.tpl,name:a.name,top:a.top,scale:a.scale}));S.cur=0;S.picking=false;S.view='run';
+ if(p.t){p.t.used=(p.t.used||0)+1;hSave()}save();return true}
+
+/* home: the main button starts with the defaults; a second one opens the regular setup */
+const _hDashQ=hDash;
+hDash=function(){let h=_hDashQ();if(hasData(S))return h;const p=qsPlan();if(!p.acts)return h;
+ return h.replace(/<button class="p" data-a="h-close">התחל אימון<\/button>/,`<div class="hqs"><button class="p" data-a="h-quick">התחל אימון עכשיו</button><small>${esc(qsLine())}</small><button class="g s" data-a="h-close">לשנות לפני שמתחילים</button></div>`)};
+
+/* setup: templates row + save as template */
+const _vSetupQ=vSetup;
+vSetup=function(){let h=_vSetupQ();if(S.mode!=='plan')return h;const T2=HUB.tpls.slice().sort((a,b)=>(b.used||0)-(a.used||0));
+ const row=T2.length?`<div class="sec">התבניות שלי</div><div class="tplrow">${T2.map(t=>`<button class="s g" data-a="h-tplload" data-id="${esc(t.id)}">${esc(t.name)} <small>${t.acts.length}</small></button>`).join('')}</div>`:'';
+ const save=S.acts.length?`<button class="g s tplsave" data-a="h-tplsave">שמור את הסדר הזה כתבנית</button>`:'';
+ const i=h.indexOf('<div class="sec">הגדרות רישום</div>');return i>0?h.slice(0,i)+save+row+h.slice(i):h+save+row};
+
+/* summary: a version without numbers, for a group of trainees or parents */
+function groupMsg(){const names=S.acts.map(a=>(S.msg.emoji&&a.e?a.e+' ':'')+short(a.name)),G=qsGroup(),next=nextGroupDay();
+ const L=[`אימון ${S.date}${G?' · '+(G.g.name||''):''}`,`${plural(S.acts.length,'אקט אחד','אקטים')}`,'',...names.map(n=>'• '+n),'',S.gen?S.gen:'כל הכבוד על ההשקעה היום.'];
+ if(next)L.push('',`האימון הבא: ${next}`);L.push('','התוצאות האישיות בקישור שכל אחד קיבל.');return L.join('\n')}
+function nextGroupDay(){const G=HUB.groups||[],d0=new Date().getDay();for(let k=1;k<=7;k++){const d=(d0+k)%7;for(const g of G){const x=(g.days||[]).find(z=>z.d===d);if(x)return `יום ${DAYN[d]}${x.t?' '+x.t:''}${g.place?' · '+g.place:''}`}}return ''}
+const _vSumQ=vSum;
+vSum=function(){const h=_vSumQ(),b=`<a class="g gmsg" href="https://wa.me/?text=${encodeURIComponent(groupMsg())}" target="_blank" rel="noopener">הודעה לקבוצה בלי מספרים ותוצאות</a>`;
+ const i=h.indexOf('<div class="row" style="margin:22px 2px 8px">');return i>0?h.slice(0,i)+b+h.slice(i):h+b};
+
+Object.assign(HA,{
+ 'h-quick':()=>{if(!quickStart()){UI.hub=false;return}UI.hub=false;UI.sheet=null;scrollTo(0,0);toast('האימון התחיל')},
+ 'h-tplsave':()=>{UI.tpl={name:'',kind:''};UI.sheet='h-tpl'},
+ 'h-tplkind':d=>{UI.tpl.kind=UI.tpl.kind===d.k?'':d.k},
+ 'h-tplok':d=>{const i=$('#tpln'),name=(i?i.value:UI.tpl.name).trim().slice(0,40);if(!name){toast('תן שם לתבנית');return 'skip'}
+  const ex=HUB.tpls.find(t=>t.name===name);if(ex&&!d.force){UI.tpl.name=name;UI.tpl.dup=1;return}
+  const acts=S.acts.map(tplAct),nm=d.force==='new'?name+' 2':name;
+  if(ex&&d.force==='replace')Object.assign(ex,{acts,kind:UI.tpl.kind||ex.kind});else HUB.tpls.unshift({id:'t'+Date.now().toString(36),name:nm,prog:S.prog||'y',kind:UI.tpl.kind,acts,used:0,created:Date.now()});
+  hSave();UI.sheet=null;UI.tpl=null;toast('התבנית נשמרה')},
+ 'h-tplload':d=>{const t=HUB.tpls.find(x=>x.id===d.id);if(!t)return;const before=JSON.stringify(S.acts);
+  S.acts=t.acts.map(a=>Object.assign(mkAct(a),{tpl:a.tpl,name:a.name,top:a.top,scale:a.scale}));S.cur=0;t.used=(t.used||0)+1;hSave();save();
+  toast('נטען: '+t.name,()=>{S.acts=JSON.parse(before);save();render()})},
+ 'h-tpldel':d=>{const i=HUB.tpls.findIndex(x=>x.id===d.id);if(i<0)return;const x=HUB.tpls.splice(i,1)[0];hSave();toast('התבנית נמחקה',()=>{HUB.tpls.splice(i,0,x);hSave();render()})}});
+Object.assign(TA,HA);
+const _hSheetQ=hSheet;
+hSheet=function(){if(UI.sheet!=='h-tpl')return _hSheetQ();const sh=$('#sh'),el=$('#shin'),o=UI.tpl||{};sh.classList.add('open');
+ el.innerHTML=`<div class="grab"></div><div class="row"><h2 class="sp">שמירת תבנית</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <label class="lbl" for="tpln">שם התבנית</label><input id="tpln" maxlength="40" placeholder="למשל: יום ריצות" value="${esc(o.name||'')}">
+ <span class="lbl" style="margin-top:12px">לאיזה סוג אימון? (לא חובה)</span><div class="chips">${Object.entries(GKIND).map(([k,l])=>`<button class="${o.kind===k?'on':''}" aria-pressed="${o.kind===k}" data-a="h-tplkind" data-k="${k}">${esc(l)}</button>`).join('')}</div>
+ <p class="hint">עם סוג, הכפתור "התחל אימון עכשיו" יטען את התבנית לבד ביום שהקבוצה עושה את הסוג הזה.</p>
+ ${o.dup?`<div class="wnote">כבר יש תבנית בשם הזה.</div><div class="row"><button class="p sp" data-a="h-tplok" data-force="replace">החלף אותה</button><button class="g sp" data-a="h-tplok" data-force="new">שמור כחדשה</button></div>`
+ :`<button class="p" style="width:100%;margin-top:12px" data-a="h-tplok">שמור</button>`}`};
+document.addEventListener('input',e=>{if(e.target.id==='tpln'&&UI.tpl)UI.tpl.name=e.target.value});
+
+/* ---------- dashboard: what needs attention (only when something does) ---------- */
+function attnList(){const L=[],t=Date.now(),sn=isObj(HUB.snooze)?HUB.snooze:{},on=k=>!(sn[k]&&sn[k]>t);
+ const n=changes().length;if(n&&on('pub'))L.push({k:'pub',t:`יש ${n===1?'שינוי אחד':n+' שינויים'} שהחניכים עוד לא קיבלו`,a:'h-go',v:'publish',b:'לשליחה'});
+ const bk=(typeof BAK!=='undefined'&&BAK.coach&&BAK.coach.at)||0,ns=H.length+ARCH.length;if(ns>=3&&t-bk>7*864e5&&on('bak'))L.push({k:'bak',t:bk?'עבר שבוע מהגיבוי האחרון':'עוד לא שמרת גיבוי של הנתונים',a:'h-backup',b:'לגבות עכשיו'});
+ (HUB.groups||[]).forEach(g=>{const gd=pDate(g.gdate);if(gd){const dd=Math.ceil((gd-t)/864e5);if(dd>=0&&dd<=14&&on('gd'+g.id))L.push({k:'gd'+g.id,t:`הגיבוש של ${g.name||'הקבוצה'} בעוד ${dd} ימים`,a:'h-cobedit',s:6,b:'לבדוק את ההקלה'})}
+  if(!(g.days||[]).length&&on('gn'+g.id))L.push({k:'gn'+g.id,t:`לקבוצה ${g.name||''} אין ימי אימון`,a:'h-cobedit',s:2,b:'להוסיף ימים'})});
+ return L.slice(0,3)}
+function attnCard(){const L=attnList();if(!L.length)return '';
+ return `<div class="card hattn"><b>דורש תשומת לב</b>${L.map(x=>`<div class="row hattr"><span class="sp">${esc(x.t)}</span><button class="s p" data-a="${x.a}"${x.v?` data-v="${x.v}"`:''}${x.s?` data-s="${x.s}"`:''}>${x.b}</button><button class="x" data-a="h-snooze" data-k="${esc(x.k)}" aria-label="לא עכשיו">✕</button></div>`).join('')}</div>`}
+const _hDashA=hDash;
+hDash=function(){const h=_hDashA(),c=attnCard();if(!c)return h;const i=afterDiv(h,'<div class="card hstart">');return i>0?h.slice(0,i)+c+h.slice(i):c+h};
+Object.assign(HA,{'h-snooze':d=>{HUB.snooze=isObj(HUB.snooze)?HUB.snooze:{};HUB.snooze[d.k]=Date.now()+3*864e5;hSave()}});Object.assign(TA,HA);
 
 const $$=s=>[...document.querySelectorAll(s)];
 /* ---------- full backup to a file, restore with merge/replace, undo, weekly reminder ---------- */
