@@ -947,6 +947,19 @@ textarea{width:100%;box-sizing:border-box}
 #stfail{position:fixed;inset-inline:0;top:0;z-index:99;background:#b3261e;color:#fff;padding:12px 16px calc(12px);display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 #stfail p{margin:0;flex:1;font-size:.9rem;line-height:1.4}
 #stfail button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#b3261e;font-weight:700;font:inherit;font-weight:700;white-space:nowrap}
+/* today card */
+.td{display:grid;gap:8px;border-inline-start:4px solid var(--acc)}.td.k-rest{border-inline-start-color:var(--line)}
+.td small{color:var(--mut)}.tdt{font-size:1.25rem;line-height:1.3}
+.tdwhy{margin:0;color:var(--mut);font-size:.92rem;line-height:1.45}
+.tdtools{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;border-top:1px solid var(--line)}.tdtools .s{min-height:44px}
+.pchk{display:grid;gap:8px;border-inline-start:4px solid #d9a400}.pchk .hint{margin:0}
+/* results */
+.rlast{display:grid;gap:4px;width:100%;text-align:start}.rlast small{color:var(--mut)}.rlast p{margin:0;line-height:1.5}.rlast .r1{font-weight:700}
+.rgraph{display:grid;gap:6px}.rgraph .s{justify-self:start;min-height:44px}
+.trend{width:100%;height:auto;display:block}.trend .ln{fill:none;stroke:var(--acc);stroke-width:2}.trend circle{fill:var(--acc)}
+.trend .gl{stroke:var(--line);stroke-dasharray:3 4}.trend text{font-size:12px;fill:var(--mut)}.trend .tv{fill:var(--txt,currentColor);font-weight:700}
+.rempty{display:grid;gap:10px}.rempty p{margin:0}.rwait{margin:6px 2px 0}
+.card.td b.tdt{border:0;padding:0;display:block;background:none;border-radius:0;text-align:start;min-height:0}
 </style>
 </head>
 <body>
@@ -3941,6 +3954,125 @@ Object.assign(TA,{
 TA['t-obok']=(()=>{const base=_obokA;return d=>{const o=TU.ob;if(!o||!o.prog){toast('בחר גיבוש');return 'skip'}
  const keep=normProf({age:o.age,group:o.grp&&o.grp!=='no',groupId:o.grp&&String(o.grp).startsWith('g:')?o.grp.slice(2):'',groupDays:o.groupDays,freeDays:o.freeDays,soloDays:o.soloDays,soloMin:o.soloMin,gear:o.gear,trainedM:o.trainedM,run3:o.run3,pull:o.pull,push:o.push,sit:o.sit,swim:o.swim,sleep:o.sleep,hurt:o.hurt,parentOk:o.parentOk});
  const r=base(d);if(r!=='skip'){T.prof=Object.assign(keep,{done:false});tSave()}return r}})();
+/* ---------- today screen: the one workout for today, why it's there, and quick fixes (no time / no gear / move / pain follow-up) ---------- */
+const WHY={
+ 'h-sprint':{w:'הרבה אקטים בגיבוש נגמרים בספרינט קצר. זה מלמד אותך להיות מהיר גם כשאתה עייף',p:{y:'ספרינטים חוזרים הם הלב של יום סיירות'}},
+ 'h-int':{w:'מעלה את הקצב שאתה מחזיק ומקצר את ההתאוששות בין אקטים',p:{m:'במטכ״ל ההתאוששות בין מקצים קובעת יותר מהמקצה'}},
+ 'h-str':{w:'זחילות, סחיבות ושכיבות סמיכה דורשות כוח שחוזר שוב ושוב'},
+ 'h-dune':{w:'חול ועליות הם השטח של רוב הגיבושים. רגליים שמכירות אותם נשברות מאוחר יותר',p:{s:'בשייטת רוב האקטים על חול רך'}},
+ 'h-sack':{w:'מרגיל את הגב והכתפיים למשקל שתסחב בגיבוש, לפני שזה קורה שם',p:{y:'שק חול ואלונקה הם חלק קבוע מיום סיירות'}},
+ 'h-march':{w:'בונה סבולת למאמץ ארוך עם משקל, בלי לפרק את הרגליים',p:{m:'מטכ״ל כולל שעות ארוכות של הליכה עם משקל'}},
+ 'h-swim':{w:'שחייה מאמצת את כל הגוף בלי להעמיס על המפרקים',p:{s:'שחייה בקצב של אקט היא מה ששייטת בודקת'}},
+ 'e-run':{w:'ריצה שאפשר לדבר בה. בונה בסיס שעליו עומדים כל האימונים הקשים'},
+ 'e-core':{w:'מרכז חזק שומר על הגב בסחיבות ובמסעות'},
+ 'e-swim':{w:'משפרת נשימה וטכניקה, ומשחררת את הרגליים מהימים הקשים',p:{s:'טכניקה נכונה חוסכת כוח במבחן השחייה'}},
+ 'e-walk':{w:'שומר על תנועה ביום קל בלי להעמיס על הגוף'},
+ 'e-mob':{w:'שרירים גמישים מתאוששים מהר יותר ונפצעים פחות'},
+ 'r-rest':{w:'הגוף מתחזק במנוחה, לא באימון. בלי מנוחה האימונים הקשים מפסיקים לעבוד'},
+ 'q-hard':{w:'גם 15 דקות חזקות שומרות על הכושר ביום עמוס'},'q-easy':{w:'קצר וקל עדיף על כלום. העיקר לא לשבור את הרצף'}};
+function whyLine(x){const z=WHY[x.id];if(!z)return '';return (z.p&&z.p[T.prog||'y'])||z.w}
+const QUICK={hard:{id:'q-hard',title:'גרסה קצרה: 15 דקות',min:15,rpe:7,lines:['3 דקות חימום: ריצה קלה במקום ותנועות','3 סבבים: 10 סקוואטים, 10 שכיבות סמיכה, 30 שניות ריצה מהירה במקום','דקה מנוחה בין סבבים']},
+ easy:{id:'q-easy',title:'גרסה קצרה: 10 דקות',min:10,rpe:3,lines:['10 דקות: מתיחות לירכיים, לקרסוליים ולכתפיים','או 10 דקות הליכה מהירה']}};
+
+/* change one day of this week; the original is kept so the change can be undone */
+function dayEdit(d,fn){const w=curWeek();if(!w)return;const x=w.days[d];if(!x)return;const before=JSON.stringify(w.days);
+ fn(w,x);tSave();return ()=>{w.days=JSON.parse(before);tSave();render()}}
+function canShort(x){return (x.type==='solo')&&!x.short&&x.kind!=='rest'}
+function canNoGear(x){const b=BLKF(x.id);return x.type==='solo'&&b&&!!b.gear}
+function moveTarget(w,d){const days=w.days,x=days[d];if(!x||x.type!=='solo')return -1;
+ for(let j=d+1;j<7;j++){const y=days[j];if(y.type!=='rest')continue;
+  if(x.kind==='hard'&&[days[j-1],days[j+1]].some(z=>z&&z!==x&&z.kind==='hard'&&z.type!=='rest'))continue;return j}return -1}
+function shortDay(x){const q=QUICK[x.kind==='hard'?'hard':'easy'];return Object.assign({},x,{id:q.id,title:q.title,lines:q.lines.slice(),min:q.min,rpe:q.rpe,load:q.min*q.rpe,art:'',short:true})}
+function noGearDay(x,p){const pain=activePain(T,todayIso()).map(z=>z.area);
+ const b=pickBlock(x.kind,Object.assign({},p,{gear:[]}),coachCfg(),[x.id],0,pain);if(!b||b.id===x.id)return null;
+ const min=Math.min(LV(b.min,x.l||1),+p.soloMin||90);return Object.assign({},x,{id:b.id,title:b.title,lines:blockLines(b,x.l||1,new Set(['p:'+(p.prog||'y')])),min,rpe:b.rpe,load:b.rpe*min,art:b.art,nogear:true})}
+
+/* pain follow-up: ask on day 3, then day 7, then every 7 days */
+function painDue(t,today){return activePain(t,today).find(z=>{const last=z.chk||z.from,n=aDiff(z.from,today),since=aDiff(last,today);
+ if(z.chk===today)return false;if(n<3)return false;if(!z.chk)return true;if(n<7)return false;return since>=(n>=14?7:4)})}
+function painCard(){const t=todayIso(),z=painDue(T,t);if(!z)return '';const n=aDiff(z.from,t),strong=z.sev>=3,minor=obMinor({age:T.prof.age});
+ const doc=n>=7&&(z.lastAns==='same')||(strong&&n>=3);
+ return `<div class="card pchk" role="group" aria-label="מעקב כאב"><b>איך ה${AREAS[z.area]}?</b><p class="hint">סימנת כאב לפני ${n} ימים</p>
+ <div class="seg seg3" role="radiogroup"><button role="radio" aria-checked="false" data-a="t-pc" data-v="gone" data-area="${z.area}">עבר לי</button><button role="radio" aria-checked="false" data-a="t-pc" data-v="better" data-area="${z.area}">קצת יותר טוב</button><button role="radio" aria-checked="false" data-a="t-pc" data-v="same" data-area="${z.area}">${strong?'עדיין חזק':'אותו דבר'}</button></div>
+ ${doc?`<div class="wnote">כאב שלא עובר שבוע זה סיבה ללכת לרופא או לפיזיותרפיסט. ספר גם ${minor?'להורים ולמאמן':mainCoach()?'למאמן':'למישהו קרוב'}.</div>`:''}</div>`}
+
+/* the card for today on the home screen */
+function tdCard(){const w=curWeek();if(!w)return '';const v=weekView(w),t=todayIso(),d=aClamp(aDiff(w.wk,t),0,6),x=v.days[d],raw=w.days[d],l=logOf(t),c=mainCoach();
+ const why=whyLine(x),tag=x.type==='group'?'בקבוצה':x.type==='gib'?'גיבוש':KINDN[x.kind]||'';
+ if(x.type==='rest')return `<div class="card td k-rest"><div class="row"><small class="sp">היום</small><span class="tag">מנוחה</span></div><b class="tdt">יום מנוחה</b>${why?`<p class="tdwhy">${esc(why)}</p>`:''}
+  <button class="s g" data-a="t-go" data-v="tplan">לכל השבוע</button></div>`;
+ const act=x.type==='gib'?'':l?`<div class="row wlog"><span class="sp">סימנת: <b>${l.done==='done'?'בוצע':l.done==='part'?'חלקי':'לא בוצע'}</b></span><button class="s g" data-a="t-adone" data-d="${d}">שינוי</button></div>`
+  :`<div class="row wact"><button class="p sp" data-a="t-adone" data-d="${d}">סיימתי</button><button class="g" data-a="t-ano" data-d="${d}">לא הספקתי</button></div>`;
+ const tools=l||x.type!=='solo'?'':[canShort(raw)?`<button class="s g" data-a="t-short" data-d="${d}">אין לי זמן</button>`:'',
+  canNoGear(raw)?`<button class="s g" data-a="t-nogear" data-d="${d}">אין לי ציוד</button>`:'',
+  moveTarget(w,d)>=0?`<button class="s g" data-a="t-move" data-d="${d}">להזיז ליום אחר</button>`:'',
+  raw.orig?`<button class="s g" data-a="t-full" data-d="${d}">לחזור לאימון המקורי</button>`:''].filter(Boolean).join('');
+ const gl=x.type==='group'&&c?gCalBtn(x,t):'';
+ return `<div class="card td k-${x.kind}"><div class="row"><small class="sp">האימון של היום</small>${tag?`<span class="tag">${tag}</span>`:''}</div>
+ <b class="tdt">${esc(x.title)}</b>${why?`<p class="tdwhy">${esc(why)}</p>`:''}
+ <ul class="wln">${x.lines.map(z=>`<li>${esc(tSoft(z))}</li>`).join('')}</ul>${x.min?`<p class="hint">בערך ${x.min} דקות</p>`:''}
+ ${x.note?`<div class="wnote">${esc(x.note)}</div>`:''}${x.art?`<button class="s g" data-a="t-art" data-id="${esc(x.art)}">איך עושים את זה נכון</button>`:''}
+ ${act}${tools?`<div class="tdtools">${tools}</div>`:''}${gl}</div>`}
+function gCalBtn(x,iso){return typeof calBtn==='function'?calBtn(x,iso):''}
+
+/* home: today's card replaces the small "today" link; pain follow-up goes first */
+const _tHomeT=tHome;
+tHome=function(){let h=_tHomeT();if(!T.prof.done)return h;
+ h=h.replace(/<button class="card thtoday"[\s\S]*?<\/button>/,painCard()+tdCard());return h};
+const _tWeekCardT=tWeekCard;
+tWeekCard=function(){const h=_tWeekCardT();if(!T.prof.done)return h;const p=painCard();return p?p+h:h};
+
+Object.assign(TA,{
+ 't-short':d=>{const u=dayEdit(+d.d,(w,x)=>{const s=shortDay(x);s.orig=x.orig||x;w.days[+d.d]=s});toast('קיצרתי את האימון של היום',u)},
+ 't-nogear':d=>{let n=null;const u=dayEdit(+d.d,(w,x)=>{n=noGearDay(x,myProf());if(n){n.orig=x.orig||x;w.days[+d.d]=n}});if(!n){toast('לא מצאתי אימון בלי ציוד שמתאים היום');return}toast('החלפתי לאימון בלי ציוד',u)},
+ 't-full':d=>{const u=dayEdit(+d.d,(w,x)=>{if(x.orig)w.days[+d.d]=x.orig});toast('חזרת לאימון המקורי',u)},
+ 't-move':d=>{const w=curWeek(),j=moveTarget(w,+d.d);if(j<0){toast('אין השבוע יום פנוי להזיז אליו');return}
+  const u=dayEdit(+d.d,(w2)=>{const a=w2.days[+d.d],b=w2.days[j];w2.days[+d.d]=Object.assign({},b,{d:+d.d,orig:null});w2.days[j]=Object.assign({},a,{d:j,moved:true})});toast('הועבר ליום '+DAYN[j],u)},
+ 't-pc':d=>{const t=todayIso(),z=activePain(T,t).find(p=>p.area===d.area);if(!z)return;const before=JSON.stringify(T.pain);
+  if(d.v==='gone'){if(z.from>=t)T.pain=T.pain.filter(p=>p!==z);else z.to=aAdd(t,-1);rebuildWeek();tSave();toast('מעולה. חוזרים בהדרגה',()=>{T.pain=JSON.parse(before);rebuildWeek();tSave();render()});return}
+  if(d.v==='better')z.sev=Math.max(1,(+z.sev||1)-1);z.chk=t;z.lastAns=d.v;tSave();toast(d.v==='better'?'התוכנית עדיין שומרת על האזור':'נשמר. התוכנית ממשיכה לשמור על האזור')}
+});
+
+/* tabs: 4 instead of 5. the personal log lives inside results */
+tTabs=function(){const c=mainCoach(),tb=c&&c.ui.tabs||{},grp={thome:['thome','tposts','tsched','tsess'],tplan:['tplan','tprofile'],tlist:['tlist','tdetail','tprog','tlog'],tlearn:['tlearn','tart','tguide']};
+ return [['thome','היום'],['tplan','תוכנית'],['tlist','תוצאות'],['tlearn','ללמוד']].filter(([v])=>tb[v]!==false).map(([v,l])=>{const on=(grp[v]||[v]).includes(T.view);const ic=TICON[v]||TICON2[v];
+  const badge=v==='thome'?allPosts().filter(p=>!p.over&&!FEED.read.posts.includes(p.id)).length:0;
+  return `<button class="${on?'cur':''}" data-a="t-go" data-v="${v}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}${badge?`<i class="tbad" aria-label="${badge} הודעות חדשות">${badge}</i>`:''}</button>`}).join('')};
+/* ---------- results tab: the last training in a sentence, one trend line, then the full list ---------- */
+function topShare(p){let rounds=0,top=0;(p.acts||[]).forEach(a=>{if(a.k!=='order')return;(a.rounds||[]).forEach(r=>{rounds++;if(r.p>0&&!(a.str&&r.p>4))top++})});return{rounds,top,pct:rounds?Math.round(100*top/rounds):null}}
+/* never says rank among the group, "last", other names or percentages */
+function resultSentence(p,prev){const out=[],s=topShare(p);
+ out.push(`באימון מ-${p.date} עשית ${plural((p.acts||[]).length,'אקט אחד','אקטים')}.`);
+ (p.acts||[]).forEach(a=>{const k=CNAME(a);
+  if(a.k==='order'){const n=(a.rounds||[]).filter(r=>r.p>0&&!(a.str&&r.p>4)).length;if(n)out.push(`ב${k} הגעת בין הראשונים ${n===1?'פעם אחת':n+' פעמים'}.`)}
+  else if(a.k==='score'&&a.v){const pa=prev&&(prev.acts||[]).find(z=>z.k==='score'&&CNAME(z)===k&&z.v),u=a.scale==='10'?' מתוך 10':(a.u?' '+a.u:'');
+   out.push(`ב${k}: ${a.v}${u}${pa&&+a.v>+pa.v?`, עוד ${Math.round((+a.v-+pa.v)*10)/10} מהפעם הקודמת`:''}.`)}});
+ if(prev){const q=topShare(prev);if(s.pct!=null&&q.pct!=null&&s.pct>=q.pct*1.2&&s.pct>q.pct)out.push('יותר פעמים בין הראשונים מבפעם הקודמת.')}
+ const note=(p.msg||'').trim();if(note)out.push(`מהמאמן: ${note.length>140?note.slice(0,140)+'…':note}`);
+ return out}
+function trendSvg(pts,o){o=o||{};const W=320,H=140,P=16,n=pts.length,max=o.max||100;
+ const X=i=>n===1?W/2:W-P-i*(W-2*P)/(n-1),Y=v=>H-24-(v/max)*(H-24-P);
+ const avg=pts.reduce((s,p)=>s+p.v,0)/n,first=pts.slice(0,3),last=pts.slice(-3),a1=first.reduce((s,p)=>s+p.v,0)/first.length,a2=last.reduce((s,p)=>s+p.v,0)/last.length;
+ const dir=n<2?0:a2-a1>=10?1:a2-a1<=-10?-1:0,lab=o.label||'',sent=n<2?'':dir>0?`ב-${n} האימונים ${o.up||'השתפרת'}`:dir<0?`ב-${n} האימונים ${o.down||'היה קשה יותר'}`:`ב-${n} האימונים ${o.same||'בערך אותו דבר'}`;
+ const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+ return `<svg class="trend" viewBox="0 0 ${W} ${H}" style="direction:ltr" role="img" aria-label="${esc((lab?lab+'. ':'')+sent)}">
+ <line x1="${P}" x2="${W-P}" y1="${Y(avg).toFixed(1)}" y2="${Y(avg).toFixed(1)}" class="gl"/>
+ <path d="${d}" class="ln"/>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="${i===n-1?5:3}"/>`).join('')}
+ <text x="${X(n-1).toFixed(1)}" y="${(Y(pts[n-1].v)-10).toFixed(1)}" text-anchor="middle" class="tv">${esc(pts[n-1].t||String(pts[n-1].v))}</text>
+ <text x="${W-P}" y="${H-6}" text-anchor="end">${esc(pts[0].x||'')}</text><text x="${P}" y="${H-6}" text-anchor="start">${esc(pts[n-1].x||'')}</text></svg>`}
+function trendHead(pts){if(pts.length<2)return '';const f=pts.slice(0,3),l=pts.slice(-3),d=l.reduce((s,p)=>s+p.v,0)/l.length-f.reduce((s,p)=>s+p.v,0)/f.length;
+ return d>=10?'מגיע יותר פעמים בין הראשונים':d<=-10?'האימונים החדשים היו קשים יותר':'יציב לאורך הזמן'}
+function resTop(){const C=coachItems();if(!C.length)return `<div class="card rempty"><p>כשהמאמן ישלח תוצאות מאימון, הן יופיעו כאן.</p><button class="p" data-a="t-imp">ייבא אימון ממאמן</button></div>`;
+ const last=C[0],prev=C.slice(1).find(x=>x.src==='coach'),lines=last.sc?resultSentence(last,prev):[`באימון מ-${last.date} עשית ${plural(last.acts.length,'אקט אחד','אקטים')}.`];
+ const card=`<button class="card rlast" data-a="t-open" data-id="${esc(last.id)}"><small>האימון החדש ביותר מהמאמן</small>${lines.map((z,i)=>`<p class="${i?'':'r1'}">${esc(z)}</p>`).join('')}</button>`;
+ const pts=C.filter(x=>x.sc&&topShare(x).rounds).slice(0,12).reverse().map(x=>{const s=topShare(x);return{v:s.pct,x:x.date.slice(0,5),t:s.top+'/'+s.rounds}});
+ const g=pts.length>=3?`<div class="card rgraph"><b>${trendHead(pts)}</b><small class="hint">פעמים בין הראשונים בכל אימון</small>${trendSvg(pts,{label:'פעמים בין הראשונים בכל אימון',up:'הגעת בין הראשונים יותר מבהתחלה',down:'הגעת בין הראשונים פחות מבהתחלה',same:'הגעת בין הראשונים בערך אותו מספר פעמים'})}<button class="s g" data-a="t-go" data-v="tprog">לכל הגרפים</button></div>`
+  :`<p class="hint rwait">אחרי 3 אימונים יופיע כאן גרף של ההתקדמות.</p>`;
+ return card+g}
+const _tListR=tList;
+tList=function(){let h=_tListR().replace('<h1>אימונים</h1>','<h1>התוצאות שלי</h1>');const i=afterDiv(h,'<div class="ah">');if(i<0)return h;
+ const tests=typeof testsCard==='function'?testsCard():'';
+ return h.slice(0,i)+resTop()+tests+'<div class="sec">כל האימונים</div>'+h.slice(i)};
 /* ---------- coach: onboarding (5 steps), groups with a recurring schedule, plan settings, weekly summaries ---------- */
 const YEARSN={'0':'שנה ראשונה','1-3':'1–3 שנים','3-5':'3–5 שנים','5+':'5 ומעלה'};
 const GAGEN={'14-16':'14–16','16-18':'16–18','18+':'18 ומעלה','mix':'מעורב'};
