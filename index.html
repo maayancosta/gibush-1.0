@@ -1103,6 +1103,51 @@ mark.mk{--mc:var(--jkeep)}mark.mf{--mc:var(--jfix)}
 .jix small{display:block;font:400 14px 'Hand','Heebo',sans-serif;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jix i{font-style:normal;font-size:12px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.jleaf{display:none}}
+
+/* ---------- personal area and journal tab ---------- */
+.mejr{margin:14px 0 10px}
+.mejc{position:relative;display:grid;gap:10px;width:100%;text-align:start;padding:20px 22px 20px 44px;border-radius:8px 14px 14px 8px;border:0;font-weight:400;color:#EFE6CF;
+ background:radial-gradient(120% 90% at 30% 20%,transparent 50%,rgba(0,0,0,.35)),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px),linear-gradient(160deg,var(--jolive),var(--jolive2));
+ box-shadow:-4px 4px 0 #d9cfb6,-6px 6px 0 #b9ae93,0 10px 24px rgba(0,0,0,.35)}
+.mejband{position:absolute;top:-2px;bottom:-2px;left:18px;width:12px;background:linear-gradient(90deg,#121210,#33332d 45%,#121210)}
+.mejl small{display:block;font:700 18px/1 'Stamp','Heebo',sans-serif;letter-spacing:.05em;color:#CDBB86}
+.mejl b{display:block;font:600 26px/1.25 'Hand','Heebo',sans-serif;color:#F3EEE1;margin-top:4px}
+.mejl em{display:block;font-style:normal;font-size:13.5px;color:#D3C8A8;margin-top:2px}
+.mejq{display:block;background:var(--jpaper);color:var(--jink);border-radius:4px;padding:8px 12px;font:400 16px/1.5 'Hand','Heebo',sans-serif;transform:rotate(-.6deg);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.mejq::before,.mejq::after{content:''}
+.mejq0{color:#6b6252}
+.mejb{gap:8px;margin-top:12px}
+.merow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px 16px;border-radius:var(--r2);background:var(--bg2);border:1px solid var(--line);font-weight:400;margin:0 0 6px}
+.merow b{display:block;font-size:16.5px;color:var(--tx)}.merow small{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}.merow em{font-style:normal;color:var(--mut)}
+.mesech{margin-top:22px}
+.mesty b{display:block;margin-bottom:8px}.mesty .hint{margin:8px 0 0}
+.jseg{margin:6px 0 2px}
+.jtan{min-height:120px}
+.jt.jfree.jafter{margin-top:30px}
+/* signup: journal style */
+.objs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.objo{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-weight:400;text-align:center}
+.objo.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.objo b{font-size:15px;color:var(--tx)}.objo span:last-child{font-size:11.5px;line-height:1.35;color:var(--mut)}
+.objp{width:48px;height:58px;border-radius:3px;display:grid;align-content:start;gap:7px;padding:9px 7px;
+ background:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(62,102,160,.3) 9px 10px) 0 2px/100% 10px,var(--jpaper)}
+.objp i{display:block;height:3px;border-radius:2px;background:#9be49a}
+.objp i:nth-child(2){background:#ffd35a;width:80%}
+.objp-free i{background:var(--jink)!important;opacity:.55;width:100%}.objp-free i:nth-child(2){width:85%}.objp-free i:nth-child(3){width:60%}
+.objp-fixed i:nth-child(3){display:none}
+.objp-mix i:nth-child(3){background:var(--jink);opacity:.55;width:70%}
+
+/* ---------- calmer look: fewer glows, flatter cards ---------- */
+.card,.td{background:var(--bg2);box-shadow:none}
+button.p{box-shadow:none}
+.card.instc{border-color:var(--line)}
+.td{border-inline-start-width:3px}
+.thello small{display:none}
+nav.tabs button.cur::before{box-shadow:none}
+.mark,body[data-prog] .mark{filter:none}
+.seg.jseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px}
+.seg.jseg button{white-space:nowrap;min-width:0}
+.prog:not([class*="p-"]) b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4878,7 +4923,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261203214450',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261206101115',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -4956,11 +5001,11 @@ const JBOOK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"
 
 function normJr(a){if(!Array.isArray(a))return [];const seen=new Set();
  return a.filter(x=>x&&typeof x==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&!seen.has(x.date)&&seen.add(x.date)).map(x=>({
-  date:x.date,t:String(x.t||'').slice(0,80),k:String(x.k||'').slice(0,500),f:String(x.f||'').slice(0,500),
+  date:x.date,t:String(x.t||'').slice(0,80),k:String(x.k||'').slice(0,500),f:String(x.f||'').slice(0,500),n:String(x.n||'').slice(0,2000),
   done:['done','part'].includes(x.done)?x.done:'',rpe:aClamp(+x.rpe||0,0,10),min:aClamp(+x.min||0,0,600),at:+x.at||0}))
   .sort((a,b)=>a.date<b.date?-1:1).slice(-1000)}
 T.jr=normJr(T.jr);
-const _migrateTJ=migrateT;migrateT=function(t){const r=_migrateTJ(t);r.jr=normJr(r.jr);return r};
+const _migrateTJ=migrateT;migrateT=function(t){const r=_migrateTJ(t);r.jr=normJr(r.jr);r.jstyle=['fixed','free','mix'].includes(t&&t.jstyle)?t.jstyle:r.jstyle;return r};
 
 const jrList=()=>T.jr||(T.jr=[]);
 const jrAt=iso=>jrList().findIndex(e=>e.date===iso);
@@ -4968,6 +5013,9 @@ const jD=iso=>new Date(aTs(iso));
 const jDate=iso=>{const d=jD(iso);return d.getDate()+'.'+(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)};
 const jDay=iso=>'יום '+DAYN[jD(iso).getDay()];
 function jLastFix(before){const l=jrList();for(let i=l.length-1;i>=0;i--){if(l[i].date<before&&l[i].f.trim())return l[i]}return null}
+const JSTY={fixed:['קבוע','לשמר ולשפר, כל פעם אותן שאלות'],free:['חופשי','דף ריק, כותבים מה שבא'],mix:['גם וגם','לשמר ולשפר, ועוד מקום לכתוב חופשי']};
+const jStyle=()=>JSTY[T.jstyle]?T.jstyle:'fixed';
+const JFREE=['איך הרגשתי','מה היה קשה','על מה אני גאה','מה אני לוקח לפעם הבאה'];
 const jReduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* the notebook */
@@ -4987,8 +5035,9 @@ function jPage(i){const e=jrList()[i];if(!e)return jCover();const ink=TU.jink===
  <header class="jhead"><span class="jday">${jDay(e.date)}</span><span class="jdate">${jDate(e.date)}</span></header>
  ${e.done?`<span class="jstamp ${e.done}" aria-label="${e.done==='done'?'בוצע':'בוצע חלקית'}">${e.done==='done'?'בוצע':'חלקי'}</span>`:''}
  ${e.t?`<p class="jwk">${esc(e.t)}${meta?`<small>${meta}</small>`:''}</p>`:''}
- <h3 class="jh"><mark class="mk">מה לשמר</mark></h3><p class="jt">${txt(e.k,'לא נכתב')}</p>
- <h3 class="jh"><mark class="mf">מה לשפר</mark></h3><p class="jt">${txt(e.f,'לא נכתב')}</p>
+ ${e.k.trim()||e.f.trim()||!e.n.trim()?`<h3 class="jh"><mark class="mk">מה לשמר</mark></h3><p class="jt">${txt(e.k,'לא נכתב')}</p>
+ <h3 class="jh"><mark class="mf">מה לשפר</mark></h3><p class="jt">${txt(e.f,'לא נכתב')}</p>`:''}
+ ${e.n.trim()?`<p class="jt jfree${e.k.trim()||e.f.trim()?' jafter':''}">${esc(e.n)}</p>`:''}
  <button class="jedit" data-a="t-jedit" data-i="${i}" aria-label="לערוך את הדף">${JPEN}</button>
  <span class="jnum">${i+1}</span></article>`}
 function tJournal(){const l=jrList(),n=l.length;let i=TU.jp;if(i===undefined||i===null||i>=n)i=n?n-1:-1;if(i<-1)i=-1;TU.jp=i;
@@ -5031,24 +5080,28 @@ const _tTabsJ=tTabs;tTabs=function(){if(T.view!=='tjr')return _tTabsJ();T.view='
 
 /* the writing sheet */
 function jwOpen(o){const prev=jrAt(o.date)>=0?jrList()[jrAt(o.date)]:null;
- TU.jw=Object.assign({date:o.date,t:'',done:'',rpe:0,min:0,k:'',f:''},prev||{},o,{k:prev?prev.k:'',f:prev?prev.f:'',edit:!!prev});UI.sheet='t-jw'}
+ TU.jw=Object.assign({date:o.date,t:'',done:'',rpe:0,min:0,k:'',f:'',n:''},prev||{},o,{k:prev?prev.k:'',f:prev?prev.f:'',n:prev?prev.n:'',edit:!!prev});UI.sheet='t-jw'}
 function jChips(list,to){return `<div class="chips jchips">${list.map(c=>`<button data-a="t-jchip" data-to="${to}" data-t="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
 const _tSheetJ=tSheet;
 tSheet=function(){const K=UI.sheet;if(!['t-jw','t-jidx'].includes(K))return _tSheetJ();
  const sh=$('#sh'),el=$('#shin');sh.classList.add('open');const head=t=>`<div class="grab"></div><div class="row"><h2 class="sp">${t}</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>`;
  if(K==='t-jw'){const o=TU.jw,lf=jLastFix(o.date);
+  const st=jStyle(),fx=st!=='free',fr=st!=='fixed';
   el.innerHTML=`${head(o.edit?'עריכת דף ביומן':'דף ביומן')}<div class="jws">
   <p class="jwdate">${jDay(o.date)} · ${jDate(o.date)}${o.t?` · ${esc(o.t)}`:''}</p>
-  <label class="lbl" for="jwk"><mark class="mk">מה לשמר?</mark></label>
+  <div class="seg jseg" role="radiogroup" aria-label="איך לכתוב">${Object.entries(JSTY).map(([k,v])=>`<button role="radio" aria-checked="${st===k}" class="${st===k?'on':''}" data-a="t-jstyle" data-s="${k}">${v[0]}</button>`).join('')}</div>
+  ${fx?`<label class="lbl" for="jwk"><mark class="mk">מה לשמר?</mark></label>
   <textarea id="jwk" class="jta" data-jw="k" rows="3" maxlength="500" placeholder="מה עבד טוב היום ושווה לחזור עליו">${esc(o.k)}</textarea>${jChips(JKEEP,'k')}
   <label class="lbl" for="jwf"><mark class="mf">מה לשפר?</mark></label>
   ${lf?`<p class="jwprev">בפעם הקודמת (${jDate(lf.date)}) כתבת: “${esc(lf.f)}”</p>`:''}
-  <textarea id="jwf" class="jta" data-jw="f" rows="3" maxlength="500" placeholder="דבר אחד לעבוד עליו באימון הבא">${esc(o.f)}</textarea>${jChips(JFIX,'f')}
+  <textarea id="jwf" class="jta" data-jw="f" rows="3" maxlength="500" placeholder="דבר אחד לעבוד עליו באימון הבא">${esc(o.f)}</textarea>${jChips(JFIX,'f')}`:''}
+  ${fr?`<label class="lbl" for="jwn">${fx?'עוד משהו?':'מה בא לך לכתוב?'}</label>
+  <textarea id="jwn" class="jta jtan" data-jw="n" rows="${fx?3:7}" maxlength="2000" placeholder="${fx?'כל מה שעוד עובר לך בראש':'איך היה, מה הרגשת, מה למדת. אין תשובה נכונה'}">${esc(o.n)}</textarea>${jChips(JFREE,'n')}`:''}
   <div class="row" style="margin-top:14px"><button class="p sp" data-a="t-jsave">שמור ביומן</button><button class="g" data-a="close">${o.edit?'ביטול':'לא עכשיו'}</button></div>
   ${o.edit?`<button class="d s jdel" data-a="t-jdel">למחוק את הדף</button>`:''}</div>`;return}
  if(K==='t-jidx'){const l=jrList();let m='',h='';
   for(let i=l.length-1;i>=0;i--){const e=l[i],d=jD(e.date),mm=JMON[d.getMonth()]+' '+d.getFullYear();if(mm!==m){h+=`<div class="sec">${mm}</div>`;m=mm}
-   h+=`<button class="jix${i===TU.jp?' on':''}" data-a="t-jgo" data-to="${i}"><b>${d.getDate()}</b><span><em>${jDay(e.date)}${e.t?' · '+esc(e.t):''}</em><small>${esc((e.k||e.f||'').slice(0,60))}</small></span><i>${i+1}</i></button>`}
+   h+=`<button class="jix${i===TU.jp?' on':''}" data-a="t-jgo" data-to="${i}"><b>${d.getDate()}</b><span><em>${jDay(e.date)}${e.t?' · '+esc(e.t):''}</em><small>${esc((e.k||e.f||e.n||'').slice(0,60))}</small></span><i>${i+1}</i></button>`}
   el.innerHTML=`${head('תוכן עניינים')}<label class="lbl" for="jdt">לקפוץ לתאריך</label><input id="jdt" type="date" data-jdate="1" max="${todayIso()}"><div class="jixl">${h}</div>`}};
 
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.jw&&TU.jw)TU.jw[t.dataset.jw]=t.value});
@@ -5063,14 +5116,15 @@ Object.assign(TA,{
   if(w){const d=aDiff(w.wk,t);if(d>=0&&d<7){const x=weekView(w).days[d];if(x&&x.type!=='rest')title=x.title}}
   jwOpen({date:t,t:title,done:l&&l.done!=='no'?l.done:'',rpe:l?l.rpe:0,min:l?l.min:0})},
  't-jedit':d=>{const e=jrList()[+d.i];if(!e)return 'skip';jwOpen(e)},
- 't-jchip':d=>{const f=$(d.to==='k'?'#jwk':'#jwf');if(!f)return 'skip';const v=f.value.trim();if(v.includes(d.t))return 'skip';
-  f.value=(v?v+(/[.!?]$/.test(v)?' ':'. '):'')+d.t;TU.jw[d.to]=f.value;f.focus();return 'skip'},
- 't-jsave':()=>{const o=TU.jw;if(!o)return;const k=($('#jwk')||{}).value,f=($('#jwf')||{}).value;if(k!==undefined)o.k=k;if(f!==undefined)o.f=f;
-  if(!o.k.trim()&&!o.f.trim()){toast('לא נכתב כלום. אפשר לכתוב גם משפט אחד');return 'skip'}
-  const before=JSON.stringify(T.jr);T.jr=normJr(jrList().filter(e=>e.date!==o.date).concat([{date:o.date,t:o.t,k:o.k.trim(),f:o.f.trim(),done:o.done,rpe:o.rpe,min:o.min,at:Date.now()}]));
+ 't-jchip':d=>{const f=$('#jw'+d.to);if(!f)return 'skip';const v=f.value.trim();if(v.includes(d.t))return 'skip';
+  f.value=d.to==='n'?(v?v+'\n':'')+d.t+': ':(v?v+(/[.!?]$/.test(v)?' ':'. '):'')+d.t;TU.jw[d.to]=f.value;f.focus();return 'skip'},
+ 't-jsave':()=>{const o=TU.jw;if(!o)return;['k','f','n'].forEach(x=>{const el=$('#jw'+x);if(el)o[x]=el.value});
+  if(!o.k.trim()&&!o.f.trim()&&!o.n.trim()){toast('לא נכתב כלום. אפשר לכתוב גם משפט אחד');return 'skip'}
+  const before=JSON.stringify(T.jr);T.jr=normJr(jrList().filter(e=>e.date!==o.date).concat([{date:o.date,t:o.t,k:o.k.trim(),f:o.f.trim(),n:o.n.trim(),done:o.done,rpe:o.rpe,min:o.min,at:Date.now()}]));
   tSave();
   UI.sheet=null;TU.jw=null;if(T.view!=='tjr'){TU.jback=T.view}T.view='tjr';TU.jp=jrAt(o.date);TU.jink=o.date;scrollTo(0,0);
   toast(o.edit?'הדף עודכן':'נכתב ביומן',()=>{T.jr=JSON.parse(before);tSave();render()})},
+ 't-jstyle':d=>{if(!JSTY[d.s])return 'skip';['k','f','n'].forEach(x=>{const el=$('#jw'+x);if(el&&TU.jw)TU.jw[x]=el.value});T.jstyle=d.s;tSave()},
  't-jdel':()=>{const o=TU.jw;if(!o)return;const before=JSON.stringify(T.jr);T.jr=jrList().filter(e=>e.date!==o.date);tSave();UI.sheet=null;TU.jw=null;
   TU.jp=Math.min(TU.jp,T.jr.length-1);toast('הדף נמחק',()=>{T.jr=JSON.parse(before);tSave();render()})}
 });
@@ -5091,6 +5145,53 @@ const _tdCardJ=tdCard;
 tdCard=function(){const h=_tdCardJ(),t=todayIso();if(!h||h.includes('k-rest')||logOf(t))return h;const e=jLastFix(t);if(!e)return h;
  const rem=`<button class="jrem" data-a="t-jopen" data-i="${jrAt(e.date)}"><span class="jrl">${JBOOK}מהיומן, ${jDate(e.date)}</span>היום לשפר: <q>${esc(e.f)}</q></button>`;
  const i=h.indexOf('<ul class="wln">');return i<0?h:h.slice(0,i)+rem+h.slice(i)};
+/* ---------- personal area ("אני"), journal as a tab, journal style in signup and settings ---------- */
+const TICON3={tjr:'<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h3M12 11h3"/>',
+ tset:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+const TGRP={thome:['thome','tposts','tsched','tsess'],tplan:['tplan','tprofile'],tjr:['tjr'],tlearn:['tlearn','tart','tguide'],tset:['tset','tlist','tdetail','tprog','tlog']};
+tTabs=function(){const c=mainCoach(),tb=c&&c.ui.tabs||{};
+ return [['thome','היום'],['tplan','תוכנית'],['tjr','יומן'],['tlearn','ללמוד'],['tset','אני']].filter(([v])=>tb[v]!==false||v==='tjr'||v==='tset').map(([v,l])=>{
+  const on=TGRP[v].includes(T.view),ic=TICON3[v]||TICON[v]||TICON2[v];
+  const badge=v==='thome'?allPosts().filter(p=>!p.over&&!FEED.read.posts.includes(p.id)).length:0;
+  return `<button class="${on?'cur':''}" data-a="t-go" data-v="${v}" ${on?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${l}${badge?`<i class="tbad" aria-label="${badge} הודעות חדשות">${badge}</i>`:''}</button>`}).join('')};
+
+/* the avatar in the top bar is now the "אני" tab */
+const _tTopMe=tTop;tTop=function(ob){const h=_tTopMe(ob);return ob?h:h.replace(/<span class="tra">[\s\S]*<\/span><\/div><\/div>$/,'<span class="tra"></span></div></div>')};
+
+/* the journal is a tab: no back button */
+const _tJournalMe=tJournal;tJournal=function(){return _tJournalMe().replace(/<button class="g s back"[^>]*>[^<]*<\/button>/,'')};
+
+/* personal area: who I am, the journal, my results, then the settings */
+function meJournal(){const l=jrList(),n=l.length,e=l[n-1],t=todayIso(),hasToday=jrAt(t)>=0;
+ const last=e?(e.f||e.k||e.n||'').trim():'';
+ return `<section class="mejr" aria-label="היומן שלי"><button class="mejc" data-a="t-jopen"><span class="mejband" aria-hidden="true"></span>
+ <span class="mejl"><small>יומן אימונים</small><b>היומן שלי</b><em>${n?`${n} ${n===1?'דף':'דפים'} · האחרון ${jDate(e.date)}`:'עוד אין דפים'}</em></span>
+ ${last?`<q class="mejq">${esc(last.slice(0,90))}</q>`:'<span class="mejq mejq0">אחרי כל אימון: מה לשמר, מה לשפר, או סתם מה שבא לך</span>'}</button>
+ <div class="row mejb"><button class="p sp" data-a="${hasToday?'t-jopen':'t-jnew'}">${hasToday?'לפתוח את היומן':'לכתוב דף להיום'}</button>${n&&!hasToday?'<button class="g" data-a="t-jopen">לפתוח</button>':''}</div></section>`}
+function meResults(){const n=(T.items||[]).length+(T.log||[]).filter(x=>x.done!=='no').length;
+ return `<button class="merow" data-a="t-go" data-v="tlist"><span class="sp"><b>התוצאות שלי</b><small>${n?`${n} אימונים · גרף התקדמות ומבחנים`:'גרף התקדמות, מבחנים וכל האימונים'}</small></span><em aria-hidden="true">←</em></button>`}
+function meStyle(){const st=jStyle();
+ return `<div class="card mesty"><b>איך לכתוב ביומן</b><div class="seg jseg" role="radiogroup" aria-label="סגנון היומן">${Object.entries(JSTY).map(([k,v])=>`<button role="radio" aria-checked="${st===k}" class="${st===k?'on':''}" data-a="t-jstyle" data-s="${k}">${v[0]}</button>`).join('')}</div><p class="hint">${JSTY[st][1]}. אפשר להחליף גם בזמן הכתיבה.</p></div>`}
+const _tSetMe=tSet;
+tSet=function(){let h=_tSetMe();
+ h=h.replace(/<button class="g s back"[^>]*>[^<]*<\/button>/,'').replace(/<div class="ah"><small>[^<]*<\/small><h1>הפרופיל וההגדרות<\/h1><\/div>/,'').replace(/<button class="jcard"[\s\S]*?<\/button>/,'');
+ const i=h.indexOf('<div class="card mesec">');if(i<0)return h;
+ return h.slice(0,i)+meJournal()+meResults()+'<div class="sec mesech">הפרופיל וההגדרות</div>'+meStyle()+h.slice(i)};
+/* results page lives under "אני": a way back, and no duplicate journal card */
+const _tListMe=tList;
+tList=function(){return _tListMe().replace(/<button class="jcard"[\s\S]*?<\/button>/,'').replace('<div class="wrap">','<div class="wrap"><button class="g s back" data-a="t-go" data-v="tset">→ אני</button>')};
+
+/* signup: pick the journal style (optional, default "קבוע") */
+const _tWizardMe=tWizard;
+tWizard=function(edit){const h=_tWizardMe(edit);if(!h.includes('tquick'))return h;const st=JSTY[T.jstyle]?T.jstyle:'';
+ const q=`<div class="card obq objr"><span class="lbl">איך תרצה את היומן?</span><p class="hint" style="margin-top:0">אחרי כל אימון יש דף ביומן. אפשר לשנות אחר כך.</p>
+ <div class="objs" role="radiogroup" aria-label="סגנון היומן">${Object.entries(JSTY).map(([k,v])=>`<button class="objo ${st===k?'on':''}" role="radio" aria-checked="${st===k}" data-a="t-jstyle" data-s="${k}">
+ <span class="objp objp-${k}" aria-hidden="true"><i></i><i></i><i></i></span><b>${v[0]}</b><span>${v[1]}</span></button>`).join('')}</div></div>`;
+ const i=h.indexOf('<button class="p tbig2"');return i<0?h:h.slice(0,i)+q+h.slice(i)};
+
+/* home: one empty state instead of two */
+const _tHomeMe=tHome;
+tHome=function(){const h=_tHomeMe();return h.includes('class="empty tempty"')?h.replace(/<div class="card tinfo">[^<]*<\/div>/,''):h};
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
