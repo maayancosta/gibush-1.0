@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#FFFFFF">
 <title>גיבוש – הכנה לצבא וכושר קרבי</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-40%20-80%20530%20490%22%3E%3Crect%20x%3D%22-40%22%20y%3D%22-80%22%20width%3D%22530%22%20height%3D%22490%22%20rx%3D%2290%22%20fill%3D%22%23070707%22/%3E%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2210%22%3E%3Cpath%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20d%3D%22M104%2022H430L348%20110H302V78H168L114%20126L194%20254L158%20300L22%20126Z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20d%3D%22M178%20133H334L312%20179H146Z%22/%3E%3Cpath%20fill%3D%22%237CB822%22%20stroke%3D%22%237CB822%22%20d%3D%22M241%20199H310L237%20300H168Z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="manifest" href="app.webmanifest">
@@ -1148,6 +1148,37 @@ nav.tabs button.cur::before{box-shadow:none}
 .seg.jseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px}
 .seg.jseg button{white-space:nowrap;min-width:0}
 .prog:not([class*="p-"]) b{white-space:nowrap}
+
+/* ---------- light theme: white background, near-black text, the brand green darkened for contrast on white ---------- */
+:root,body[data-prog],body[data-prog=""],body[data-prog=y],body[data-prog=m],body[data-prog=s]{color-scheme:light;
+ --acc:#4C8A12;--accd:#FFFFFF;--brand:#5C9C17;
+ --bg:#FFFFFF;--bg2:#F4F6F1;--pan:#FFFFFF;--pan2:#FFFFFF;
+ --line:#E3E7DD;--line2:#CBD2C2;--tx:#151A10;--mut:#5F6857;--bad:#C93A2E;
+ --hi:none;--sh1:0 1px 2px rgb(21 26 16/.05),0 6px 18px -10px rgb(21 26 16/.16)}
+html{background:#fff}
+body{--acct:color-mix(in srgb,var(--acc) 8%,transparent);--glow:color-mix(in srgb,var(--acc) 30%,transparent);
+ background:radial-gradient(100% 36% at 50% 0%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 70%),#fff}
+/* surfaces get a soft shadow instead of a lighter fill */
+.card,.jcard,.td,.tqq,.hqs,.hattn{box-shadow:var(--sh1)}
+button{box-shadow:none}
+button.p{box-shadow:0 6px 16px -8px var(--glow)}
+.pad button.on,.kg button.cur,.kpk .knx{box-shadow:0 6px 16px -8px var(--glow)}
+input,select,textarea{background:var(--bg2)}
+input:focus,select:focus,textarea:focus{background:#fff}
+/* overlays */
+.sh{background:rgb(21 26 16/.32);backdrop-filter:blur(3px)}
+.sh .in,#shin{box-shadow:0 -10px 40px -12px rgb(21 26 16/.25)}
+.hero .ah h1,.hero .ah small{text-shadow:none}
+.prog.on .pic{color:#fff}
+.wd.s-gib i{color:#fff}
+.scimg{box-shadow:0 8px 24px rgb(21 26 16/.2)}
+/* journal sits on white: a lighter, closer shadow, and the entry card turns to the notebook's olive */
+.jbook{filter:drop-shadow(0 12px 20px rgb(40 34 20/.22))}
+.jcard{background:linear-gradient(100deg,#EEF1E6,#fff 70%);border-color:#D9DFCB}
+.jcard em{color:var(--acc)}
+.jpos{color:var(--mut)}
+.jrem{background:#FBF7EC;box-shadow:inset 0 0 0 1px #EBE2CB}
+.jix{background:#fff}
 </style>
 </head>
 <body>
@@ -4923,7 +4954,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261206101115',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261206104022',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
