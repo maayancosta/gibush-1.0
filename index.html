@@ -1340,6 +1340,12 @@ ul.wwhy li{margin:2px 0}
 .tguidec{height:196px}
 .tguidec>span{padding-top:34px;background:linear-gradient(to top,#fff 58%,rgb(255 255 255/0))}
 #app{overflow-x:clip}
+.jidxb{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:12px}
+.jidxb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.jfab{border-radius:999px;min-height:44px;padding:0 16px 0 14px;display:flex;gap:4px;align-items:center;font-size:15px;
+ box-shadow:0 8px 18px -8px var(--glow);animation:cpop .5s var(--spring) .3s both}
+.jfab span{font-size:24px;line-height:1;font-weight:500}
+.sh .in{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -5115,7 +5121,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261209133924',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261209134958',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5611,6 +5617,25 @@ hDash=function(){const h=_hDashS2(),tp=s2tpl(h),R=tp.content,w=R.querySelector('
   d.innerHTML=`<summary><span class="sp"><b>כל הכלים</b><small>הודעות, חניכים, תוכניות, מאמרים ועוד</small></span>${S2CHEV}</summary><div class="mbody"></div>`;
   const b=d.querySelector('.mbody');tools.forEach(x=>b.appendChild(x));const ins=w.querySelector('.instc');if(ins)ins.before(d);else w.appendChild(d)}
  return tp.innerHTML};
+
+/* ===== sheets close with a swipe down ===== */
+(function(){let y0=null,el=null,dy=0;
+ document.addEventListener('touchstart',e=>{const s=e.target.closest&&e.target.closest('.sh .in');if(!s||e.touches.length!==1)return;
+  if(s.scrollTop>0&&!e.target.closest('.grab'))return;if(e.target.closest('input,textarea,select,.lscr,.pad'))return;y0=e.touches[0].clientY;el=s;dy=0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<0){dy=0}el.style.transition='none';el.style.transform=`translateY(${dy}px)`},{passive:true});
+ document.addEventListener('touchend',()=>{if(y0===null)return;const s=el;y0=null;el=null;s.style.transition='transform .25s var(--out,ease)';
+  if(dy>110){s.style.transform='translateY(100%)';setTimeout(()=>{s.style.transform='';s.style.transition='';UI.sheet=null;try{TU.jw=null}catch(x){}render()},220)}
+  else{s.style.transform='';setTimeout(()=>{s.style.transition=''},260)}},{passive:true})})();
+
+/* ===== journal: contents as an icon, a floating "new page", the swipe hint only the first time ===== */
+const KJH='gibush-jhint';
+const _tJournalS2=tJournal;
+tJournal=function(){let h=_tJournalS2();
+ h=h.replace(/<button class="g s" data-a="t-jidx">תוכן עניינים<\/button>/,'<button class="g jidxb" data-a="t-jidx" aria-label="תוכן עניינים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>');
+ if(/<button class="g jnew" data-a="t-jnew">/.test(h)){h=h.replace(/<button class="g jnew" data-a="t-jnew">\+ לכתוב דף להיום<\/button>/,'');h=h.replace(/(<h1 class="sp">היומן שלי<\/h1>)/,'$1<button class="p jfab" data-a="t-jnew" aria-label="לכתוב דף להיום"><span aria-hidden="true">+</span>דף להיום</button>')}
+ let seen='';try{seen=localStorage.getItem(KJH)||''}catch(e){}
+ if(seen)h=h.replace(/<p class="hint jhint">[^<]*<\/p>/,'');else if(/jhint/.test(h)){try{localStorage.setItem(KJH,'1')}catch(e){}}
+ return h};
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
