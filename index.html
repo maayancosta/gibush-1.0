@@ -1248,6 +1248,98 @@ button.p:active{transform:scale(.97)}
 .cel-in small{font-size:16px;color:var(--mut);font-weight:600;animation:vin .45s var(--out) .45s both;--dir:0}
 .cele.part .cel-badge circle{fill:#E59A1E}
 @media(prefers-reduced-motion:reduce){#app.venter .wrap>*,.wr1,.cel-badge,.cel-badge circle,.tdmore[open] .tdtools{animation:none}.cel-badge path{stroke-dashoffset:0;animation:none}nav.tabs .tind{transition:none}}
+
+/* ---------- simpler screens ---------- */
+/* one grouped settings list */
+.mlist{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh1)}
+.mrow{display:block;border-top:1px solid var(--line)}
+.mlist>.mrow:first-child{border-top:0}
+.mrow>summary,button.mrow{list-style:none;display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;cursor:pointer;text-align:start;
+ background:none;border:0;border-radius:0;box-shadow:none;font-weight:400;color:var(--tx)}
+button.mrow{border-top:1px solid var(--line)}
+.mlist>button.mrow:first-child{border-top:0}
+.mrow>summary::-webkit-details-marker{display:none}
+.mrow b{display:block;font-size:16px;font-weight:700}
+.mrow small{display:block;font-size:13px;color:var(--mut);margin-top:1px;font-weight:400}
+.chev{flex:none;width:9px;height:9px;border-left:2px solid var(--line2);border-bottom:2px solid var(--line2);transform:rotate(45deg);transition:transform .3s var(--out,ease)}
+.mrow[open]>summary .chev{transform:rotate(-45deg) translate(-2px,-1px)}
+.mrow[open]>summary{background:var(--bg2)}
+.mbody{padding:6px 16px 16px;animation:vin .32s var(--out,ease) both;--dir:0}
+.mbody>.card{border:0;box-shadow:none;padding:0;background:none;margin:0}
+.mbody .hint{margin-top:8px}
+.mbody .row:first-child .sp:empty{display:none}
+/* "אני": two tiles under the journal */
+.metiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+.metile{display:grid;justify-items:start;gap:2px;text-align:start;padding:14px;min-height:104px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);font-weight:400}
+.metile b{font-size:16px;color:var(--tx)}.metile small{font-size:13px;color:var(--mut)}
+.mtic{width:34px;height:34px;border-radius:10px;margin-bottom:6px;background:color-mix(in srgb,var(--acc) 12%,#fff) center/20px no-repeat}
+.mt-res{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C8A12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19h16M7 15l4-4 3 3 5-6'/%3E%3C/svg%3E")}
+.mt-prof{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C8A12' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E")}
+.mewrap>.sec{margin-top:22px}
+/* plan: the full plan behind one row */
+.pmore{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1);overflow:hidden}
+.pmore>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;cursor:pointer}
+.pmore>summary::-webkit-details-marker{display:none}
+.pmore>summary b{display:block;font-size:16px}.pmore>summary small{display:block;font-size:13px;color:var(--mut)}
+.pmore[open]>summary .chev{transform:rotate(-45deg) translate(-2px,-1px)}
+.pmore .mbody>.card{border:1px solid var(--line);padding:14px;margin-top:10px;background:#fff}
+.pmore .mbody>.sec:first-child{margin-top:4px}
+ul.wwhy{margin:10px 2px 0;padding:0;list-style:none;color:var(--mut);font-size:14px;line-height:1.5}
+ul.wwhy li{margin:2px 0}
+.wtools{justify-content:flex-start;gap:14px;margin-top:6px}
+/* learn: one row per topic */
+.lrows{display:block}
+.lrow{margin-top:18px}
+.lrh{display:flex;align-items:baseline;gap:8px;margin:0 2px 8px}.lrh b{font-size:17px}
+.lscr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
+.lscr::-webkit-scrollbar{display:none}
+.lscr .tart{flex:0 0 min(78%,300px);scroll-snap-align:start;margin:0;grid-template-columns:84px minmax(0,1fr)}
+.lscr .tart .acov.sm{min-height:100%}
+.lsaved{margin:12px 0 0}
+.lother{margin-top:26px}
+.lother .gothers{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.tq{margin-top:12px}
+/* home */
+.td .tmin{margin-inline-start:6px}
+.td .jrem{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;padding:8px 12px;margin:8px 0 2px;font-size:15px}
+.td .jrem .jrl{margin:0;font-size:12px}
+.tddone .tddh{display:flex;align-items:center;gap:12px}
+.tdck{flex:none;width:40px;height:40px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/22px no-repeat}
+.tddone.no .tdck{background-color:var(--line2);background-image:none}
+.tddone .tddh small{display:block;color:var(--mut);font-size:13px}
+.tddone .tdt{margin:0;font-size:19px}
+.tdtom{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-weight:600}
+.tdj{width:100%;margin-top:12px}
+.tmood b{display:block;margin-bottom:10px}
+.mfaces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mface{display:grid;justify-items:center;gap:6px;padding:10px 4px;font-size:14px;font-weight:600}
+.mface i{width:30px;height:30px;border-radius:50%;background:center/30px no-repeat}
+.m1 i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%235F6857' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M11 21.5c3-2.5 7-2.5 10 0'/%3E%3Ccircle cx='11.5' cy='13' r='.6' fill='%235F6857'/%3E%3Ccircle cx='20.5' cy='13' r='.6' fill='%235F6857'/%3E%3C/svg%3E")}
+.m2 i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%235F6857' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M11 20h10'/%3E%3Ccircle cx='11.5' cy='13' r='.6' fill='%235F6857'/%3E%3Ccircle cx='20.5' cy='13' r='.6' fill='%235F6857'/%3E%3C/svg%3E")}
+.m3 i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%234C8A12' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cpath d='M10.5 18.5c3 3.5 8 3.5 11 0'/%3E%3Ccircle cx='11.5' cy='13' r='.6' fill='%234C8A12'/%3E%3Ccircle cx='20.5' cy='13' r='.6' fill='%234C8A12'/%3E%3C/svg%3E")}
+/* install: a slim strip, not a card */
+.instc{padding:10px 12px;gap:10px;align-items:center}
+.instc .instm svg{width:30px;height:22px}
+.instc .sp span{display:none}
+.instc .sp b{font-size:14.5px}
+.instc button.p{min-height:40px;padding:6px 14px;font-size:14px;box-shadow:none}
+/* signup: one question per screen */
+.qbar{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 18px}
+.qbar i{height:4px;border-radius:2px;background:var(--line)}
+.qbar i.on{background:var(--acc)}
+.qstep .ah h1{font-size:28px;line-height:1.2}
+.qstep{animation:vin .4s var(--out,ease) both}
+.qback{padding:4px 0;margin-bottom:6px}
+.tquick .prog:not(:has(.pic)){display:grid;grid-template-columns:1fr;align-content:center;gap:2px;text-align:start;min-height:64px}
+.tquick .prog:not(:has(.pic)) b,.tquick .prog:not(:has(.pic)) span{grid-column:1;position:static}
+.qages{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+.qages button{min-height:64px;font-size:19px;font-weight:700;border-radius:16px;justify-content:center}
+/* coach: tools behind one row */
+.dtools{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1);overflow:hidden}
+.dtools .mbody>.hquick,.dtools .mbody>.htiles{margin-top:8px}
+.tguidec{height:196px}
+.tguidec>span{padding-top:34px;background:linear-gradient(to top,#fff 58%,rgb(255 255 255/0))}
+#app{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -4747,7 +4839,7 @@ function hTabs(){return HTABS.map(([v,l,ic])=>{const on=(HGRP[v]||[v]).includes(
 /* sign-up screen (full screen, before anything else) */
 function cobSignupRender(){const top=$('#top'),app=$('#app'),tabs=$('#tabs');$('#dock').innerHTML='';document.body.classList.remove('dock');tabs.hidden=true;tabs.innerHTML='';document.body.dataset.prog=(UI.cob&&UI.cob.prog)||'';
  const o=cobState();let h=hCob().replace(/<button class="g s back" data-a="h-cobx">[^<]*<\/button>/,'');
- if(o.step===1)h=h.replace(/<h1>עליך<\/h1>/,'<h1>הרשמה כמאמן</h1>').replace('<div class="card obq">',`<div class="card cobintro"><b>שתי דקות, ואז הכול מוכן</b><p>הפרטים שלך, הקבוצות וימי האימון, ואיך התוכנית של החניכים מתנהגת. אחרי ההרשמה אפשר לרשום אימונים, לשלוח הודעות ולעקוב אחרי כל חניך.</p></div><div class="card obq">`)
+ if(o.step===1)h=h.replace(/<h1>עליך<\/h1>/,'<h1>הרשמה כמאמן</h1>').replace('<div class="card obq">',`<div class="card cobintro"><b>פחות מדקה, ואז הכול מוכן</b><p>שם, קבוצה וגיבוש. את השאר אפשר להשלים אחר כך.</p></div><div class="card obq">`)
   +`<div class="wrap cobskip"><button class="g obl" data-a="h-coblater">רק לרשום אימון עכשיו, אירשם אחר כך</button><button class="g obl" data-a="t-rsw">אני לא מאמן, חזרה למסך הפתיחה</button></div>`;
  top.innerHTML=`<div class="top htop"><div class="in"><span class="mark" aria-hidden="true">${MARKSVG}</span><div class="htt"><b class="bw">גיבוש</b><small>הרשמה כמאמן</small></div></div></div>`;app.innerHTML=h;renderSheet()}
 
@@ -5023,7 +5115,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261206172814',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261209133924',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5300,7 +5392,7 @@ function weekRing(){const w=curWeek();if(!w)return '';const v=weekView(w);let pl
  <circle cx="24" cy="24" r="${r}" class="wr1" style="--c:${c.toFixed(1)};--o:${(c*(1-p)).toFixed(1)}"/></svg><b><span data-count="${done}">${done}</span>/${plan}</b><small>השבוע</small></div>`}
 const _tHomeS=tHome;
 tHome=function(){const h=_tHomeS();if(!T.prof||!T.prof.done)return h;const tp=document.createElement('template');tp.innerHTML=h;const R=tp.content;
- const hello=R.querySelector('.thello');if(hello&&!hello.querySelector('.wring')){const ring=weekRing();if(ring){hello.insertAdjacentHTML('beforeend',ring);hello.classList.add('hasring')}}
+ const hello=R.querySelector('.thello');if(hello&&!hello.querySelector('.wring')){const ring=weekRing();if(ring){hello.insertAdjacentHTML('beforeend',ring);hello.classList.add('hasring');const ts=hello.querySelector('.tstatus');if(ts&&/עוד לא נרשמו/.test(ts.textContent))ts.remove()}}
  /* reading suggestions live in "ללמוד" */
  R.querySelectorAll('.sec').forEach(s=>{if(!/מומלץ לקרוא/.test(s.textContent))return;let n=s.nextElementSibling;while(n&&n.classList.contains('tart')){const x=n;n=n.nextElementSibling;x.remove()}s.remove()});
  /* no coach yet: a quiet link instead of a second big green button */
@@ -5361,6 +5453,164 @@ TA['t-adsave']=d=>{const o=TU.dn,kind=o&&o.done;const r=_adsaveM(d);if(kind!=='d
 
 /* a light tick on the main buttons (Android) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.p');if(b&&navigator.vibrate&&!MOTION_OFF())try{navigator.vibrate(8)}catch(_){}},true);
+/* ---------- simpler screens: one main thing per screen, everything else one tap away ---------- */
+const S2CHEV='<i class="chev" aria-hidden="true"></i>';
+const s2tpl=h=>{const t=document.createElement('template');t.innerHTML=h;return t};
+const s2txt=el=>(el&&el.textContent||'').replace(/\s+/g,' ').trim();
+/* remember which accordion row is open across re-renders */
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.acc)return;if(d.open)TU['acc_'+d.dataset.acc]=d.dataset.k;else if(TU['acc_'+d.dataset.acc]===d.dataset.k)TU['acc_'+d.dataset.acc]=null},true);
+function s2row(acc,k,title,sub,body){const open=TU['acc_'+acc]===k;
+ return `<details class="mrow" name="${acc}" data-acc="${acc}" data-k="${k}"${open?' open':''}><summary><span class="sp"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${S2CHEV}</summary><div class="mbody">${body}</div></details>`}
+
+/* ===== "אני": who I am, the journal, two tiles, then one settings list ===== */
+const _tSetS2=tSet;
+tSet=function(){const h=_tSetS2(),tp=s2tpl(h),w=tp.content.querySelector('.wrap');if(!w)return h;
+ const kids=[...w.children],G={head:'',jr:'',res:'',sty:'',prof:'',inst:'',mode:'',det:'',coach:'',prog:'',data:'',about:''};let cur=null;
+ for(const el of kids){const c=el.classList,t=s2txt(el);
+  if(c.contains('mehead')){G.head=el.outerHTML;cur=null}
+  else if(c.contains('mejr')){const x=el.querySelector('.mejb [data-a="t-jopen"].g');if(x&&el.querySelector('.mejb [data-a="t-jnew"]'))x.remove();G.jr=el.outerHTML;cur=null}
+  else if(c.contains('merow')){G.res=el;cur=null}
+  else if(c.contains('mesech')){cur=null}
+  else if(c.contains('mesty')){el.querySelector('b')&&el.querySelector('b').remove();G.sty=el.innerHTML;cur=null}
+  else if(c.contains('instc')){G.inst=1;cur=null}
+  else if(c.contains('mesec')&&el.querySelector('[data-a="t-rsw"]')){G.mode=el.innerHTML;cur=null}
+  else if(c.contains('mesec')){G.profEl=el;cur=null}
+  else if(c.contains('sec')){cur=/המאמנים/.test(t)?'coach':/גיבוש עיקרי/.test(t)?'prog':/הנתונים/.test(t)?'data':null}
+  else if(c.contains('abtn')){G.about=1;cur=null}
+  else if(el.tagName==='DIV'&&c.contains('row')&&el.querySelector('[data-a="t-rsw"]')&&!cur){/* a second "switch role" button */}
+  else if(c.contains('card')&&el.querySelector('[data-ts="name"]')){G.det=el.innerHTML;cur=null}
+  else if(cur){if(cur==='data'&&el.classList.contains('row')&&el.querySelector('[data-a="t-rsw"]'))continue;G[cur]+=el.outerHTML}}
+ const st=JSTY[jStyle()]||['קבוע'],pe=G.profEl,facts=pe?[...pe.querySelectorAll('.afacts div')].map(d=>[s2txt(d.querySelector('dt')),s2txt(d.querySelector('dd'))]):[];
+ const lvl=(facts.find(f=>f[0]==='רמה')||[])[1]||'';
+ const nC=(FEED.subs||[]).length||Object.keys(FEED.coaches||{}).length||0;
+ const resN=G.res?s2txt(G.res.querySelector('small')):'';
+ const tiles=`<div class="metiles"><button class="metile merow" data-a="t-go" data-v="tlist"><span class="mtic mt-res" aria-hidden="true"></span><b>התוצאות שלי</b><small>${esc(resN.split('·')[0]||'גרף ומבחנים')}</small></button>
+ <button class="metile" data-a="t-meopen" data-k="prof"><span class="mtic mt-prof" aria-hidden="true"></span><b>הפרופיל</b><small>${lvl?'רמה: '+esc(lvl):'הרמה והתוכנית'}</small></button></div>`;
+ const prof=pe?pe.innerHTML.replace(/<b class="sp">הפרופיל שלי<\/b>/,'<span class="sp"></span>'):'';
+ const rows=[
+  prof?s2row('me','prof','הפרופיל שלי','רמה, ימי אימון וניסיון',prof):'',
+  s2row('me','det','פרטים אישיים',esc([T.name,T.gdate].filter(Boolean).join(' · ')||'שם, תאריך גיבוש ומה לשפר'),G.det+(G.prog?`<span class="lbl" style="margin-top:14px">גיבוש עיקרי</span>${G.prog.replace(/<div class="sec">[^<]*<\/div>/,'')}`:'')),
+  G.sty?s2row('me','sty','סגנון היומן',esc(st[0]),G.sty):'',
+  s2row('me','coach','המאמנים שלי',nC?`${nC} ${nC===1?'מאמן':'מאמנים'}`:'עוד אין',G.coach),
+  s2row('me','data','גיבוי ונתונים','הכול נשמר רק בטלפון שלך',G.data),
+  G.inst?`<button class="mrow mbtn" data-a="t-inst"><span class="sp"><b>להתקין את האפליקציה</b><small>אייקון במסך הבית</small></span>${S2CHEV}</button>`:'',
+  G.about?`<button class="mrow mbtn abtn" data-a="t-about"><span class="sp"><b>גודל טקסט, אודות ותמיכה</b></span>${S2CHEV}</button>`:'',
+  G.mode?s2row('me','mode','מעבר למצב מאמן','או יציאה למסך הפתיחה',G.mode):''].join('');
+ return `<div class="wrap mewrap">${G.head}${G.jr}${tiles}<div class="sec">הגדרות</div><div class="mlist">${rows}</div></div>`};
+TA['t-meopen']=d=>{TU.acc_me=d.k;setTimeout(()=>{const el=document.querySelector(`details[data-acc="me"][data-k="${d.k}"]`);if(el)el.scrollIntoView({behavior:MOTION_OFF()?'auto':'smooth',block:'center'})},60)};
+
+/* opening screen: just the two choices */
+const _vRoleS2=vRole;
+vRole=function(){const tp=s2tpl(_vRoleS2()),R=tp.content;R.querySelectorAll('.instc').forEach(x=>x.remove());
+ const n=R.querySelector('.rnote');if(n)n.textContent='אפשר להחליף בכל רגע. הכול נשמר רק בטלפון שלך.';return tp.innerHTML};
+
+/* ===== plan: the week on top, the chosen day, one line of why; the rest behind "התוכנית המלאה" ===== */
+const _tPlanS2=tPlan;
+tPlan=function(){const h=_tPlanS2();if(!T.prof||!T.prof.done)return h;const tp=s2tpl(h),w=tp.content.querySelector('.wrap');if(!w)return h;
+ const kids=[...w.children],more=[];let seenStrip=false,afterTools=false;
+ for(const el of kids){const c=el.classList,t=s2txt(el);
+  if(c.contains('sec')&&/^השבוע שלך$/.test(t)&&!seenStrip){el.remove();continue}
+  if(c.contains('wkstrip'))seenStrip=true;
+  if(c.contains('sec')&&/מה השתנה/.test(t)){el.remove();continue}
+  if(c.contains('wtools')){el.querySelectorAll('button').forEach(b=>{b.classList.remove('g','sp');b.classList.add('lnkb')});afterTools=true;continue}
+  if(afterTools)more.push(el)}
+ if(more.length){const d=document.createElement('details');d.className='pmore';d.dataset.acc='plan';d.dataset.k='more';if(TU.acc_plan==='more')d.open=true;
+  d.innerHTML=`<summary><span class="sp"><b>התוכנית המלאה</b><small>בדיקת בוקר, תרגילים, 8 שבועות ועדכון פרטים</small></span>${S2CHEV}</summary><div class="mbody"></div>`;
+  more[0].before(d);const b=d.querySelector('.mbody');more.forEach(x=>b.appendChild(x))}
+ return tp.innerHTML};
+
+/* morning: one question on the home screen instead of three in the plan */
+function moodCard(){if(!T.prof||!T.prof.done)return '';const t=todayIso();if(T.check.find(z=>z.date===t))return '';if(new Date().getHours()>=12&&!TU.moodAny)return '';
+ const F=[[1,'לא משהו','m1'],[2,'בסדר','m2'],[3,'מעולה','m3']];
+ return `<div class="card tmood"><b>איך אתה מרגיש הבוקר?</b><div class="mfaces">${F.map(([v,l,k])=>`<button class="mface ${k}" data-a="t-mood" data-v="${v}"><i aria-hidden="true"></i>${l}</button>`).join('')}</div></div>`}
+TA['t-mood']=d=>{const v=+d.v,t=todayIso();T.check=T.check.filter(z=>z.date!==t);T.check.push({date:t,sleep:v,energy:v,sore:4-v});T.check=T.check.slice(-120);tSave();
+ toast(v===1?'נשמר. אם זה יחזור, התוכנית תוריד עומס':'נשמר. בהצלחה היום')};
+
+/* ===== home ===== */
+const _tdCardS2=tdCard;
+tdCard=function(){const h=_tdCardS2();if(!h)return h;const tp=s2tpl(h),c=tp.content.querySelector('.td');if(!c)return h;
+ const w=curWeek(),t=todayIso(),d=aClamp(aDiff(w.wk,t),0,6),v=weekView(w),x=v.days[d],l=logOf(t);
+ /* minutes become a tag next to the kind */
+ const hm=[...c.querySelectorAll(':scope > p.hint')].find(p=>/בערך \d+ דקות/.test(p.textContent));
+ if(hm){const m=hm.textContent.match(/\d+/)[0];hm.remove();const r=c.querySelector(':scope > .row');if(r)r.insertAdjacentHTML('beforeend',`<span class="tag tmin">${m} דק׳</span>`)}
+ /* done today: a short card with tomorrow, not the whole workout again */
+ if(l&&x.type!=='rest'&&x.type!=='gib'){const nx=d<6?v.days[d+1]:null,hasJ=typeof jrAt==='function'&&jrAt(t)>=0;
+  const tom=nx?(nx.type==='rest'?'מחר מנוחה':`מחר: ${esc(nx.title)}`):'מחר מתחיל שבוע חדש';
+  const ok=l.done!=='no';
+  return `<div class="card td tddone ${ok?'ok':'no'}"><div class="tddh"><span class="tdck" aria-hidden="true"></span><span class="sp"><small>${ok?(l.done==='part'?'עשית חלק מהאימון':'סיימת את האימון של היום'):'היום לא הספקת'}</small><b class="tdt">${esc(x.title)}</b></span>
+  <button class="lnkb" data-a="t-adone" data-d="${d}">שינוי</button></div><p class="tdtom">${tom}</p>
+  ${ok&&!hasJ?`<button class="g tdj" data-a="t-jnew">לכתוב ביומן על האימון</button>`:''}</div>`}
+ return tp.innerHTML};
+const _tHomeS2=tHome;
+tHome=function(){const h=_tHomeS2();if(!T.prof||!T.prof.done)return h;const tp=s2tpl(h),R=tp.content;
+ const td=R.querySelector('.td'),m=moodCard();if(td&&m)td.insertAdjacentHTML('afterend',m);
+ /* the weekly drill lives in the plan; it comes home only near the end of the week if still open */
+ const tk=R.querySelector('.ttask');if(tk){const done=tk.querySelector('.ack.on'),dow=new Date().getDay();
+  if(done||dow<4){const s=tk.previousElementSibling;if(s&&s.classList.contains('sec'))s.remove();tk.remove()}}
+ /* the coach link moved to "אני" → המאמנים שלי */
+ const cl=R.querySelector('.tcoachl');if(cl)cl.remove();
+ return tp.innerHTML};
+/* the coach link inside "המאמנים שלי" */
+const _s2row=s2row;
+s2row=function(acc,k,title,sub,body){if(acc==='me'&&k==='coach')body+=`<button class="g s" style="margin-top:10px" data-a="t-imp">להדביק קישור מהמאמן</button>`;return _s2row(acc,k,title,sub,body)};
+
+/* ===== learn: the guide, then one row per topic you can swipe; filters only when you search ===== */
+const _tLearnS2=tLearn;
+tLearn=function(){const h=_tLearnS2(),q=(TU.lq||'').trim(),cat=TU.lc||'';const tp=s2tpl(h),R=tp.content,w=R.querySelector('.wrap');if(!w)return h;
+ const chips=R.querySelector('.lcats'),saved=chips&&chips.querySelector('[data-k="saved"]'),oth=R.querySelector('.gothers'),sw=R.querySelector('.swr'),line=R.querySelector('.lshow'),list=R.querySelector('#alist');
+ if(chips){if(saved&&!cat){chips.replaceWith(Object.assign(document.createElement('div'),{className:'lsaved',innerHTML:saved.outerHTML.replace(/class="[^"]*"/,'class="g s lsv"')}))}
+  else if(cat){chips.replaceWith(Object.assign(document.createElement('div'),{className:'lsaved',innerHTML:`<button class="g s lsv" data-a="t-lcat" data-k="">→ לכל הנושאים</button>`}))}else chips.remove()}
+ if(!q&&!cat&&list){const cards=[...list.querySelectorAll('.tart')],A=resolveArts(mainCoach()),by={};
+  cards.forEach(b=>{const a=A.find(x=>x.id===b.dataset.id),k=a?(a.src==='coach'?'coach':a.cat):'acts';(by[k]=by[k]||[]).push(b)});
+  const order=[['coach','מהמאמן'],['acts','אקטים'],['body','גוף ומוכנות'],['mind','ראש וצוות'],['gibush','לקראת הגיבוש']];
+  const rows=order.filter(([k])=>by[k]&&by[k].length).map(([k,l])=>{const L=by[k].sort((a,b)=>(a.textContent.includes('✓ נקרא')?1:0)-(b.textContent.includes('✓ נקרא')?1:0));
+   return `<section class="lrow"><div class="lrh"><b class="sp">${l}</b><button class="lnkb" data-a="t-lcat" data-k="${k}">הכול (${L.length})</button></div><div class="lscr">${L.map(b=>b.outerHTML).join('')}</div></section>`}).join('');
+  list.innerHTML=rows;list.classList.add('lrows')}
+ /* other gibushim, together at the bottom */
+ if(oth||sw){const box=document.createElement('section');box.className='lother';box.innerHTML=`<div class="sec">גיבושים אחרים</div>`;if(oth)box.appendChild(oth);if(sw)box.appendChild(sw);w.appendChild(box)}
+ return tp.innerHTML};
+
+/* ===== trainee signup: one question per screen, picking moves on by itself ===== */
+const s2quick=()=>{const o=obState();return !T.ob&&o.step===1&&!o.full};
+const _tWizardS2=tWizard;
+tWizard=function(edit){const h=_tWizardS2(edit);if(edit||!h.includes('tquick'))return h;const tp=s2tpl(h),R=tp.content;
+ const progs=R.querySelector('.progs'),age=R.querySelector('.obq:not(.objr)'),full=R.querySelector('[data-a="t-obfull"]'),sm=R.querySelector('.ah small');
+ const st=TU.qs===1?1:0,bar=`<div class="qbar" aria-hidden="true"><i class="on"></i><i class="${st?'on':''}"></i></div>`;
+ const inv=sm&&/הזמין/.test(sm.textContent)?`<small>${esc(sm.textContent.split('·')[0].trim())}</small>`:'';
+ if(st===0)return `<div class="wrap tob tquick qstep" style="--dir:-1">${bar}<div class="ah">${inv}<h1>לאיזה גיבוש אתה מתכונן?</h1></div>${progs?progs.outerHTML:''}${full?full.outerHTML.replace('יש לי עוד דקה, תשאל הכול עכשיו','יש לי עוד דקה, לשאול הכול עכשיו'):''}</div>`;
+ const chips=age?age.querySelector('.obch'):null;
+ return `<div class="wrap tob tquick qstep" style="--dir:-1">${bar}<button class="lnkb qback" data-a="t-qsback">→ חזרה</button><div class="ah"><h1>בן כמה אתה?</h1></div>
+ ${chips?chips.outerHTML.replace('class="chips obch"','class="chips obch qages"'):''}<p class="hint">רק טווח גיל, בלי תאריך לידה.</p></div>`};
+['t-obprog','t-obunsure'].forEach(k=>{const f=TA[k];TA[k]=d=>{const q=s2quick(),r=f(d);if(q){TU.qs=1;scrollTo(0,0)}return r}});
+const _obqS2=TA['t-obq'];
+TA['t-obq']=d=>{const q=s2quick()&&TU.qs===1&&d.k==='age';const r=_obqS2(d);if(!q)return r;const o=obState();if(!o.prog&&!o.progUnsure){TU.qs=0;return r}
+ TU.qs=null;return TA['t-obquick']()};
+TA['t-qsback']=()=>{TU.qs=0};
+
+/* ===== coach signup: three steps (you, your groups, done); the rest waits in "הגדרות מתקדמות" ===== */
+const COBQ=[1,2,8];
+const _hCobS2=hCob;
+hCob=function(){const h=_hCobS2();if(HUB.profile.onboarded)return h;const o=cobState(),st=o.step,i=COBQ.indexOf(st);if(i<0)return h;
+ const tp=s2tpl(h),R=tp.content,sm=R.querySelector('.ah small');if(sm)sm.textContent=`שלב ${i+1} מתוך 3`+(st===1?' · אחר כך אפשר להוסיף עוד':'');
+ const bar=R.querySelector('.obbar');if(bar)bar.innerHTML=COBQ.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');
+ if(st===1){R.querySelectorAll('label[for="coba"],#coba').forEach(x=>x.remove());
+  R.querySelectorAll('.obqq').forEach(q=>{if(!/גיבוש/.test(s2txt(q.querySelector('.lbl'))))q.remove()});
+  R.querySelectorAll('.card.obq').forEach(c=>{if(!c.querySelector('input,button'))c.remove()});
+  R.querySelectorAll('p.hint').forEach(p=>{if(/הוותק והרקע/.test(p.textContent))p.remove()})}
+ R.querySelectorAll('[data-a="h-cobs"]').forEach(b=>{const to=+b.dataset.s;b.dataset.s=to>st?COBQ[i+1]:COBQ[i-1]});
+ return tp.innerHTML};
+
+/* ===== coach dashboard: start, what needs you, next session; all tools behind one row ===== */
+const _hDashS2=hDash;
+hDash=function(){const h=_hDashS2(),tp=s2tpl(h),R=tp.content,w=R.querySelector('.wrap');if(!w)return h;
+ const tools=[];[...w.children].forEach(el=>{const c=el.classList,t=s2txt(el);
+  if(c.contains('sec')&&/פעולות מהירות|כל הכלים/.test(t))el.remove();
+  else if(c.contains('hquick')||c.contains('htiles'))tools.push(el);
+  else if(el.tagName==='P'&&c.contains('hint')&&/לעקוב אחרי חניכים/.test(t))el.remove()});
+ if(tools.length){const d=document.createElement('details');d.className='mrow dtools';d.dataset.acc='dash';d.dataset.k='tools';if(TU.acc_dash==='tools')d.open=true;
+  d.innerHTML=`<summary><span class="sp"><b>כל הכלים</b><small>הודעות, חניכים, תוכניות, מאמרים ועוד</small></span>${S2CHEV}</summary><div class="mbody"></div>`;
+  const b=d.querySelector('.mbody');tools.forEach(x=>b.appendChild(x));const ins=w.querySelector('.instc');if(ins)ins.before(d);else w.appendChild(d)}
+ return tp.innerHTML};
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
