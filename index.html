@@ -1429,6 +1429,26 @@ a.wa.wide{display:flex;justify-content:center;align-items:center;text-decoration
 .geye{position:absolute;inset-inline-start:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:none}
 .geye.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C8A12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l18 18M10.6 10.6a3 3 0 0 0 4.2 4.2M9.4 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.1 6.1C3.6 7.8 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 4-.8'/%3E%3C/svg%3E")}
 .geye:active{transform:translateY(-50%) scale(.92)}
+/* coach signup: one question per screen */
+.cqbar{height:4px;border-radius:2px;background:var(--line);margin:4px 0 18px;overflow:hidden}
+.cqbar i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .35s var(--out,ease)}
+.cqstep .ah .hint{margin-top:6px}
+.cqopts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.cqopts>button{min-height:58px;font-size:17px;font-weight:700;border-radius:16px;justify-content:flex-start;text-align:start;padding:12px 18px;background:#fff;border:1.5px solid var(--line);color:var(--tx);box-shadow:none;transition:border-color .15s,background .15s,transform .12s}
+.cqopts>button:active{transform:scale(.98)}
+.cqopts>button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff)}
+.cqmany>button{position:relative;padding-inline-start:50px}
+.cqmany>button:not(.cqo)::before{content:"";position:absolute;inset-inline-start:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:6px;border:2px solid var(--line);background:#fff}
+.cqmany>button.on:not(.cqo)::before{border-color:var(--acc);background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.cqopts>button.cqo{border-style:dashed;color:var(--mut);font-weight:600;padding-inline-start:18px}
+.cqopts>button.cqo.on{color:var(--tx);border-style:solid}
+.cqxt,.cqin{width:100%;font-size:17px;border-radius:14px;padding:14px 16px}
+.cqxt{margin-top:-2px;animation:vin .25s var(--out,ease) both}
+.cqin{margin-top:10px}
+textarea.cqin{min-height:130px;line-height:1.5}
+.cqnav{margin-top:18px}
+.cqnav button{min-height:54px;font-size:17px}
+.cqnav button[disabled]{opacity:.45}
 </style>
 </head>
 <body>
@@ -5205,7 +5225,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215214820',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215220013',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -6149,6 +6169,92 @@ const OA={
 Object.assign(HA,OA);Object.assign(TA,OA);Object.assign(A,OA);
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.ovq){OV().q=t.value;const c=t.selectionStart;render();const i=document.querySelector('[data-ovq]');if(i){i.focus();try{i.setSelectionRange(c,c)}catch(x){}}}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ovs){OV().sort=t.value;render()}});
+/* ---------- coach signup v3: a detailed questionnaire, one question per screen, every question has "משהו אחר" with free text ---------- */
+const CQX='_x';
+const CQ=[
+ {k:'name',t:'איך קוראים לך?',type:'text',req:1,ph:'השם שהחניכים יראו',max:40},
+ {k:'team',t:'איך קוראים לקבוצה או לעסק שלך?',type:'text',ph:'למשל: כושר קרבי השרון',max:60,skip:1},
+ {k:'area',t:'באיזה אזור אתם מתאמנים?',type:'text',ph:'עיר, שכונה או אזור',max:60,skip:1},
+ {k:'role',t:'מה התפקיד שלך?',type:'one',o:{head:'מאמן ראשי',asst:'עוזר מאמן',solo:'מאמן פרטי',org:'מנהל ארגון עם כמה מאמנים'}},
+ {k:'goal',t:'למה אתה מכין את החניכים?',sub:'אפשר לבחור כמה',type:'many',o:{gibush:'גיבושים ליחידות מובחרות',army:'הכנה כללית לצבא',youth:'כושר קרבי לנוער',tests:'מבחני כניסה (משטרה, כיבוי ועוד)',fit:'כושר כללי'}},
+ {k:'prog',t:'לאיזה גיבוש בעיקר?',type:'one',o:{y:'יום סיירות',m:'גיבוש מטכ״ל',s:'גיבוש שייטת 13',mix:'כמה סוגים, בלי עיקרי',none:'לא מכין לגיבוש מסוים'}},
+ {k:'years',t:'כמה זמן אתה מאמן?',type:'one',o:{'0':'שנה ראשונה','1-3':'1–3 שנים','3-5':'3–5 שנים','5+':'5 שנים ומעלה'}},
+ {k:'bg',t:'מה הרקע שלך?',sub:'אפשר לבחור כמה. נשאר אצלך',type:'many',o:{elite:'שירתתי ביחידה מובחרת',cert:'מאמן כושר מוסמך',instr:'מדריך כושר קרבי בצבא',pe:'לימודי חינוך גופני',ath:'ספורטאי תחרותי'}},
+ {k:'size',t:'כמה חניכים יש לך בערך?',type:'one',o:{'1-10':'עד 10','10-30':'10–30','30-80':'30–80','80+':'יותר מ-80'}},
+ {k:'ages',t:'באילו גילאים?',sub:'אפשר לבחור כמה',type:'many',o:{'14-16':'14–16','16-18':'16–18','18+':'18 ומעלה'}},
+ {k:'level',t:'מה הרמה של רוב החניכים?',type:'one',o:{'1':'מתחילים','2':'בינוני','3':'מתקדמים','mix':'מעורב'}},
+ {k:'freq',t:'כמה פעמים בשבוע אתם נפגשים?',type:'one',o:{'1':'פעם בשבוע','2':'פעמיים','3':'שלוש פעמים','4':'ארבע ומעלה'}},
+ {k:'len',t:'כמה זמן אימון קבוצה בדרך כלל?',type:'one',o:{'45':'45 דקות','60':'שעה','90':'שעה וחצי','120':'שעתיים'}},
+ {k:'place',t:'איפה מתאמנים?',sub:'אפשר לבחור כמה',type:'many',o:{park:'פארק',sand:'חוף או חולות',track:'מסלול או מגרש',hall:'אולם או חדר כושר',field:'שטח פתוח',sea:'ים או בריכה'}},
+ {k:'focus',t:'על מה החניכים צריכים לעבוד הכי הרבה?',sub:'אפשר לבחור כמה. האימונים לבד יקבלו דגש על זה',type:'many',o:{speed:'מהירות',end:'סיבולת',power:'כוח',team:'עבודת צוות',mental:'חוסן מנטלי',tech:'טכניקת ריצה',mob:'גמישות ומניעת פציעות'}},
+ {k:'maxSolo',t:'כמה אימונים לבד בשבוע מותר לחניך, חוץ מהקבוצה?',type:'one',o:{'0':'אף אחד','1':'1','2':'2','3':'3','4':'4'}},
+ {k:'block',t:'מה אסור לעשות לבד?',sub:'אפשר לבחור כמה',type:'many',o:{swim:'שחייה לבד',bag:'משקל על הגב',sand:'חול ודיונות',sprint:'ספרינטים לבד'}},
+ {k:'auto',t:'איך התוכנית של החניך משתנה?',type:'one',o:{auto:'משתנה לבד לפי איך שהולך',approve:'עלייה רק באישור שלי',manual:'אני קובע הכול'}},
+ {k:'painMode',t:'מה קורה כשחניך מסמן כאב?',type:'one',o:{easy:'ממשיך, בלי עומס על האזור',rest:'מנוחה עד שהוא מדבר איתי'}},
+ {k:'want',t:'במה הכי חשוב שהאפליקציה תעזור לך?',sub:'אפשר לבחור כמה',type:'many',o:{att:'נוכחות',res:'תוצאות ומבחנים',plans:'תוכנית אישית לכל חניך',msg:'הודעות לקבוצה',fb:'משובים ויומן',pick:'לדעת מי מוכן לגיבוש'}},
+ {k:'note',t:'יש משהו נוסף שחשוב שנדע?',sub:'איך אתה עובד, מה מיוחד אצלכם, מה חסר לך',type:'long',ph:'לא חובה',max:400,skip:1}
+];
+const cqAns=(o,k)=>{o.qa=o.qa||{};return o.qa[k]||(o.qa[k]={v:CQ.find(q=>q.k===k&&q.type==='many')?[]:'',x:'',ox:false})};
+/* prefill from what we already know */
+function cqSeed(o){if(o.qseed)return;o.qseed=1;o.qi=o.qi||0;const p=HUB.profile,c=HUB.planCfg||{},sv=(k,v)=>{const a=cqAns(o,k);if(v!=null&&v!==''&&(!Array.isArray(v)||v.length))a.v=v};
+ if(isObj(p.q))Object.entries(p.q).forEach(([k,a])=>{if(isObj(a)&&CQ.some(q=>q.k===k))o.qa[k]={v:Array.isArray(a.v)?a.v.slice():String(a.v||''),x:String(a.x||''),ox:!!a.x}});
+ sv('name',o.name||p.name||'');sv('team',o.team||'');sv('area',o.area||'')}
+const cqDone=(q,a)=>q.type==='text'||q.type==='long'?String(a.v||'').trim().length>=(q.req?2:1):q.type==='many'?(a.v.length>0||(a.ox&&a.x.trim())):((a.v&&a.v!==CQX)||(a.ox&&a.x.trim()));
+function cqScreen(o){const i=aClamp(o.qi|0,0,CQ.length-1),q=CQ[i],a=cqAns(o,q.k),N=CQ.length;
+ const bar=`<div class="cqbar" aria-hidden="true"><i style="width:${Math.round((i+1)/(N+2)*100)}%"></i></div>`;
+ const back=i>0?`<button class="lnkb qback" data-a="h-cqb">→ חזרה</button>`:'';
+ const other=`<button class="cqo ${a.ox?'on':''}" aria-pressed="${a.ox}" data-a="h-cqx">משהו אחר</button>${a.ox?`<textarea class="cqxt" id="cqx" data-cqx="${q.k}" rows="2" maxlength="200" placeholder="לכתוב במילים שלך">${esc(a.x)}</textarea>`:''}`;
+ let body='';
+ if(q.type==='text')body=`<input id="cqi" class="cqin" data-cqv="${q.k}" value="${esc(a.v||'')}" maxlength="${q.max}" placeholder="${esc(q.ph||'')}" enterkeyhint="next">`;
+ else if(q.type==='long')body=`<textarea id="cqi" class="cqin" data-cqv="${q.k}" rows="5" maxlength="${q.max}" placeholder="${esc(q.ph||'')}">${esc(a.v||'')}</textarea>`;
+ else if(q.type==='one')body=`<div class="cqopts" role="radiogroup">${Object.entries(q.o).map(([v,l])=>`<button role="radio" class="${a.v===v?'on':''}" aria-checked="${a.v===v}" data-a="h-cqp" data-v="${esc(v)}">${esc(l)}</button>`).join('')}${other}</div>`;
+ else body=`<div class="cqopts cqmany">${Object.entries(q.o).map(([v,l])=>{const on=a.v.includes(v);return `<button class="${on?'on':''}" aria-pressed="${on}" data-a="h-cqm" data-v="${esc(v)}">${esc(l)}</button>`}).join('')}${other}</div>`;
+ const ok=cqDone(q,a),showNext=q.type!=='one'||a.ox;
+ const nav=`<div class="row obnav cqnav">${q.skip?`<button class="g" data-a="h-cqn" data-skip="1">דלג</button>`:''}${showNext?`<button class="p sp" data-a="h-cqn" ${ok?'':'disabled'}>${i===N-1?'לסיום':'המשך'}</button>`:''}</div>`;
+ return `<div class="wrap tob qstep cqstep" style="--dir:${o.qdir||-1}">${bar}${back}<div class="ah"><small>שאלה ${i+1} מתוך ${N}</small><h1>${q.t}</h1>${q.sub?`<p class="hint">${q.sub}</p>`:''}</div>${body}${nav}</div>`}
+
+/* answers feed the settings that already drive the plans */
+function cqApply(o){const g=k=>cqAns(o,k).v,one=(k,map)=>{const v=g(k);return map[v]!==undefined?v:''};
+ o.name=String(g('name')||'').trim().slice(0,40);o.team=String(g('team')||'').trim().slice(0,60);o.area=String(g('area')||'').trim().slice(0,60);
+ const r=g('role');o.role=ROLEN[r]?r:(r==='org'?'head':'');
+ const pg=g('prog');if(PROG[pg])o.prog=pg;
+ if(YEARSN[g('years')])o.years=g('years');
+ o.bg=g('bg').filter(k=>BGN[k]);
+ o.focus=g('focus').filter(k=>FOCUSN[k]);o.block=g('block').filter(k=>BLOCKCAT[k]);
+ const ms=g('maxSolo');if(ms!==''&&ms!==CQX&&Number.isFinite(+ms))o.maxSolo=+ms;
+ if(AUTON[g('auto')])o.auto=g('auto');if(PAINM[g('painMode')])o.painMode=g('painMode')}
+const cqClean=qa=>{const out={};CQ.forEach(q=>{const a=qa&&qa[q.k];if(!a)return;let v=a.v;
+ v=Array.isArray(v)?v.filter(x=>q.o&&q.o[x]!==undefined):(q.o?(q.o[v]!==undefined?v:''):String(v||'').trim().slice(0,q.max||200));
+ const x=a.ox?String(a.x||'').trim().slice(0,200):'';if((Array.isArray(v)?v.length:v)||x)out[q.k]={v,x}});return out};
+
+const _hCobQ=hCob;
+hCob=function(){const o=cobState();if(HUB.profile.onboarded||o.step!==1)return _hCobQ();cqSeed(o);return cqScreen(o)};
+const _cobSignupQ=cobSignupRender;
+cobSignupRender=function(){_cobSignupQ();const o=cobState();if(o.step===1&&(o.qi|0)>0){const s=document.querySelector('.cobskip');if(s)s.remove()}
+ const f=document.querySelector('#cqi');if(f&&!f.value&&document.activeElement!==f&&!('ontouchstart' in window))f.focus()};
+
+/* typing: kept live, the next button wakes up without re-rendering under the finger */
+document.addEventListener('input',e=>{const t=e.target,o=UI.cob;if(!o||!t.dataset)return;
+ if(t.dataset.cqv){cqAns(o,t.dataset.cqv).v=t.value}else if(t.dataset.cqx){cqAns(o,t.dataset.cqx).x=t.value}else return;
+ const q=CQ[o.qi|0],b=document.querySelector('.cqnav [data-a="h-cqn"]:not([data-skip])');if(q&&b)b.disabled=!cqDone(q,cqAns(o,q.k))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='cqi'&&e.target.tagName==='INPUT'){e.preventDefault();const b=document.querySelector('.cqnav [data-a="h-cqn"]:not([data-skip])');if(b&&!b.disabled)b.click()}});
+
+const CQA={};
+const cqGo=(o,d)=>{o.qdir=d>0?-1:1;const n=(o.qi|0)+d;if(n>=CQ.length){cqApply(o);o.step=2}else o.qi=Math.max(0,n);scrollTo(0,0)};
+Object.assign(CQA,{
+ 'h-cqp':d=>{const o=cobState(),q=CQ[o.qi|0],a=cqAns(o,q.k);a.v=d.v;a.ox=false;a.x='';render();setTimeout(()=>{if(UI.cob===o&&CQ[o.qi|0]===q){cqGo(o,1);render()}},230);return 'skip'},
+ 'h-cqm':d=>{const o=cobState(),a=cqAns(o,CQ[o.qi|0].k),i=a.v.indexOf(d.v);if(i<0)a.v.push(d.v);else a.v.splice(i,1)},
+ 'h-cqx':()=>{const o=cobState(),q=CQ[o.qi|0],a=cqAns(o,q.k);a.ox=!a.ox;if(a.ox&&q.type==='one')a.v=CQX;if(!a.ox){a.x='';if(a.v===CQX)a.v=''}setTimeout(()=>{const t=$('#cqx');if(t)t.focus()},40)},
+ 'h-cqn':d=>{const o=cobState(),q=CQ[o.qi|0],a=cqAns(o,q.k);if(d.skip){if(q.type==='text'||q.type==='long')a.v=''}else if(!cqDone(q,a))return 'skip';cqGo(o,1)},
+ 'h-cqb':()=>{cqGo(cobState(),-1)}});
+Object.assign(HA,CQA);
+/* back from the groups step returns to the last question */
+{const f=HA['h-cobs'];HA['h-cobs']=CQA['h-cobs']=d=>{const o=cobState();if(!HUB.profile.onboarded&&o.step===2&&+d.s<2){o.step=1;o.qi=CQ.length-1;o.qdir=1;scrollTo(0,0);return}return f(d)}}
+/* saving keeps every answer, including the free text */
+{const f=HA['h-cobfin'];HA['h-cobfin']=CQA['h-cobfin']=d=>{const o=cobState();if(o.qa){cqApply(o);var qa=cqClean(o.qa)}const r=f(d);if(qa){HUB.profile.q=qa;hSave()}return r}}
+const _migrateHubQ=migrateHub;migrateHub=function(h){const x=_migrateHubQ(h);x.profile.q=isObj(x.profile.q)?cqClean(x.profile.q):{};return x};
+HUB.profile.q=isObj(HUB.profile.q)?cqClean(HUB.profile.q):{};
+Object.assign(TA,CQA);
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
