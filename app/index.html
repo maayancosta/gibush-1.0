@@ -1538,6 +1538,44 @@ button.hc{cursor:pointer}
 .bdg i{position:absolute;inset-inline-start:0;bottom:0;height:3px;width:var(--p);background:var(--acc)}
 @media (prefers-reduced-motion:reduce){.bpop,.bpop.out{animation:none}}
 .dshc{margin:4px 0 12px}.dshc h3{margin:0 0 6px;font-size:19px}
+/* team home */
+.tmhero{position:relative;overflow:hidden;border-radius:22px;padding:26px 20px 22px;margin:6px 0 14px;background:var(--tc);color:#fff}
+.tmhero::after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:170px;height:170px;border-radius:50%;background:rgb(255 255 255/.09)}
+.tmhero h1{margin:6px 0 4px;font-size:28px;color:#fff;position:relative}
+.tmhero p{margin:0;font-size:15.5px;opacity:.9;position:relative}
+.tmi{font-size:38px;line-height:1;position:relative}
+.tmnext{display:grid;gap:4px;border-inline-start:4px solid var(--tc,var(--acc))}
+.tmnext small{color:var(--mut)}.tmnext b{font-size:19px}.tmnext p{margin:2px 0}.tmnext .g{justify-self:start;margin-top:6px}
+.tmgrp{display:grid;gap:8px}.tmgrp small{color:var(--mut)}
+.tmdays{display:flex;flex-wrap:wrap;gap:6px}
+.tmdays span{display:grid;justify-items:center;min-width:52px;padding:6px 8px;border-radius:12px;background:#F3F4F0;font-size:12.5px;color:var(--mut)}
+.tmdays i{font-style:normal;font-weight:800;font-size:16px;color:var(--tx)}
+.tmnotes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tmnotes li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;position:relative;padding-inline-start:34px}
+.tmnotes li::before{content:"";position:absolute;inset-inline-start:14px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--tc,var(--acc))}
+.tmpost p{margin:4px 0 0;color:var(--mut);font-size:14.5px;line-height:1.45;white-space:pre-line}
+.tmcoach{display:flex;gap:12px;align-items:flex-start}.tmcoach p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.tteam{--tc:var(--acc)}
+.tteam:has(.tmhero){}
+.tmcard{display:flex;align-items:center;gap:12px;width:100%;text-align:start;margin:12px 0;padding:14px 16px;border-radius:18px;background:var(--tc);color:#fff;border:0;box-shadow:var(--sh1)}
+.tmcard b{display:block;font-size:17px}.tmcard small{display:block;opacity:.85;font-size:13px;font-weight:400}
+.tmcard .tmi{font-size:28px}
+.tmprev{border:1px dashed var(--line);border-radius:22px;padding:10px;margin:4px 0 14px;max-height:420px;overflow:auto;background:#FAFBF8}
+.tmprev .tmhero{margin-top:0}
+.tmsw{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tmsw button{width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.tmsw button.on{box-shadow:0 0 0 3px var(--c)}
+.tmic{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tmic button{width:44px;height:44px;min-height:44px;padding:0;font-size:22px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:none}
+.tmic button.on{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff)}
+.tmn{margin-top:6px}
+/* learn */
+.lprog{display:grid;gap:6px;margin-bottom:2px;color:var(--acc);font-size:14px}
+.lprog i{display:block;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.lprog i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--p);background:var(--acc);border-radius:3px}
+.ltoday{display:grid;gap:2px;width:100%;text-align:start;margin:4px 0 12px;padding:14px 16px;border-radius:16px;background:#151A10;color:#fff;border:0}
+.ltoday small{color:#9ED66B;font-weight:700}.ltoday b{font-size:17px}.ltoday span{font-size:13px;opacity:.75}
+.lmore{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -5314,7 +5352,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215234528',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215235733',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -6612,6 +6650,74 @@ Object.assign(TA,{
   const b=BLKF(d.v);if(!b)return;return setDay(day,(w)=>dayFromBlock(b,w,day),`יום ${DAYN[day]}: ${b.title}`)},
  't-dorig':d=>{const u=dayEdit(+d.d,(w,x)=>{if(x.orig)w.days[+d.d]=x.orig});UI.sheet=null;toast('חזרת למה שהתוכנית הציעה',u)},
  't-bdg':()=>{const p=document.querySelector('.bpop');if(p)p.remove();UI.sheet='t-bdg'}});
+/* ---------- team home: a page for everyone in the group, the coach chooses how it looks ---------- */
+const TCOL={green:['#3F7A0E','ירוק'],navy:['#1F3B85','כחול'],red:['#B83227','אדום'],orange:['#D9731A','כתום'],black:['#151A10','שחור'],purple:['#5B3C99','סגול']};
+const TICO=['🔥','⚡','🐺','🦅','🦁','💪','🎯','⛰️','🌊','⭐'];
+const TSHOW={next:'האימון הבא',days:'ימי האימון',notes:'חשוב לדעת',posts:'הודעות אחרונות',coach:'המאמן'};
+function normTeam(t){t=isObj(t)?t:{};const sh=isObj(t.show)?t.show:{};return {color:TCOL[t.color]?t.color:'green',icon:TICO.includes(t.icon)?t.icon:'🔥',motto:S2(t.motto,80),
+ notes:arr(t.notes).map(x=>S2(x,120)).filter(Boolean).slice(0,4),show:Object.fromEntries(Object.keys(TSHOW).map(k=>[k,sh[k]!==false]))}}
+HUB.teamPage=normTeam(HUB.teamPage);
+{const f=migrateHub;migrateHub=function(h){const x=f(h);x.teamPage=normTeam(x.teamPage);return x}}
+{const f=hubPublic;hubPublic=function(h){const o=f(h);o.teamPage=normTeam((h||HUB).teamPage);return o}}
+{const f=normPack;normPack=function(d){const o=f(d);o.teamPage=normTeam(d&&d.teamPage);return o}}
+{const f=changes;changes=function(){const L=f();let prev={};try{prev=HUB.lastPub?JSON.parse(HUB.lastPub):{}}catch(e){}
+ if(JSON.stringify(normTeam(prev.teamPage))!==JSON.stringify(normTeam(HUB.teamPage)))L.push('שינוי בבית הקבוצה');return L}}
+
+/* the page itself, the same for the trainee and for the coach's preview */
+function teamHTML(c,opt){opt=opt||{};const tp=normTeam(c.teamPage),col=TCOL[tp.color][0],pr=c.profile||{},now=Date.now();
+ const g=(c.groups||[]).find(x=>x.id===(T.prof&&T.prof.groupId))||null,G=g?[g]:(c.groups||[]);
+ const next=(c.sched||[]).filter(s=>s.status!=='off'&&sessT(s)>=now-36e5*2).sort((a,b)=>sessT(a)-sessT(b))[0];
+ const posts=(c.posts||[]).slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.at||0)-(a.at||0)).slice(0,2);
+ const sec=[];
+ if(tp.show.next)sec.push(next?`<div class="card tmnext"><small>האימון הבא</small><b>${esc(next.date)}${next.time?' · '+esc(next.time):''}</b>${next.place?`<span>${esc(next.place)}</span>`:''}${next.focus?`<p>${esc(next.focus)}</p>`:''}
+  ${(next.bring||[]).length?`<p class="hint">להביא: ${next.bring.map(esc).join(', ')}</p>`:''}${next.status==='moved'?'<span class="tag">שונה</span>':''}${next.mapUrl?`<a class="g s" href="${esc(next.mapUrl)}" target="_blank" rel="noopener">איך מגיעים</a>`:''}</div>`:`<div class="card tmnext"><small>האימון הבא</small><b>עוד לא נקבע</b></div>`);
+ if(tp.show.days&&G.length)sec.push(`<div class="sec">ימי האימון</div>${G.map(x=>`<div class="card tmgrp"><b>${esc(x.name||'הקבוצה')}</b><div class="tmdays">${x.days.map(d=>`<span><i>${DAYL[d.d]}</i>${d.t?esc(d.t):''}</span>`).join('')}</div>${x.place?`<small>${esc(x.place)}</small>`:''}</div>`).join('')}`);
+ if(tp.show.notes&&tp.notes.length)sec.push(`<div class="sec">חשוב לדעת</div><ul class="tmnotes">${tp.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`);
+ if(tp.show.posts&&posts.length)sec.push(`<div class="sec">הודעות אחרונות</div>${posts.map(p=>`<div class="card tmpost"><b>${esc(p.title||'הודעה')}</b><p>${esc(p.body||'')}</p></div>`).join('')}${opt.preview?'':`<button class="g s" data-a="t-go" data-v="tposts">לכל ההודעות</button>`}`);
+ if(tp.show.coach&&(pr.name||pr.intro))sec.push(`<div class="sec">המאמן</div><div class="card tmcoach"><span class="av" aria-hidden="true">${esc((pr.name||'מ')[0])}</span><div class="sp"><b>${esc(pr.name||'')}</b>${pr.intro?`<p>${esc(pr.intro)}</p>`:''}</div>${pr.wa&&!opt.preview?`<a class="wa s" href="https://wa.me/${esc(pr.wa.replace(/^0/,'972').replace(/\D/g,''))}" target="_blank" rel="noopener">וואטסאפ</a>`:''}</div>`);
+ return `<div class="tmhero" style="--tc:${col}"><span class="tmi" aria-hidden="true">${tp.icon}</span><h1>${esc(pr.team||'הקבוצה שלי')}</h1>${tp.motto?`<p>${esc(tp.motto)}</p>`:''}</div>${sec.join('')}`}
+function teamCard(c){const tp=normTeam(c.teamPage);return `<button class="tmcard" data-a="t-go" data-v="tteam" style="--tc:${TCOL[tp.color][0]}"><span class="tmi" aria-hidden="true">${tp.icon}</span><span class="sp"><b>${esc(c.profile.team||'הקבוצה שלי')}</b><small>${esc(tp.motto||'האימון הבא, ימים, הודעות')}</small></span><span aria-hidden="true">←</span></button>`}
+
+/* trainee: a card on home, and the page */
+TGRP.thome.push('tteam');if(!TVIEWS.includes('tteam'))TVIEWS.push('tteam');
+{const f=tHome;tHome=function(){const h=f(),c=mainCoach();if(!c||!T.prof||!T.prof.done)return h;const i=afterDiv(h,'<div class="card td');return i<0?h:h.slice(0,i)+teamCard(c)+h.slice(i)}}
+{const f=tRender;tRender=function(){if(T.view!=='tteam'||!ROLE.r||ROLE.pick||!T.ob)return f();const c=mainCoach();if(!c){T.view='thome';return f()}
+ $('#dock').innerHTML='';document.body.classList.remove('dock');$('#app').innerHTML=`<div class="wrap tteam" style="--tc:${TCOL[normTeam(c.teamPage).color][0]}"><button class="g s back" data-a="t-go" data-v="thome">→ היום</button>${teamHTML(c)}</div>`;$('#top').innerHTML=tTop();const tb=$('#tabs');tb.hidden=false;tb.innerHTML=tTabs();renderSheet()}}
+
+/* coach: edit with a live preview, from the lab */
+HV.push('hteam');HGRP.lab.push('hteam');HTITLE.hteam='בית הקבוצה';
+function hTeamEd(){const tp=HUB.teamPage,pk=normPack(hubPublic());
+ return `<div class="wrap lab hteam"><button class="g s back" data-a="h-go" data-v="lab">→ המעבדה</button><div class="ah"><h1>בית הקבוצה</h1><p class="hint">דף שכל מי שבקבוצה רואה. כאן בוחרים איך הוא נראה.</p></div>
+ <div class="tmprev" aria-label="תצוגה מקדימה">${teamHTML(pk,{preview:1})}</div>
+ <div class="card obq"><span class="lbl">צבע</span><div class="tmsw">${Object.entries(TCOL).map(([k,[c,n]])=>`<button class="${tp.color===k?'on':''}" style="--c:${c}" data-a="h-tmq" data-k="color" data-v="${k}" aria-label="${n}" aria-pressed="${tp.color===k}"></button>`).join('')}</div>
+ <span class="lbl">סמל</span><div class="tmic">${TICO.map(i=>`<button class="${tp.icon===i?'on':''}" data-a="h-tmq" data-k="icon" data-v="${i}" aria-pressed="${tp.icon===i}">${i}</button>`).join('')}</div>
+ <label class="lbl" for="tmm">משפט של הקבוצה</label><input id="tmm" data-tm="motto" value="${esc(tp.motto)}" maxlength="80" placeholder="למשל: לא עוצרים באמצע">
+ ${HUB.profile.team?'':`<p class="hint">שם הקבוצה נלקח מהפרופיל שלך. כדאי למלא אותו ב"פרופיל".</p>`}
+ <span class="lbl">חשוב לדעת (עד 4 שורות)</span>${[0,1,2,3].map(i=>`<input class="tmn" data-tmn="${i}" value="${esc(tp.notes[i]||'')}" maxlength="120" placeholder="${['למשל: מגיעים 10 דקות לפני','למשל: תמיד בקבוק מים','',''][i]}">`).join('')}</div>
+ <div class="card obq"><span class="lbl">מה מופיע בדף</span>${Object.entries(TSHOW).map(([k,l])=>`<button class="ack ${tp.show[k]?'on':''}" data-a="h-tms" data-k="${k}" aria-pressed="${tp.show[k]}"><i aria-hidden="true"></i><span><b>${l}</b></span></button>`).join('')}</div>
+ <p class="hint">החניכים יראו את השינויים אחרי שתשלח עדכון.</p></div>`}
+{const f=hRender;hRender=function(){if(UI.hv!=='hteam')return f();const tabs=$('#tabs');$('#dock').innerHTML='';document.body.classList.remove('dock');
+ $('#app').innerHTML=hTeamEd()+pubBar();$('#top').innerHTML=hTop();tabs.hidden=false;tabs.innerHTML=hTabs();tabs.classList.add('htabs');renderSheet()}}
+{const f=hLab;hLab=function(){const h=f();return h.replace('<div class="sec">עוד כלים</div><div class="htiles">','<div class="sec">עוד כלים</div><div class="htiles"><button class="htile" data-a="h-go" data-v="hteam">בית הקבוצה</button>')}}
+const tmPrev=()=>{const p=document.querySelector('.tmprev');if(p)p.innerHTML=teamHTML(normPack(hubPublic()),{preview:1});const b=document.querySelector('.hpub');if(b&&typeof pubBar==='function'){const t=document.createElement('div');t.innerHTML=pubBar();if(t.firstElementChild)b.replaceWith(t.firstElementChild)}};
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;if(t.dataset.tm){HUB.teamPage[t.dataset.tm]=t.value;hSave();tmPrev()}
+ else if(t.dataset.tmn!=null){const N=HUB.teamPage.notes.slice();while(N.length<4)N.push('');N[+t.dataset.tmn]=t.value;HUB.teamPage.notes=N;hSave();HUB.teamPage.notes=N;tmPrev()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&(e.target.dataset.tm||e.target.dataset.tmn!=null)){HUB.teamPage=Object.assign(normTeam(HUB.teamPage),{notes:HUB.teamPage.notes.slice(0,4)});hSave()}});
+Object.assign(HA,{'h-tmq':d=>{HUB.teamPage[d.k]=d.v;hSave()},'h-tms':d=>{HUB.teamPage.show[d.k]=!HUB.teamPage.show[d.k];hSave()}});Object.assign(TA,{'h-tmq':HA['h-tmq'],'h-tms':HA['h-tms']});
+
+/* ---------- learning: progress on top, today's article first, the rest of the options folded away ---------- */
+{const f=tLearn;tLearn=function(){const h=f(),tp=document.createElement('template');tp.innerHTML=h;const R=tp.content,w=R.querySelector('.wrap');if(!w)return h;
+ const A=resolveArts(mainCoach()).filter(a=>a.cat!=='guide'),rd=A.filter(a=>FEED.read.arts.includes(a.id)).length,sm=R.querySelector('.ah small');
+ if(sm&&A.length&&!TU.lq){sm.outerHTML=`<div class="lprog"><span>קראת <b>${rd}</b> מתוך ${A.length}</span><i style="--p:${Math.round(rd/A.length*100)}%" aria-hidden="true"></i></div>`}
+ let x=null;try{const cw=curWeek(),v=cw&&weekView(cw);x=v&&v.days[aClamp(aDiff(cw.wk,todayIso()),0,6)]}catch(e){}
+ const ta=x&&x.art&&A.find(a=>a.id===x.art);
+ if(ta&&!TU.lq&&!TU.lc){const ah=R.querySelector('.ah');if(ah)ah.insertAdjacentHTML('afterend',`<button class="ltoday" data-a="t-art" data-id="${esc(ta.id)}"><small>לאימון של היום</small><b>${esc(ta.title)}</b><span>${FEED.read.arts.includes(ta.id)?'קראת ✓':'2 דקות קריאה'}</span></button>`)}
+ const sh=R.querySelector('p.lshow'),ot=R.querySelector('section.lother');
+ if(ot){const d=document.createElement('details');d.className='mrow lmore';if(TU.lmo)d.open=true;d.innerHTML='<summary><span class="sp"><b>עוד גיבושים</b><small>מאמרים לגיבושים אחרים</small></span></summary><div class="mbody"></div>';
+  const b=d.querySelector('.mbody');if(sh)b.appendChild(sh);[...ot.children].forEach(c=>{if(!/^H\d$/.test(c.tagName)&&!(c.classList&&c.classList.contains('sec')))b.appendChild(c)});ot.replaceWith(d)}
+ return tp.innerHTML}}
+
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('lmore'))TU.lmo=e.target.open},true);
 /* ---------- two separate apps: no way to move between them from inside an app ---------- */
 TA['t-rsw']=TA['t-rswok']=()=>'skip';
 {const _sr=TA['t-setrole'];TA['t-setrole']=d=>d.r!==GAPP?'skip':_sr(d)}
