@@ -1490,6 +1490,54 @@ textarea.cqin{min-height:130px;line-height:1.5}
 .tag.up{background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--acc)}
 .lcus{margin-top:12px}.lcus summary{cursor:pointer;color:var(--acc);font-weight:700;padding:6px 0}
 .lcusb{display:grid;gap:8px;margin-top:6px}.lchk{display:flex;gap:8px;align-items:center;font-size:14px}
+/* trainee v2: chips, week on home, day sheets, achievements */
+.htop2{margin:6px 0 12px}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.hc{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--tx);box-shadow:none;font-weight:500}
+.hc i{font-style:normal;font-size:16px}.hc b{font-weight:800}
+.hc.fire{background:#FFF4E5;border-color:#F6CF8F}
+button.hc{cursor:pointer}
+.hwk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.hwd{display:grid;justify-items:center;gap:6px;padding:10px 0 9px;min-height:62px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--tx);box-shadow:none}
+.hwd i{font-style:normal;font-weight:800;font-size:15px}
+.hwd .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.hwd.today{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,#fff)}
+.hwd.s-ok .dot,.hwd.s-part .dot{background:var(--acc);width:18px;height:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.hwd.s-hard .dot,.hwd.s-now .dot{background:#E2574C}.hwd.s-easy .dot{background:#F2B33D}.hwd.s-grp .dot{background:#1F3B85}
+.hwd.s-rest .dot{background:transparent;border:2px solid var(--line)}
+.hwd.s-no .dot,.hwd.s-miss .dot{background:#C9CEC2;width:12px;height:3px;border-radius:2px;margin:3px 0}
+.hwd.s-gib .dot{background:#151A10}
+.hwd.man{position:relative}.hwd.man::after{content:"";position:absolute;top:5px;inset-inline-end:6px;width:6px;height:6px;border-radius:50%;background:#1F3B85}
+.hwkh{margin:8px 2px 0;font-size:12.5px;color:var(--mut)}
+.hnext{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fff;border:1px dashed var(--line);font-size:14px;color:var(--tx);box-shadow:none;position:relative;overflow:hidden;font-weight:500}
+.hnext>span:first-child{font-size:20px}
+.hnext i{position:absolute;inset-inline-start:0;bottom:0;height:3px;width:var(--p);background:var(--acc)}
+.tdtools.solo{margin-top:10px}
+.wchg{gap:8px;margin:8px 0 4px}
+.dptabs{margin:6px 0 12px}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr)}
+.dplist{display:grid;gap:8px;max-height:52vh;overflow:auto;padding:2px}
+.dpi{display:flex;align-items:center;gap:10px;text-align:start;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--tx);box-shadow:none;min-height:60px}
+.dpi b{display:block;font-size:15.5px}.dpi small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}
+.dpi:active{border-color:var(--acc)}
+.dpmine .seg{margin-bottom:6px}
+.bpop{position:fixed;z-index:80;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:18px;background:#151A10;color:#fff;box-shadow:0 12px 30px rgb(0 0 0/.25);animation:bpin .5s cubic-bezier(.2,1.4,.4,1) both;text-align:start;min-width:220px}
+.bpop small{display:block;font-size:12px;opacity:.75}.bpop b{font-size:17px}
+.bpop .bpi{font-size:30px}
+.bpop.out{animation:bpout .35s ease both}
+@keyframes bpin{from{transform:translate(-50%,-30px) scale(.8);opacity:0}}
+@keyframes bpout{to{transform:translate(-50%,-30px);opacity:0}}
+.bstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.bstats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.bstats b{display:block;font-size:24px}.bstats small{color:var(--mut);font-size:12.5px}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bdg{position:relative;overflow:hidden;display:grid;justify-items:center;gap:2px;text-align:center;padding:12px 6px 14px;border-radius:16px;background:#F3F4F0;border:1px solid var(--line);color:var(--mut)}
+.bdg .bpi{font-size:28px;filter:grayscale(1);opacity:.45}
+.bdg b{font-size:13.5px;color:var(--tx)}.bdg small{font-size:11.5px;line-height:1.3}
+.bdg.on{background:#fff;border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}.bdg.on .bpi{filter:none;opacity:1}
+.bdg i{position:absolute;inset-inline-start:0;bottom:0;height:3px;width:var(--p);background:var(--acc)}
+@media (prefers-reduced-motion:reduce){.bpop,.bpop.out{animation:none}}
+.dshc{margin:4px 0 12px}.dshc h3{margin:0 0 6px;font-size:19px}
 </style>
 </head>
 <body>
@@ -4088,25 +4136,25 @@ function adaptWeek(lvl,s,cfg,p){cfg=cfg||{};const why=[],mode=cfg.auto||'auto',s
 
 /* ---------- safety: always applied on top, also when pain is reported mid-week ---------- */
 function safetyCheck(week,ctx){ctx=ctx||{};const p=ctx.p||{},cfg=ctx.cfg||{},fix=[],used=[],days=week.days.map(x=>Object.assign({},x,{note:''}));
- const refill=(x,kind,avoid)=>{const y=fillDay(Object.assign({},x,{type:kind==='rest'?'rest':'solo',kind}),p,cfg,{lvl:Math.min(week.eff||1,2),wkn:0},used,avoid);Object.assign(x,y,{type:kind==='rest'?'rest':'solo',changed:1})};
+ const refill=(x,kind,avoid,force)=>{if(x.man&&!force){x.note=x.note||(kind==='rest'?'בחרת את היום הזה בעצמך. התוכנית הייתה ממליצה כאן על מנוחה.':'בחרת את היום הזה בעצמך. התוכנית הייתה ממליצה כאן על אימון קל.');return false}const y=fillDay(Object.assign({},x,{type:kind==='rest'?'rest':'solo',kind}),p,cfg,{lvl:Math.min(week.eff||1,2),wkn:0},used,avoid);Object.assign(x,y,{type:kind==='rest'?'rest':'solo',changed:1});return true};
  const pain=ctx.pain||[],areas=[...new Set(pain.map(x=>x.area))],strong=pain.some(x=>+x.sev>=3)||(pain.length&&cfg.painMode==='rest');
  if(pain.length){const nm=areas.map(a=>AREAS[a]).join(', ');
   days.forEach(x=>{if(ctx.from&&x.d<ctx.from)return;
-   if(x.type==='solo'&&(strong||BLKF(x.id)&&BLKF(x.id).areas.some(a=>areas.includes(a))))refill(x,strong?'rest':'easy',areas);
+   if(x.type==='solo'&&(strong||BLKF(x.id)&&BLKF(x.id).areas.some(a=>areas.includes(a))))refill(x,strong?'rest':'easy',areas,1);
    if(x.type==='group')x.note=strong?'לא להשתתף בחלק הקשה. לספר למאמן שכואב לך.':'לספר למאמן שכואב לך ב'+nm+', ולוותר על מה שמכאיב.'});
   fix.push(strong?`סימנת כאב חזק ב${nm}: השבוע רק מנוחה ומתיחות קלות. אם זה לא עובר תוך כמה ימים, צריך רופא.`:`סימנת כאב ב${nm}: אין עומס על האזור הזה עד שזה עובר. לא מתאמנים דרך כאב.`)}
  for(let i=1;i<7;i++){const a=days[i-1],b=days[i];if(a.kind==='hard'&&b.kind==='hard'){
-  if(b.type==='solo'){refill(b,'easy');fix.push(`ביום ${DAYN[b.d]} אימון קל, כי יום לפני יש אימון קשה.`)}
-  else if(a.type==='solo'){refill(a,'easy');fix.push(`ביום ${DAYN[a.d]} אימון קל, כי למחרת יש אימון קשה.`)}
+  if(b.type==='solo'){if(refill(b,'easy'))fix.push(`ביום ${DAYN[b.d]} אימון קל, כי יום לפני יש אימון קשה.`)}
+  else if(a.type==='solo'){if(refill(a,'easy'))fix.push(`ביום ${DAYN[a.d]} אימון קל, כי למחרת יש אימון קשה.`)}
   else b.note=b.note||'אחרי אימון קשה אתמול: להקשיב לגוף ולהגיד למאמן אם צריך להוריד.'}}
- for(let k=0;k<aClamp(+cfg.restMin||1,1,3);k++)if(days.filter(x=>x.type==='rest').length<aClamp(+cfg.restMin||1,1,3)){const c=days.filter(x=>x.type==='solo').sort((a,b)=>(a.kind==='easy'?0:1)-(b.kind==='easy'?0:1)||b.d-a.d)[0];if(c){refill(c,'rest');fix.push(`ביום ${DAYN[c.d]} מנוחה. צריך לפחות יום אחד בשבוע בלי אימון.`)}}
+ for(let k=0;k<aClamp(+cfg.restMin||1,1,3);k++)if(days.filter(x=>x.type==='rest').length<aClamp(+cfg.restMin||1,1,3)){const c=days.filter(x=>x.type==='solo').sort((a,b)=>(a.man?1:0)-(b.man?1:0)||(a.kind==='easy'?0:1)-(b.kind==='easy'?0:1)||b.d-a.d)[0];if(c&&refill(c,'rest'))fix.push(`ביום ${DAYN[c.d]} מנוחה. צריך לפחות יום אחד בשבוע בלי אימון.`)}
  if(ctx.gdate){let tap=0;days.forEach(x=>{const dd=aDiff(aAdd(week.wk,x.d),aIso(ctx.gdate));
   if(dd===0){Object.assign(x,{type:'gib',kind:'gib',id:'gib',title:'יום הגיבוש',lines:['בהצלחה. אוכלים ארוחת בוקר, שותים, ומגיעים בזמן.'],min:0,rpe:0,load:0,art:'g-two-weeks'})}
-  else if(dd<0&&x.type!=='rest'&&x.type!=='group'){refill(x,'rest');x.lines=['אחרי הגיבוש: מנוחה. הגוף צריך כמה ימים.']}
-  else if(dd>0&&dd<=aClamp(+cfg.taper||3,1,7)){if(x.type==='solo'){refill(x,dd===1?'rest':'easy',['knee','shin','foot','hip','back']);tap=1}if(x.type==='group'){x.note=x.note||'הגיבוש קרוב: להתאמן קל ולהגיד למאמן.';tap=1}}});
+  else if(dd<0&&x.type!=='rest'&&x.type!=='group'){refill(x,'rest',null,1);x.lines=['אחרי הגיבוש: מנוחה. הגוף צריך כמה ימים.']}
+  else if(dd>0&&dd<=aClamp(+cfg.taper||3,1,7)){if(x.type==='solo'){refill(x,dd===1?'rest':'easy',['knee','shin','foot','hip','back'],1);tap=1}if(x.type==='group'){x.note=x.note||'הגיבוש קרוב: להתאמן קל ולהגיד למאמן.';tap=1}}});
   if(tap)fix.push((+cfg.taper||3)===3?'שלושת הימים שלפני הגיבוש קלים, כדי שתגיע רענן.':`${+cfg.taper} הימים שלפני הגיבוש קלים, כדי שתגיע רענן.`)}
  const L=ctx.loads||[],hist=L.filter(v=>v>0);if(hist.length>=2){const lim=aAvg(hist)*(1+(+cfg.cap||15)/100),tot=()=>days.reduce((s,x)=>s+(x.load||0),0);let cut=0;
-  for(const x of days.filter(x=>x.type==='solo'&&x.kind==='hard').sort((a,b)=>b.load-a.load)){if(tot()<=lim)break;refill(x,'easy');cut=1}
+  for(const x of days.filter(x=>x.type==='solo'&&x.kind==='hard').sort((a,b)=>b.load-a.load)){if(tot()<=lim)break;if(refill(x,'easy'))cut=1}
   if(cut)fix.push(`העומס המתוכנן היה גבוה ביותר מ-${+cfg.cap||15}% מהממוצע שלך בשלושת השבועות האחרונים, אז הורדנו קצת.`)}
  return {days,fix:[...new Set(fix)],load:days.reduce((s,x)=>s+(x.load||0),0)}}
 
@@ -5266,7 +5314,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215231056',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215234528',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -6470,6 +6518,100 @@ const LABA={
 Object.assign(HA,LABA);Object.assign(TA,LABA);
 const _migrateHubLab=migrateHub;migrateHub=function(h){const x=_migrateHubLab(h);x.labPlans=arr(x.labPlans).filter(p=>isObj(p)&&isObj(p.plan)&&isObj(p.o)).slice(0,30);x.labTests=arr(x.labTests).filter(t=>isObj(t)&&Array.isArray(t.rows)&&Array.isArray(t.tests)).slice(0,40);return x};
 HUB.labPlans=arr(HUB.labPlans);HUB.labTests=arr(HUB.labTests);
+/* ---------- trainee v2: home is the plan, change any day yourself, streak, countdown and achievements ---------- */
+/* four tabs: the week lives on the home screen */
+TGRP.thome.push('tplan','tprofile');
+{const _tt=tTabs;tTabs=function(){return _tt().replace(/<button[^>]*data-v="tplan"[^>]*>[\s\S]*?<\/button>/,'')}}
+
+/* ---- numbers that keep you going ---- */
+const doneLogs=()=>(T.log||[]).filter(l=>l&&(l.done==='done'||l.done==='part'));
+function planOn(iso){const w=(T.weeks||[]).find(x=>iso>=x.wk&&iso<aAdd(x.wk,7));return w?w.days[aDiff(w.wk,iso)]:null}
+function streakN(){const t=todayIso();let n=0;for(let i=0;i<180;i++){const iso=aAdd(t,-i),l=logOf(iso),x=planOn(iso);
+  if(l&&(l.done==='done'||l.done==='part')){n++;continue}
+  if(i===0)continue;if(l&&l.done==='no')break;if(!x)break;if(x.type==='rest'||x.type==='gib')continue;break}return n}
+function fullWeeks(){return (T.weeks||[]).filter(w=>{if(aAdd(w.wk,6)>todayIso()&&w.wk!==aWeek(Date.now()))return false;const tr=w.days.filter(d=>d.type==='solo'||d.type==='group');
+  return tr.length>0&&tr.every(d=>{const l=logOf(aAdd(w.wk,d.d));return l&&l.done!=='no'})}).length}
+const gibDays=()=>{const g=pDate(T.gdate);if(!g)return null;const d=aDiff(todayIso(),aIso(g));return d>=0?d:null};
+const BADGES=[
+ ['b1','👟','צעד ראשון','אימון ראשון',()=>doneLogs().length,1],
+ ['b5','⭐','חמישייה','5 אימונים',()=>doneLogs().length,5],
+ ['s3','🔥','על הגל','3 אימונים ברצף',streakN,3],
+ ['wk','🗓️','שבוע מלא','כל האימונים של שבוע',fullWeeks,1],
+ ['b10','💪','עשירייה','10 אימונים',()=>doneLogs().length,10],
+ ['jr','📓','כותב','3 דפים ביומן',()=>(T.jr||[]).length,3],
+ ['ts','📏','נמדד','תוצאה ראשונה של מבחן',()=>(T.tests||[]).length,1],
+ ['s7','⚡','בלתי עציר','7 אימונים ברצף',streakN,7],
+ ['b25','🏅','25 אימונים','25 אימונים',()=>doneLogs().length,25],
+ ['wk4','🧱','חודש של עקביות','4 שבועות מלאים',fullWeeks,4],
+ ['b50','🏆','חמישים','50 אימונים',()=>doneLogs().length,50]];
+const bdgHave=()=>BADGES.filter(b=>b[4]()>=b[5]);
+function bdgCheck(){const have=bdgHave().map(b=>b[0]),seen=T.badges=Array.isArray(T.badges)?T.badges:null;
+ if(!seen){T.badges=have;tSave();return}const fresh=have.filter(k=>!seen.includes(k));if(!fresh.length)return;T.badges=[...new Set([...seen,...fresh])];tSave();
+ const b=BADGES.find(x=>x[0]===fresh[fresh.length-1]);setTimeout(()=>bdgPop(b),document.querySelector('.cele')?2200:400)}
+function bdgPop(b){const old=document.querySelector('.bpop');if(old)old.remove();const e=document.createElement('button');e.className='bpop';e.dataset.a='t-bdg';
+ e.innerHTML=`<span class="bpi" aria-hidden="true">${b[1]}</span><span><small>הישג חדש</small><b>${esc(b[2])}</b></span>`;e.addEventListener('click',ev=>{ev.stopPropagation();e.remove();UI.sheet='t-bdg';render()});document.body.appendChild(e);try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(x){}
+ setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),400)},3200)}
+function nextBadge(){return BADGES.filter(b=>b[4]()<b[5]).sort((a,b)=>(b[4]()/b[5])-(a[4]()/a[5]))[0]}
+
+/* ---- home: chips, the week, today ---- */
+function homeTop(){const w=curWeek();if(!w)return '';const v=weekView(w),t=todayIso(),s=streakN(),g=gibDays(),hv=bdgHave().length,nb=nextBadge();
+ const chips=[s?`<span class="hc fire"><i aria-hidden="true">🔥</i><b>${s}</b> ברצף</span>`:'',hv?`<button class="hc" data-a="t-bdg"><i aria-hidden="true">🏅</i><b>${hv}</b> ${hv===1?'הישג':'הישגים'}</button>`:''].filter(Boolean).join('');
+ const strip=`<div class="hwk" role="list" aria-label="השבוע שלך">${v.days.map(d=>{const [k,word]=dayState(w,d),iso=aAdd(w.wk,d.d);return `<button role="listitem" class="hwd s-${k} ${iso===t?'today':''} ${w.days[d.d].man?'man':''}" data-a="t-dsh" data-d="${d.d}" aria-label="יום ${DAYN[d.d]}: ${esc(d.title)}, ${word}"><i>${DAYL[d.d]}</i><span class="dot" aria-hidden="true"></span></button>`}).join('')}</div>`;
+ const nbl=nb?`<button class="hnext" data-a="t-bdg"><span aria-hidden="true">${nb[1]}</span><span class="sp">עוד ${nb[5]-nb[4]()} ${nb[0].startsWith('jr')?'דפים':nb[0].startsWith('ts')?'מבחן':nb[0].startsWith('wk')?'שבועות מלאים':'אימונים'} להישג "${esc(nb[2])}"</span><i style="--p:${Math.round(nb[4]()/nb[5]*100)}%" aria-hidden="true"></i></button>`:'';
+ return `<div class="htop2">${chips?`<div class="hchips">${chips}</div>`:''}${strip}<p class="hwkh">לחיצה על יום מראה אותו, ואפשר לשנות אותו</p></div>${nbl}`}
+const _tHomeV2=tHome;
+tHome=function(){const h=_tHomeV2();if(!T.prof||!T.prof.done)return h;setTimeout(bdgCheck,0);const tp=document.createElement('template');tp.innerHTML=h;const R=tp.content,td=R.querySelector('.card.td');
+ if(td){const box=document.createElement('div');box.innerHTML=homeTop();td.before(...box.childNodes);
+  const d=aClamp(aDiff(curWeek().wk,todayIso()),0,6),btn=`<button class="s g tdpick" data-a="t-dpk" data-d="${d}">לבחור אימון אחר</button>`,tools=td.querySelector('.tdtools');
+  if(logOf(todayIso())){}else if(tools)tools.insertAdjacentHTML('afterbegin',btn);else if(!td.querySelector('.wlog'))td.insertAdjacentHTML('beforeend',`<div class="tdtools solo">${btn}</div>`)}
+ return tp.innerHTML};
+/* the full plan screen also lets you change the chosen day */
+const _tWeekV2=tWeekCard;
+tWeekCard=function(){const h=_tWeekV2();if(!T.prof.done)return h;const w=curWeek(),t=todayIso(),sel=TU.wd!=null?TU.wd:aClamp(aDiff(w.wk,t),0,6),i=afterDiv(h,'<div class="card wday');
+ return i<0?h:h.slice(0,i)+`<div class="row wchg"><button class="g sp" data-a="t-dpk" data-d="${sel}">לשנות את היום הזה</button>${w.days[sel].orig?`<button class="g" data-a="t-dorig" data-d="${sel}">לחזור לתוכנית</button>`:''}</div>`+h.slice(i)};
+
+/* ---- change a day yourself ---- */
+const BLK_OK=b=>{const p=myProf();return (b.kind==='hard'||b.kind==='easy')&&(!b.progs||!b.progs.length||b.progs.includes(p.prog))&&(!b.gear||(p.gear||[]).includes(b.gear))};
+function dayFromBlock(b,w,d){const l=w.eff||1,p=myProf(),has=new Set([...(p.gear||[]),'p:'+(p.prog||'y'),...(l>=2?['l2']:[])]),min=Math.min(LV(b.min,l),+p.soloMin||90);
+ return {d,type:'solo',kind:b.kind,id:b.id,title:b.title,lines:blockLines(b,l,has),min,rpe:b.rpe,load:b.rpe*min,art:b.art||'',man:1}}
+function setDay(d,mk,msg){const u=dayEdit(d,(w,x)=>{const o=x.orig||x,n=mk(w,x);if(!n)return;n.orig=o;delete n.orig.orig;w.days[d]=n});UI.sheet=null;TU.dp=null;toast(msg||'היום השתנה',u)}
+function dshHTML(){const w=curWeek(),d=+TU.dsd,v=weekView(w),x=v.days[d],raw=w.days[d],iso=aAdd(w.wk,d),t=todayIso(),l=logOf(iso),[,word]=dayState(w,x);
+ return `<div class="grab"></div><div class="row"><h2 class="sp">${iso===t?'היום':'יום '+DAYN[d]}</h2><span class="tag">${word}</span><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <div class="card dshc k-${x.kind}"><h3>${esc(x.title)}</h3><ul class="wln">${x.lines.map(z=>`<li>${esc(tSoft(z))}</li>`).join('')}</ul>${x.min?`<p class="hint">בערך ${x.min} דקות</p>`:''}${x.note?`<div class="wnote">${esc(x.note)}</div>`:''}
+ ${x.art?`<button class="s g" data-a="t-art" data-id="${esc(x.art)}">איך עושים את זה נכון</button>`:''}</div>
+ ${x.type!=='gib'?`<button class="p wide" data-a="t-dpk" data-d="${d}">${x.type==='rest'?'להתאמן ביום הזה':'לשנות את היום'}</button>`:''}
+ ${raw.orig?`<button class="g wide" style="margin-top:8px" data-a="t-dorig" data-d="${d}">לחזור למה שהתוכנית הציעה</button>`:''}
+ ${iso<=t&&x.type!=='rest'&&x.type!=='gib'&&!l?`<button class="g wide" style="margin-top:8px" data-a="t-adone" data-d="${d}">סימון: סיימתי</button>`:''}`}
+function dpkHTML(){const w=curWeek(),d=+TU.dsd,o=TU.dp||(TU.dp={tab:'hard',kind:'easy',min:30,title:'',lines:''}),L=BLOCKS0.filter(BLK_OK).filter(b=>b.kind===o.tab);
+ const tabs=`<div class="seg seg4 dptabs">${[['hard','קשה'],['easy','קל'],['rest','מנוחה'],['mine','משלי']].map(([k,l])=>`<button class="${o.tab===k?'on':''}" data-a="t-dptab" data-v="${k}">${l}</button>`).join('')}</div>`;
+ let body='';
+ if(o.tab==='rest')body=`<div class="card"><b>יום מנוחה</b><p class="hint">הגוף מתחזק במנוחה. אפשר הליכה קלה ומתיחות.</p><button class="p wide" data-a="t-dset" data-v="rest">לשים מנוחה ביום ${DAYN[d]}</button></div>`;
+ else if(o.tab==='mine')body=`<div class="card dpmine"><label class="lbl" for="dpt">מה האימון?</label><input id="dpt" data-dp="title" maxlength="40" value="${esc(o.title)}" placeholder="למשל: ריצה עם חבר">
+  <span class="lbl">כמה קשה?</span><div class="seg">${[['easy','קל'],['hard','קשה']].map(([k,l])=>`<button class="${o.kind===k?'on':''}" data-a="t-dpq" data-k="kind" data-v="${k}">${l}</button>`).join('')}</div>
+  <span class="lbl">כמה זמן?</span><div class="chips obch">${[15,20,30,45,60,90].map(m=>`<button class="${o.min===m?'on':''}" data-a="t-dpq" data-k="min" data-v="${m}">${m} דק׳</button>`).join('')}</div>
+  <label class="lbl" for="dpl">מה עושים? (לא חובה, שורה לכל דבר)</label><textarea id="dpl" data-dp="lines" rows="3" maxlength="400" placeholder="5 דקות חימום&#10;20 דקות ריצה">${esc(o.lines)}</textarea>
+  <button class="p wide" data-a="t-dset" data-v="mine">לשמור</button></div>`;
+ else body=`<div class="dplist">${L.map(b=>{const x=dayFromBlock(b,w,d);return `<button class="dpi" data-a="t-dset" data-v="${esc(b.id)}"><span class="sp"><b>${esc(b.title)}</b><small>${esc(tSoft(x.lines.find(z=>!/חימום/.test(z))||x.lines[0]||''))}</small></span><span class="tag">${x.min} דק׳</span></button>`}).join('')||'<div class="empty">אין אימון כזה שמתאים לציוד שלך.</div>'}</div>`;
+ return `<div class="grab"></div><div class="row"><h2 class="sp">מה לעשות ביום ${DAYN[d]}?</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>${tabs}${body}
+ <p class="hint">שינוי ידני נשאר כמו שבחרת. רק כאב או גיבוש קרוב יכולים לשנות אותו, בשביל הבטיחות.</p>`}
+{const _ts=tSheet;tSheet=function(){const K=UI.sheet;if(K!=='t-dsh'&&K!=='t-dpk'&&K!=='t-bdg')return _ts();$('#sh').classList.add('open');$('#shin').innerHTML=K==='t-dsh'?dshHTML():K==='t-dpk'?dpkHTML():bdgHTML()}}
+function bdgHTML(){const s=streakN();return `<div class="grab"></div><div class="row"><h2 class="sp">ההישגים שלי</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <div class="bstats"><div><b>${doneLogs().length}</b><small>אימונים</small></div><div><b>${s}</b><small>ברצף עכשיו</small></div><div><b>${fullWeeks()}</b><small>שבועות מלאים</small></div></div>
+ <div class="bgrid">${BADGES.map(b=>{const v=b[4](),on=v>=b[5];return `<div class="bdg ${on?'on':''}"><span class="bpi" aria-hidden="true">${b[1]}</span><b>${esc(b[2])}</b><small>${on?esc(b[3]):`${Math.min(v,b[5])} מתוך ${b[5]}`}</small>${on?'':`<i style="--p:${Math.round(Math.min(v,b[5])/b[5]*100)}%" aria-hidden="true"></i>`}</div>`}).join('')}</div>`}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.dp&&TU.dp)TU.dp[t.dataset.dp]=t.value});
+Object.assign(TA,{
+ 't-dsh':d=>{TU.dsd=+d.d;UI.sheet='t-dsh'},
+ 't-dpk':d=>{TU.dsd=+d.d;TU.dp=null;UI.sheet='t-dpk'},
+ 't-dptab':d=>{const o=TU.dp;o.tab=d.v},
+ 't-dpq':d=>{const o=TU.dp;o[d.k]=d.k==='min'?+d.v:d.v},
+ 't-dset':d=>{const day=+TU.dsd,o=TU.dp||{};
+  if(d.v==='rest')return setDay(day,(w,x)=>({d:day,type:'rest',kind:'rest',id:'rest',title:'מנוחה',lines:['יום מנוחה. אפשר הליכה קלה ומתיחות.'],min:0,rpe:0,load:0,art:'',man:1}),`יום ${DAYN[day]}: מנוחה`);
+  if(d.v==='mine'){const title=String(o.title||'').trim().slice(0,40);if(title.length<2){toast('צריך לכתוב מה האימון');return 'skip'}
+   const lines=String(o.lines||'').split('\n').map(z=>z.trim()).filter(Boolean).slice(0,8),rpe=o.kind==='hard'?7:4;
+   return setDay(day,()=>({d:day,type:'solo',kind:o.kind==='hard'?'hard':'easy',id:'mine',title,lines:lines.length?lines:[`${o.min} דקות`],min:o.min,rpe,load:rpe*o.min,art:'',man:1}),`יום ${DAYN[day]}: ${title}`)}
+  const b=BLKF(d.v);if(!b)return;return setDay(day,(w)=>dayFromBlock(b,w,day),`יום ${DAYN[day]}: ${b.title}`)},
+ 't-dorig':d=>{const u=dayEdit(+d.d,(w,x)=>{if(x.orig)w.days[+d.d]=x.orig});UI.sheet=null;toast('חזרת למה שהתוכנית הציעה',u)},
+ 't-bdg':()=>{const p=document.querySelector('.bpop');if(p)p.remove();UI.sheet='t-bdg'}});
 /* ---------- two separate apps: no way to move between them from inside an app ---------- */
 TA['t-rsw']=TA['t-rswok']=()=>'skip';
 {const _sr=TA['t-setrole'];TA['t-setrole']=d=>d.r!==GAPP?'skip':_sr(d)}
