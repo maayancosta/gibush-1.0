@@ -1449,6 +1449,47 @@ textarea.cqin{min-height:130px;line-height:1.5}
 .cqnav{margin-top:18px}
 .cqnav button{min-height:54px;font-size:17px}
 .cqnav button[disabled]{opacity:.45}
+/* the coach lab */
+.lab .ah .hint{margin-top:4px}
+.ltools{display:grid;gap:12px;margin-top:8px}
+.ltool{display:flex;align-items:center;gap:14px;text-align:start;padding:18px 16px;min-height:92px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh1);color:var(--tx);transition:transform .12s,border-color .15s}
+.ltool:active{transform:scale(.98)}
+.ltool b{display:block;font-size:18px;margin-bottom:2px}
+.ltool small{display:block;color:var(--mut);font-size:14px;line-height:1.35;font-weight:400}
+.lic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 12%,#fff);color:var(--acc)}
+.lic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ltool:first-child{background:var(--acc);border-color:var(--acc);color:#fff}
+.ltool:first-child small{color:rgb(255 255 255/.85)}
+.ltool:first-child .lic{background:rgb(255 255 255/.18);color:#fff}
+.lgo{margin-top:16px;min-height:56px;font-size:17px}
+.llink{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin-top:16px;padding:16px;color:var(--tx)}
+.llink b{display:block;font-size:17px}.llink small{color:var(--mut);font-size:13px}
+.lar{font-size:22px;color:var(--acc)}
+.ltime{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.ltime li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh1)}
+.ltime li.main{border-inline-start:4px solid var(--acc)}
+.ltime .lt{flex:none;width:64px}
+.ltime .lt b{display:block;font-size:15px;color:var(--acc)}.ltime .lt small{color:var(--mut);font-size:12px}
+.ltime p{margin:4px 0 6px;color:var(--mut);font-size:14px;line-height:1.45}
+.ltime .tag{margin-inline-end:4px}
+.lsw{flex:none;align-self:center;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:12px}
+.lsw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lpact{gap:8px;margin-top:12px}.lpact>*{min-height:50px}
+.lseg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px;padding:4px;border-radius:16px}
+.lseg button{flex:1 1 auto;white-space:nowrap}
+.lrows{display:grid;gap:8px}
+.lrw{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 12px;padding-inline-start:14px}
+.lrw b{display:block;font-size:16px}.lrw small{color:var(--mut);font-size:12px}
+.lrw input{width:108px;flex:none;text-align:center;font-size:19px;font-weight:700;padding:10px 6px;border-radius:12px;direction:ltr}
+.lrw input.bad{border-color:#C0392B;background:#FDF0EE}
+.lres{margin-top:10px}.lres ol{list-style:none;padding:0;margin:8px 0 0}
+.lres li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.lres li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:12px;font-weight:700}
+.lres li:nth-child(1) i{background:var(--acc);color:#fff}
+.lres li small{font-size:12px;font-weight:700}.lres .up{color:var(--acc)}.lres .dn{color:#B4572E}
+.tag.up{background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--acc)}
+.lcus{margin-top:12px}.lcus summary{cursor:pointer;color:var(--acc);font-weight:700;padding:6px 0}
+.lcusb{display:grid;gap:8px;margin-top:6px}.lchk{display:flex;gap:8px;align-items:center;font-size:14px}
 </style>
 </head>
 <body>
@@ -5225,7 +5266,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215220013',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215225625',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -6255,6 +6296,180 @@ Object.assign(HA,CQA);
 const _migrateHubQ=migrateHub;migrateHub=function(h){const x=_migrateHubQ(h);x.profile.q=isObj(x.profile.q)?cqClean(x.profile.q):{};return x};
 HUB.profile.q=isObj(HUB.profile.q)?cqClean(HUB.profile.q):{};
 Object.assign(TA,CQA);
+/* ---------- the coach lab: one place for the strong tools. Each tool opens with one button ---------- */
+HV.push('lab','lplan','ltest');
+const LGOAL={mix:'משולב',speed:'מהירות',end:'סיבולת',power:'כוח',team:'עבודת צוות',gibush:'הכנה לגיבוש'};
+const LEQ={stretcher:'אלונקה',sand:'שקי חול',jerry:'ג׳ריקנים',cones:'קונוסים',rope:'חבל',bar:'מוט מתח'};
+const LPL={park:'פארק או דשא',sand:'חול',track:'מסלול',hall:'אולם'};
+const LLV={'1':'מתחילים','2':'בינוני','3':'מתקדמים'};
+/* drills: g goals, eq needs, pl only these places (empty: anywhere), lvl from, int 1-3, min minutes, team smallest group */
+const DRILLS=[
+ {id:'w1',k:'warm',n:'ריצה קלה וחימום דינמי',d:'5 דקות ריצה קלה, ואז ברכיים גבוהות, עקבים לישבן, צעדי צד ו-3 האצות קצרות.',min:10},
+ {id:'w2',k:'warm',n:'חימום בזוגות',d:'ריצה קלה בזוגות, משחק מראה, נגיעות בכתפיים ו-4 זינוקים קצרים לפי שריקה.',min:10,team:2},
+ {id:'w3',k:'warm',n:'חימום בחול',d:'ריצה קלה בחול רך, סיבובי קרסוליים וירכיים, 10 סקוואטים ו-3 האצות.',min:10,pl:['sand']},
+ {id:'c1',k:'cool',n:'שחרור ומתיחות',d:'3 דקות הליכה, ואז מתיחות: ארבע ראשי, ירך אחורית, שוק, ישבן וכתפיים. 30 שניות לכל אחת.',min:8},
+ {id:'c2',k:'cool',n:'מעגל סיכום',d:'מתיחות במעגל. כל חניך אומר דבר אחד לשמר ודבר אחד לשפר.',min:8,team:4},
+ {id:'s1',n:'ספרינטים 50 מ׳',d:'8 חזרות. חוזרים בהליכה, יוצאים כשהנשימה נרגעת.',g:['speed','gibush'],int:3,min:12},
+ {id:'s2',n:'זינוקים מהשכיבה',d:'שוכבים על הבטן, בשריקה קמים ופורצים 20 מ׳. 10 חזרות.',g:['speed','gibush'],int:3,min:10},
+ {id:'s3',n:'ספרינט בעלייה',d:'30 מ׳ בעלייה, 8 חזרות. ירידה בהליכה.',g:['speed','power'],int:3,min:12,lvl:2,pl:['park','sand']},
+ {id:'s4',n:'ספרינטים בחול',d:'30 מ׳ בחול רך, 8 חזרות. ירידה בהליכה.',g:['speed','gibush'],int:3,min:12,lvl:2,pl:['sand']},
+ {id:'s5',n:'שאטל קונוסים 5-10-5',d:'8 חזרות. שומרים על מרכז כובד נמוך בסיבובים.',g:['speed'],eq:['cones'],int:3,min:10},
+ {id:'s6',n:'שליחים 4 × 50 מ׳',d:'חוליות של 4. שתי מקצים, מנוחה של 2 דקות ביניהם.',g:['speed','team'],int:3,min:12,team:8},
+ {id:'e1',n:'ריצת נפח',d:'25 דקות בקצב שאפשר לדבר בו. הקבוצה רצה יחד, המהירים מסתובבים לאסוף.',g:['end'],int:2,min:25},
+ {id:'e2',n:'אינטרוולים 400 מ׳',d:'6 חזרות, 90 שניות מנוחה. קצב קבוע בכל החזרות.',g:['end','speed'],int:3,min:20,lvl:2,pl:['track','park']},
+ {id:'e3',n:'פארטלק',d:'20 דקות: דקה מהר, דקה לאט.',g:['end'],int:2,min:20},
+ {id:'e4',n:'גבעות 200 מ׳',d:'6 חזרות בעלייה. ירידה בריצה קלה.',g:['end','power'],int:3,min:18,lvl:2,pl:['park','sand']},
+ {id:'e5',n:'ריצה בחול רך',d:'15 דקות בקצב בינוני, בלי לעצור.',g:['end','gibush'],int:2,min:15,lvl:2,pl:['sand']},
+ {id:'p1',n:'מעגל כוח גוף',d:'שכיבות סמיכה, כפיפות בטן, סקוואט ופלאנק. 40 שניות עבודה, 20 מנוחה, 3 סבבים.',g:['power'],int:2,min:15},
+ {id:'p2',n:'סטים של מתח',d:'5 סטים, כל סט 2 פחות מהמקסימום. דקה וחצי מנוחה.',g:['power'],eq:['bar'],int:2,min:10},
+ {id:'p3',n:'פירמידת בורפיז',d:'1, 2, 3 ועד 10 בורפיז, עם 20 מ׳ הליכה בין שלב לשלב.',g:['power','gibush'],int:3,min:12,lvl:2},
+ {id:'p4',n:'זחילות',d:'גחון 20 מ׳ ושפנפן 20 מ׳. 6 סבבים.',g:['power','gibush'],int:3,min:12},
+ {id:'p5',n:'שקי חול',d:'נשיאת שק 50 מ׳ ו-10 סקוואטים עם השק. 6 סבבים.',g:['power','gibush'],eq:['sand'],int:3,min:15,lvl:2},
+ {id:'p6',n:'הליכת חקלאי',d:'ג׳ריקן בכל יד, 40 מ׳. 8 חזרות.',g:['power'],eq:['jerry'],int:2,min:12},
+ {id:'p7',n:'דובי וזחלי ידיים',d:'20 מ׳ דובי, 20 מ׳ זחל ידיים. 6 סבבים.',g:['power'],int:2,min:10},
+ {id:'t1',n:'סבבי אלונקה',d:'סבבים של 200 מ׳, מחליפים נושאים כל 50 מ׳. כולם נוגעים באלונקה כל הזמן.',g:['team','gibush'],eq:['stretcher'],int:3,min:20,lvl:2,team:6},
+ {id:'t2',n:'שק משותף',d:'חוליות מעבירות שק לאורך מסלול. אסור שהשק ייגע בקרקע.',g:['team'],eq:['sand'],int:2,min:15,team:6},
+ {id:'t3',n:'טורניר משיכת חבל',d:'שתי קבוצות שוות, הטוב מ-5. מחליפים הרכבים בין סבבים.',g:['team','power'],eq:['rope'],int:2,min:10,team:8},
+ {id:'t4',n:'ריצה בטור צמוד',d:'2 ק״מ. הקבוצה לא נפרדת: מי שמקדימה מחכה ועוזר.',g:['team','end'],int:2,min:15,team:4},
+ {id:'g1',n:'משולב',d:'ספרינט 30 מ׳, זחילה 10 מ׳, 10 שכיבות סמיכה. 6 סבבים, מנוחה של דקה.',g:['gibush','speed'],int:3,min:15,lvl:2},
+ {id:'g2',n:'דיונה',d:'ספרינט בעלייה בדיונה, 6 חזרות. ירידה בהליכה.',g:['gibush','speed'],int:3,min:15,lvl:3,pl:['sand']},
+ {id:'g3',n:'ספרינט אחרי עייפות',d:'20 בורפיז ומיד ספרינט 50 מ׳ על זמן. 4 סבבים, מנוחה של 2 דקות.',g:['gibush','power'],int:3,min:12,lvl:3},
+ {id:'g4',n:'תרגיל פקודות',d:'ריצה קלה. בשריקה אחת נשכבים, בשתיים קמים, בשלוש ספרינט 20 מ׳.',g:['gibush'],int:2,min:10},
+ {id:'g5',n:'שקים ברצף',d:'ספרינט 20 מ׳ עם שק על הכתף. 8 חזרות.',g:['gibush','power'],eq:['sand'],int:3,min:12,lvl:3},
+ {id:'m1',n:'טכניקת ריצה',d:'תרגילי ריצה ו-6 האצות של 80 מ׳, דגש על יציבה וצעד קצר.',g:['speed','end'],int:1,min:12},
+ {id:'m2',n:'ניידות ומניעת פציעות',d:'קרסוליים, ירכיים, ישבן וכתפיים. 10 חזרות לכל תרגיל.',g:['mix'],int:1,min:10}];
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function lab(){if(!UI.lab)UI.lab={goal:'mix',len:60,eq:[],pl:'park',lvl:'2',n:Math.max(6,Math.min(40,ROSTER.people.filter(p=>p.active!==false).length||15)),seed:1,plan:null};return UI.lab}
+function drillOk(x,o){const lv=+o.lvl||2;return (x.lvl||1)<=lv&&(!x.eq||x.eq.every(e=>o.eq.includes(e)))&&(!x.pl||x.pl.includes(o.pl))&&(!x.team||o.n>=x.team)}
+function lbuildPlan(o){const r=rng(o.seed*7919+o.len),pick=L=>L[Math.floor(r()*L.length)];
+ const warm=DRILLS.filter(x=>x.k==='warm'&&drillOk(x,o)),cool=DRILLS.filter(x=>x.k==='cool'&&drillOk(x,o));
+ const W=warm.find(x=>x.pl)||pick(warm.filter(x=>!x.pl)),C=pick(cool);
+ const wm=o.len>=90?12:10,cm=o.len>=90?10:8;let left=o.len-wm-cm;const used=new Set(),blocks=[];
+ const pool=DRILLS.filter(x=>!x.k&&drillOk(x,o));
+ const wt=x=>(o.goal==='mix'?1:(x.g||[]).includes(o.goal)?4:x.g&&x.g.includes('mix')?0.3:0.6)*(x.eq&&x.eq.length?1.8:1)*(r()+.5);
+ while(left>=8){const c=pool.filter(x=>!used.has(x.id)&&x.min<=left+3);if(!c.length)break;
+  const best=c.map(x=>[x,wt(x)]).sort((a,b)=>b[1]-a[1])[0][0];used.add(best.id);const m=Math.min(best.min,left);blocks.push({id:best.id,min:m});left-=m;
+  if(blocks.length>=5)break}
+ if(blocks.length&&left>0){const per=Math.floor(left/blocks.length);blocks.forEach(b=>b.min+=per);blocks[blocks.length-1].min+=left-per*blocks.length}
+ /* speed first while fresh, long and easy at the end */
+ blocks.sort((a,b)=>{const A=DRILLS.find(x=>x.id===a.id),B=DRILLS.find(x=>x.id===b.id),sc=x=>(x.g||[]).includes('speed')?0:(x.g||[]).includes('end')?2:1;return sc(A)-sc(B)});
+ return {warm:{id:W.id,min:wm},blocks,cool:{id:C.id,min:cm}}}
+const dr=id=>DRILLS.find(x=>x.id===id);
+function planRows(p){let t=0;return [p.warm,...p.blocks,p.cool].map((b,i,a)=>{const x=dr(b.id),s=t;t+=b.min;return {b,x,from:s,to:t,i,kind:i===0?'חימום':i===a.length-1?'סיום':'עיקר'}})}
+function groupsLine(x,n){if(!x.team||x.team<4)return '';const size=x.id==='t1'?7:x.id==='s6'?4:6,g=Math.max(2,Math.round(n/size));return `${g} חוליות של ${Math.floor(n/g)}${n%g?'–'+(Math.floor(n/g)+1):''}`}
+function planText(o){const p=o.plan;return `אימון ${LGOAL[o.goal]}, ${o.len} דקות\n`+planRows(p).map(r=>`${r.from}–${r.to}׳ · ${r.x.n}\n${r.x.d}${groupsLine(r.x,o.n)?' ('+groupsLine(r.x,o.n)+')':''}`).join('\n\n')}
+
+/* ---------- screens ---------- */
+const chipsOne=(k,map,cur,a='h-lq')=>`<div class="chips obch">${Object.entries(map).map(([v,l])=>`<button class="${String(cur)===String(v)?'on':''}" aria-pressed="${String(cur)===String(v)}" data-a="${a}" data-k="${k}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+function hLab(){const T=arr(HUB.labTests),lt=T[0],P=arr(HUB.labPlans);
+ const tool=(a,t,d,ic,extra)=>`<button class="ltool" data-a="${a}"${extra||''}><span class="lic" aria-hidden="true"><svg viewBox="0 0 24 24">${ic}</svg></span><span class="sp"><b>${t}</b><small>${d}</small></span></button>`;
+ return `<div class="wrap lab"><div class="ah"><h1>המעבדה</h1><p class="hint">הכלים החזקים, כל אחד בלחיצה אחת.</p></div>
+ <div class="ltools">${tool('h-lplan','מתכנן אימונים','בוחרים מטרה, זמן וציוד, ומקבלים אימון מוכן עם זמנים','<path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/>')}
+ ${tool('h-ltest','יום מבחנים','רושמים תוצאות לכל החניכים, ורואים דירוג ושיפור מהפעם הקודמת','<path d="M12 3v4M5 8l2 2M19 8l-2 2"/><circle cx="12" cy="15" r="6"/><path d="M12 15l3-2"/>')}
+ ${tool('h-lsim','סימולציית גיבוש','מריצים גיבוש מלא: סדרי הגעה, ציונים והערות לכל חניך','<path d="M4 20l6-14 4 8 2-4 4 10z"/>')}</div>
+ ${lt||P.length?`<div class="sec">אחרונים</div>${lt?`<button class="hatt" data-a="h-ltopen" data-id="${esc(lt.id)}"><b>${esc(lt.name||'יום מבחנים')}</b><span>${esc(lt.date)} · ${plural(lt.rows.filter(r=>Object.keys(r.v).length).length,'חניך אחד','חניכים')}</span></button>`:''}${P.slice(0,2).map(p=>`<button class="hatt" data-a="h-lpopen" data-id="${esc(p.id)}"><b>${esc(p.title)}</b><span>${esc(p.date)}</span></button>`).join('')}`:''}
+ <div class="sec">עוד כלים</div><div class="htiles">${[['posts','הודעות לקבוצה','h-go'],['content','תוכן ומאמרים','h-go'],['weeks','סיכומי שבוע','h-go'],['plans','תוכניות 8 שבועות','h-go'],['rules','המלצות לחניכים','h-go'],['see','מה החניכים רואים','h-go'],['publish','שליחת עדכון','h-go'],['cob','קבוצות ותוכנית','h-cob']].map(([v,l,a])=>`<button class="htile" data-a="${a}" data-v="${v}">${l}${v==='publish'&&changes().length?` <i class="hbad">${changes().length}</i>`:''}${v==='weeks'&&arr(HUB.wks).some(x=>!x.seen)?' <i class="hbad">חדש</i>':''}</button>`).join('')}</div></div>`}
+
+function hLplan(){const o=lab(),back=`<button class="g s back" data-a="h-go" data-v="lab">→ המעבדה</button>`;
+ if(!o.plan)return `<div class="wrap lab">${back}<div class="ah"><h1>מתכנן אימונים</h1></div>
+  <div class="card obq"><span class="lbl">מה המטרה?</span>${chipsOne('goal',LGOAL,o.goal)}
+  <span class="lbl">כמה זמן?</span>${chipsOne('len',{45:'45 דק׳',60:'שעה',90:'שעה וחצי',120:'שעתיים'},o.len)}
+  <span class="lbl">איפה?</span>${chipsOne('pl',LPL,o.pl)}
+  <span class="lbl">רמה</span>${chipsOne('lvl',LLV,o.lvl)}
+  <span class="lbl">איזה ציוד יש? (אפשר כמה, או כלום)</span><div class="chips obch">${Object.entries(LEQ).map(([k,l])=>{const on=o.eq.includes(k);return `<button class="${on?'on':''}" aria-pressed="${on}" data-a="h-leq" data-v="${k}">${l}</button>`}).join('')}</div>
+  <label class="lbl" for="lpn">כמה חניכים?</label><input id="lpn" data-lab="n" type="number" inputmode="numeric" min="1" max="150" value="${o.n}"></div>
+  <button class="p wide lgo" data-a="h-lbuild">לבנות אימון</button></div>`;
+ const R=planRows(o.plan);
+ return `<div class="wrap lab">${back}<div class="ah"><small>${LGOAL[o.goal]} · ${LPL[o.pl]} · ${o.n} חניכים</small><h1>אימון של ${o.len} דקות</h1></div>
+ <ol class="ltime">${R.map(r=>`<li class="${r.kind==='עיקר'?'main':''}"><div class="lt"><b dir="ltr">${r.from}–${r.to}</b><small>${r.kind} · ${r.b.min} דק׳</small></div><div class="sp"><b>${esc(r.x.n)}</b><p>${esc(r.x.d)}</p>${groupsLine(r.x,o.n)?`<span class="tag">${groupsLine(r.x,o.n)}</span>`:''}${(r.x.eq||[]).map(e=>`<span class="tag">${LEQ[e]}</span>`).join('')}</div>${r.kind==='עיקר'?`<button class="s g lsw" data-a="h-lswap" data-i="${r.i-1}" aria-label="להחליף את ${esc(r.x.n)}" title="להחליף"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></button>`:''}</li>`).join('')}</ol>
+ <div class="row lpact"><button class="g sp" data-a="h-lagain">גרסה אחרת</button><button class="g sp" data-a="h-ledit">לשנות הגדרות</button></div>
+ <div class="row lpact"><button class="p sp" data-a="h-lsave">לשמור</button><a class="wa sp" href="https://wa.me/?text=${encodeURIComponent(planText(o))}" target="_blank" rel="noopener">לשלוח בווטסאפ</a></div>
+ ${(()=>{const up=HUB.sched.filter(s=>s.status!=='off'&&sessT(s)>=Date.now()-36e5*3).sort((a,b)=>sessT(a)-sessT(b)).slice(0,3);return up.length?`<div class="sec">להצמיד לאימון בלוח</div><div class="chips obch">${up.map(s=>`<button data-a="h-lattach" data-id="${esc(s.id)}">${esc(s.date)}${s.time?' '+esc(s.time):''}</button>`).join('')}</div>`:''})()}</div>`}
+
+/* test day */
+const LTESTS={run3:{n:'3 ק״מ',u:'דק׳:שנ׳',time:1,low:1},run2:{n:'2 ק״מ',u:'דק׳:שנ׳',time:1,low:1},sprint:{n:'ספרינט 100 מ׳',u:'שניות',low:1,dec:1},pull:{n:'מתח',u:'חזרות'},push:{n:'שכיבות סמיכה בדקה',u:'חזרות'},sit:{n:'בטן בדקה',u:'חזרות'},plank:{n:'פלאנק',u:'דק׳:שנ׳',time:1}};
+const tdef=(t,k)=>LTESTS[k]||(t.custom&&t.custom[k])||{n:k,u:''};
+const lfmtT=s=>Math.floor(s/60)+':'+p2(Math.round(s%60));
+const fmtV=(d,v)=>v==null||v===''?'—':d.time?lfmtT(v):String(v);
+function parseV(d,s){s=String(s||'').trim();if(!s)return null;if(d.time){let m=s.match(/^(\d{1,2})[:.,](\d{1,2})$/);if(!m){const z=s.replace(/\D/g,'');if(z.length>=3)m=[0,z.slice(0,-2),z.slice(-2)];else if(z)return +z*60;else return null}const v=+m[1]*60+ +m[2];return +m[2]<60?v:null}
+ const v=+s.replace(',','.');return Number.isFinite(v)&&v>=0?(d.dec?Math.round(v*100)/100:Math.round(v)):null}
+function prevVal(t,row,k){const T=arr(HUB.labTests).filter(x=>x.id!==t.id&&x.ts<t.ts).sort((a,b)=>b.ts-a.ts);for(const x of T){const r=x.rows.find(z=>row.pid?z.pid===row.pid:!z.pid&&z.num===row.num);if(r&&r.v[k]!=null)return r.v[k]}return null}
+function newTest(){const P=ROSTER.people.filter(p=>p.active!==false).sort((a,b)=>a.name.localeCompare(b.name,'he'));
+ return {id:rid(),ts:Date.now(),date:today(),name:'',tests:['run3','pull'],custom:{},rows:P.length?P.map(p=>({pid:p.pid,name:p.name,v:{}})):Array.from({length:Math.max(5,lab().n||15)},(_,i)=>({num:i+1,name:'',v:{}})),cur:'run3',stage:'set'}}
+function curTest(){return UI.lt||null}
+function hLtest(){const t=curTest(),back=`<button class="g s back" data-a="h-go" data-v="lab">→ המעבדה</button>`;if(!t)return hLab();
+ if(t.stage==='set')return `<div class="wrap lab">${back}<div class="ah"><h1>יום מבחנים</h1><p class="hint">בוחרים מבחנים, ואז רושמים מבחן אחד בכל פעם, כמו בתחנה.</p></div>
+  <div class="card obq"><label class="lbl" for="ltn">שם (לא חובה)</label><input id="ltn" data-lt="name" value="${esc(t.name)}" maxlength="40" placeholder="למשל: מבחן אמצע עונה">
+  <span class="lbl">אילו מבחנים?</span><div class="chips obch">${Object.entries(LTESTS).concat(Object.entries(t.custom)).map(([k,d])=>{const on=t.tests.includes(k);return `<button class="${on?'on':''}" aria-pressed="${on}" data-a="h-ltt" data-v="${esc(k)}">${esc(d.n)}</button>`}).join('')}</div>
+  <details class="lcus"><summary>+ מבחן משלך</summary><div class="lcusb"><input id="lcn" maxlength="30" placeholder="שם המבחן, למשל: זחילה 20 מ׳"><input id="lcu" maxlength="12" placeholder="יחידה, למשל: שניות">
+  <label class="lchk"><input type="checkbox" id="lcl"> פחות זה יותר טוב (זמן)</label><button class="g" data-a="h-ltcus">להוסיף</button></div></details>
+  <p class="hint">${t.rows[0]&&t.rows[0].pid?plural(t.rows.length,'חניך אחד','חניכים')+' מרשימת החניכים':'אין עדיין רשימת חניכים, אז רושמים לפי מספרים. אפשר להוסיף שורות.'}</p></div>
+  <button class="p wide lgo" data-a="h-ltgo" ${t.tests.length?'':'disabled'}>להתחיל לרשום</button></div>`;
+ const tabs=`<div class="seg lseg">${t.tests.map(k=>`<button class="${t.cur===k?'on':''}" data-a="h-ltcur" data-v="${esc(k)}">${esc(tdef(t,k).n)}</button>`).join('')}<button class="${t.cur==='_r'?'on':''}" data-a="h-ltcur" data-v="_r">תוצאות</button></div>`;
+ if(t.cur==='_r'){const sec=t.tests.map(k=>{const d=tdef(t,k),L=t.rows.filter(r=>r.v[k]!=null).sort((a,b)=>d.low?a.v[k]-b.v[k]:b.v[k]-a.v[k]);if(!L.length)return '';
+   const avg=L.reduce((s,r)=>s+r.v[k],0)/L.length,imp=L.filter(r=>{const p=prevVal(t,r,k);return p!=null&&(d.low?r.v[k]<p:r.v[k]>p)}).length;
+   return `<div class="card lres"><div class="row"><b class="sp">${esc(d.n)}</b><span class="tag">ממוצע ${fmtV(d,d.time?Math.round(avg):Math.round(avg*10)/10)}</span>${imp?`<span class="tag up">${imp} השתפרו</span>`:''}</div>
+   <ol>${L.map((r,i)=>{const p=prevVal(t,r,k),df=p==null?null:r.v[k]-p,good=df!=null&&(d.low?df<0:df>0);return `<li><i>${i+1}</i><span class="sp">${esc(r.name||'מספר '+r.num)}</span><b>${fmtV(d,r.v[k])}</b>${df?`<small class="${good?'up':'dn'}">${df>0?'+':'−'}${d.time?lfmtT(Math.abs(df)):Math.round(Math.abs(df)*100)/100}</small>`:''}</li>`}).join('')}</ol></div>`}).join('');
+  return `<div class="wrap lab">${back}<div class="ah"><small>${esc(t.date)}</small><h1>${esc(t.name||'יום מבחנים')}</h1></div>${tabs}${sec||'<div class="empty">עוד אין תוצאות.</div>'}
+  <div class="row lpact"><button class="p sp" data-a="h-ltsave">לשמור</button><a class="wa sp" href="https://wa.me/?text=${encodeURIComponent(testMsg(t))}" target="_blank" rel="noopener">סיכום לקבוצה</a></div><p class="hint">הסיכום לקבוצה כולל ממוצעים ושיפורים, בלי שמות ובלי תוצאות אישיות.</p></div>`}
+ const k=t.cur,d=tdef(t,k),done=t.rows.filter(r=>r.v[k]!=null).length;
+ return `<div class="wrap lab">${back}<div class="ah"><small>${done} מתוך ${t.rows.length} · ${esc(d.u)}</small><h1>${esc(d.n)}</h1></div>${tabs}
+ <div class="lrows">${t.rows.map((r,i)=>{const p=prevVal(t,r,k);return `<label class="lrw"><span class="sp"><b>${esc(r.name||'מספר '+r.num)}</b>${p!=null?`<small>בפעם הקודמת ${fmtV(d,p)}</small>`:''}</span><input data-ltv="${i}" inputmode="${d.time?'numeric':'decimal'}" value="${r.v[k]!=null?fmtV(d,r.v[k]):''}" placeholder="${d.time?'13:45':'—'}" enterkeyhint="next" aria-label="${esc(d.n)} ${esc(r.name||'מספר '+r.num)}"></label>`}).join('')}</div>
+ ${t.rows[0]&&!t.rows[0].pid?`<button class="g wide" data-a="h-ltrow">+ עוד שורה</button>`:''}
+ <button class="p wide lgo" data-a="h-ltnext">${t.tests.indexOf(k)<t.tests.length-1?'למבחן הבא':'לתוצאות'}</button></div>`}
+function testMsg(t){return `${t.name||'יום מבחנים'}, ${t.date}\n`+t.tests.map(k=>{const d=tdef(t,k),L=t.rows.filter(r=>r.v[k]!=null);if(!L.length)return '';const avg=L.reduce((s,r)=>s+r.v[k],0)/L.length,imp=L.filter(r=>{const p=prevVal(t,r,k);return p!=null&&(d.low?r.v[k]<p:r.v[k]>p)}).length;
+ return `${d.n}: ממוצע ${fmtV(d,d.time?Math.round(avg):Math.round(avg*10)/10)}${imp?`, ${imp} השתפרו מהפעם הקודמת`:''}`}).filter(Boolean).join('\n')+'\n\nכל הכבוד לכולם 💪'}
+
+/* ---------- render ---------- */
+const _hRenderLab=hRender;
+hRender=function(){if(!['lab','lplan','ltest'].includes(UI.hv))return _hRenderLab();const tabs=$('#tabs');$('#dock').innerHTML='';document.body.classList.remove('dock');
+ $('#app').innerHTML=(UI.hv==='lab'?hLab()+pubBar():UI.hv==='lplan'?hLplan():hLtest());$('#top').innerHTML=hTop();tabs.hidden=false;tabs.innerHTML=hTabs();tabs.classList.add('htabs');renderSheet()};
+/* the lab takes the place of "תוכן" in the tabs; content lives inside it */
+{const i=HTABS.findIndex(t=>t[0]==='content');if(i>=0)HTABS[i]=['lab','מעבדה','<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>']}
+HGRP.lab=['lab','lplan','ltest','content','edit','posts','rules','see','publish','weeks','plans'];HGRP.dash=['dash'];
+Object.assign(HTITLE,{lab:'המעבדה',lplan:'מתכנן אימונים',ltest:'יום מבחנים'});
+/* home: no more "כל הכלים" drawer, one card into the lab */
+const _hDashLab=hDash;
+hDash=function(){const h=_hDashLab(),tp=document.createElement('template');tp.innerHTML=h;const R=tp.content,d=R.querySelector('details.dtools');
+ const card=document.createElement('button');card.className='card llink';card.dataset.a='h-go';card.dataset.v='lab';card.innerHTML='<span class="sp"><b>המעבדה</b><small>מתכנן אימונים, יום מבחנים, סימולציית גיבוש וכל הכלים</small></span><span class="lar" aria-hidden="true">←</span>';
+ if(d)d.replaceWith(card);else{const w=R.querySelector('.wrap');if(w)w.appendChild(card)}
+ R.querySelectorAll('.sec').forEach(s=>{if(/כל הכלים/.test(s.textContent)){const n=s.nextElementSibling;if(n&&n.classList.contains('htiles'))n.remove();s.remove()}});return tp.innerHTML};
+
+/* ---------- actions ---------- */
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;
+ if(t.dataset.lab&&UI.lab){UI.lab.n=aClamp(Math.round(+t.value||1),1,150)}
+ else if(t.dataset.lt&&UI.lt)UI.lt[t.dataset.lt]=t.value.slice(0,40)});
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.ltv==null||!UI.lt)return;const T=UI.lt,r=T.rows[+t.dataset.ltv],d=tdef(T,T.cur),v=parseV(d,t.value);
+ if(t.value.trim()&&v==null){t.classList.add('bad');toast(d.time?'זמן בפורמט 13:45':'מספר בלבד');return}t.classList.remove('bad');
+ if(v==null)delete r.v[T.cur];else{r.v[T.cur]=v;t.value=fmtV(d,v)}const sm=document.querySelector('.ah small');if(sm)sm.textContent=`${T.rows.filter(x=>x.v[T.cur]!=null).length} מתוך ${T.rows.length} · ${d.u}`});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||!t.dataset||t.dataset.ltv==null)return;e.preventDefault();const n=document.querySelector(`[data-ltv="${+t.dataset.ltv+1}"]`);t.dispatchEvent(new Event('change',{bubbles:true}));if(n)n.focus();else t.blur()});
+function saveTest(t){const z=JSON.parse(JSON.stringify(t));delete z.stage;delete z.cur;HUB.labTests=[z,...arr(HUB.labTests).filter(x=>x.id!==z.id)].slice(0,40);hSave()}
+const LABA={
+ 'h-lplan':()=>{lab();UI.hv='lplan';UI.sheet=null;scrollTo(0,0)},
+ 'h-lq':d=>{const o=lab();o[d.k]=d.k==='len'?+d.v:d.v},
+ 'h-leq':d=>{const o=lab(),i=o.eq.indexOf(d.v);if(i<0)o.eq.push(d.v);else o.eq.splice(i,1)},
+ 'h-lbuild':()=>{const o=lab();o.seed=(o.seed||1);o.plan=lbuildPlan(o);scrollTo(0,0)},
+ 'h-lagain':()=>{const o=lab();o.seed++;o.plan=lbuildPlan(o)},
+ 'h-ledit':()=>{lab().plan=null},
+ 'h-lswap':d=>{const o=lab(),p=o.plan,b=p.blocks[+d.i];if(!b)return;const have=new Set(p.blocks.map(x=>x.id)),c=DRILLS.filter(x=>!x.k&&drillOk(x,o)&&!have.has(x.id));
+  if(!c.length){toast('אין עוד תרגיל שמתאים לציוד ולמקום');return 'skip'}const pref=c.filter(x=>o.goal==='mix'||(x.g||[]).includes(o.goal)),L=pref.length?pref:c;b.id=L[(o.seed+(+d.i)+(b.sw=(b.sw||0)+1))%L.length].id},
+ 'h-lsave':()=>{const o=lab(),title=`${LGOAL[o.goal]}, ${o.len} דקות`;HUB.labPlans=[{id:rid(),date:today(),title,o:{goal:o.goal,len:o.len,eq:o.eq.slice(),pl:o.pl,lvl:o.lvl,n:o.n,seed:o.seed},plan:JSON.parse(JSON.stringify(o.plan))},...arr(HUB.labPlans)].slice(0,30);hSave();toast('האימון נשמר במעבדה')},
+ 'h-lpopen':d=>{const p=arr(HUB.labPlans).find(x=>x.id===d.id);if(!p)return;UI.lab=Object.assign({},p.o,{eq:p.o.eq.slice(),plan:JSON.parse(JSON.stringify(p.plan))});UI.hv='lplan';scrollTo(0,0)},
+ 'h-lattach':d=>{const s=HUB.sched.find(x=>x.id===d.id),o=lab();if(!s)return;s.note=(planText(o)).slice(0,1500);s.focus=s.focus||LGOAL[o.goal];hSave();toast(`הוצמד לאימון של ${s.date}. החניכים יראו אחרי שתשלח עדכון`)},
+ 'h-lsim':()=>{if(!hasData(S)&&PROG[HUB.profile.prog])S.prog=HUB.profile.prog;UI.hub=false;UI.sheet=null;scrollTo(0,0)},
+ 'h-ltest':()=>{UI.lt=newTest();UI.hv='ltest';UI.sheet=null;scrollTo(0,0)},
+ 'h-ltopen':d=>{const x=arr(HUB.labTests).find(z=>z.id===d.id);if(!x)return;UI.lt=Object.assign(JSON.parse(JSON.stringify(x)),{stage:'go',cur:'_r'});UI.hv='ltest';scrollTo(0,0)},
+ 'h-ltt':d=>{const t=UI.lt,i=t.tests.indexOf(d.v);if(i<0)t.tests.push(d.v);else t.tests.splice(i,1)},
+ 'h-ltcus':()=>{const t=UI.lt,n=(($('#lcn')||{}).value||'').trim().slice(0,30),u=(($('#lcu')||{}).value||'').trim().slice(0,12),low=!!($('#lcl')||{}).checked;if(n.length<2){toast('צריך שם למבחן');return 'skip'}
+  const k='c'+rid().slice(0,6),tm=low&&/דק|:/.test(u);t.custom[k]={n,u,low,time:tm?1:0,dec:1};t.tests.push(k)},
+ 'h-ltgo':()=>{const t=UI.lt;if(!t.tests.length)return 'skip';t.stage='go';t.cur=t.tests[0];scrollTo(0,0);setTimeout(()=>{const i=$('[data-ltv="0"]');if(i&&!('ontouchstart' in window))i.focus()},60)},
+ 'h-ltcur':d=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.ltv!=null)a.dispatchEvent(new Event('change',{bubbles:true}));UI.lt.cur=d.v;saveTest(UI.lt)},
+ 'h-ltnext':()=>{const a=document.activeElement;if(a&&a.dataset&&a.dataset.ltv!=null)a.dispatchEvent(new Event('change',{bubbles:true}));const t=UI.lt,i=t.tests.indexOf(t.cur);t.cur=i<t.tests.length-1?t.tests[i+1]:'_r';saveTest(t);scrollTo(0,0)},
+ 'h-ltrow':()=>{const t=UI.lt;t.rows.push({num:t.rows.length+1,name:'',v:{}})},
+ 'h-ltsave':()=>{saveTest(UI.lt);toast('נשמר במעבדה');UI.hv='lab';scrollTo(0,0)}};
+Object.assign(HA,LABA);Object.assign(TA,LABA);
+const _migrateHubLab=migrateHub;migrateHub=function(h){const x=_migrateHubLab(h);x.labPlans=arr(x.labPlans).filter(p=>isObj(p)&&isObj(p.plan)&&isObj(p.o)).slice(0,30);x.labTests=arr(x.labTests).filter(t=>isObj(t)&&Array.isArray(t.rows)&&Array.isArray(t.tests)).slice(0,40);return x};
+HUB.labPlans=arr(HUB.labPlans);HUB.labTests=arr(HUB.labTests);
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
