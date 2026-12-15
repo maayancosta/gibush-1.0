@@ -1346,6 +1346,29 @@ ul.wwhy li{margin:2px 0}
  box-shadow:0 8px 18px -8px var(--glow);animation:cpop .5s var(--spring) .3s both}
 .jfab span{font-size:24px;line-height:1;font-weight:500}
 .sh .in{touch-action:pan-y}
+
+/* ---------- big groups ---------- */
+.stepper .bstep{min-width:48px;font-size:14px;font-weight:700;color:var(--mut)}
+.run .pad[data-big] {gap:5px}
+.run .pad[data-big] button{min-height:46px;font-size:19px;border-radius:10px}
+.run .pad[data-big] button .ps{font-size:10px}
+/* type an arrival number */
+.bkey{display:flex;gap:8px;margin:0 0 10px;position:sticky;top:calc(var(--toph,64px) + 4px);z-index:3;background:var(--bg);padding:6px 0}
+.bkey input{flex:1;min-width:0;font-size:24px;font-weight:700;text-align:center;letter-spacing:.06em;min-height:54px;border-radius:14px}
+.bkey button{min-width:96px;min-height:54px;font-size:18px}
+/* teams */
+.bteamb{white-space:nowrap}
+.bkc button{display:grid;justify-items:center;gap:0;min-width:58px;padding:6px 10px;font-weight:800;font-size:17px}
+.bkc button small{font-size:10.5px;font-weight:500;color:var(--mut)}
+.bkc button.on small{color:inherit;opacity:.85}
+.bteams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.bteam{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;border-top:4px solid hsl(var(--h) 55% 48%)}
+.bteam b{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin-bottom:6px}
+.bteam b small{color:var(--mut);font-weight:600}
+.bteam>div{display:flex;flex-wrap:wrap;gap:5px}
+.bteam span{display:inline-grid;justify-items:center;min-width:34px;padding:3px 6px;border-radius:8px;background:var(--bg2);font-weight:700;font-size:15px;line-height:1.15}
+.bteam span i{font-style:normal;font-weight:500;font-size:10px;color:var(--mut);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#btwa{display:flex;align-items:center;justify-content:center;text-decoration:none}
 </style>
 </head>
 <body>
@@ -4799,7 +4822,7 @@ hSheet=function(){if(UI.sheet!=='h-grp')return _hSheetCob2();const sh=$('#sh'),e
  <label class="lbl" for="cgt">באיזו שעה?</label><input id="cgt" data-cg="t" value="${esc(t0)}" inputmode="numeric" placeholder="17:30">
  ${L('כמה זמן אימון?',`<div class="chips obch">${[45,60,90,120].map(m=>`<button class="${m0===m?'on':''}" data-a="h-cgq" data-k="min" data-v="${m}">${FMT.csoloMax(m)}</button>`).join('')}</div>`)}
  <label class="lbl" for="cgp">איפה?</label><input id="cgp" data-cg="place" value="${esc(g.place)}" maxlength="80" placeholder="למשל: פארק הירקון, ליד המגרש">
- ${L('כמה חניכים בקבוצה?',slider('count',g.count,{r:[1,60,1],f:'gcount',attr:'cgr',unk:'לא בטוח',unkA:'h-cgunk',mid:15,label:'מספר חניכים'}))}
+ ${L('כמה חניכים בקבוצה?',slider('count',g.count,{r:[1,150,1],f:'gcount',attr:'cgr',unk:'לא בטוח',unkA:'h-cgunk',mid:15,label:'מספר חניכים'}))}
  ${L('גילאים',`<div class="chips obch">${Object.entries(GAGEN).map(([k,l])=>`<button class="${g.age===k?'on':''}" data-a="h-cgq" data-k="age" data-v="${k}">${l}</button>`).join('')}</div>`)}
  ${L('רמה',`<div class="chips obch">${Object.entries(GLVLN).map(([k,l])=>`<button class="${g.level===k?'on':''}" data-a="h-cgq" data-k="level" data-v="${k}">${l}</button>`).join('')}</div>`)}
  <label class="lbl" for="cgg">מתי הגיבוש הקרוב של הקבוצה? (לא חובה)</label><input id="cgg" data-cg="gdate" value="${esc(g.gdate||'')}" inputmode="numeric" placeholder="למשל: 15.01.27">
@@ -5121,7 +5144,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261209134958',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215165148',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5636,6 +5659,76 @@ tJournal=function(){let h=_tJournalS2();
  let seen='';try{seen=localStorage.getItem(KJH)||''}catch(e){}
  if(seen)h=h.replace(/<p class="hint jhint">[^<]*<\/p>/,'');else if(/jhint/.test(h)){try{localStorage.setItem(KJH,'1')}catch(e){}}
  return h};
+/* ---------- big groups: up to 150 people, type an arrival number instead of hunting for it, and split into balanced teams ---------- */
+const BIGMAX=150;
+/* participants: up to 150, with ±10 */
+A['n+']=()=>{S.n=Math.min(BIGMAX,S.n+1)};
+A['n+10']=()=>{S.n=Math.min(BIGMAX,S.n+10)};
+A['n-10']=()=>{S.n=Math.max(1,S.n-10)};
+const _detB=detailsCard;
+detailsCard=function(){let h=_detB();
+ h=h.replace('<button class="g" data-a="n-" aria-label="פחות">−</button>','<button class="g bstep" data-a="n-10" aria-label="פחות 10">−10</button><button class="g" data-a="n-" aria-label="פחות">−</button>');
+ h=h.replace(/(<button class="g" data-a="n\+" aria-label="[^"]*">\+<\/button>)/,'$1<button class="g bstep" data-a="n+10" aria-label="עוד 10">+10</button>');
+ return h};
+/* a big pad keeps tappable buttons and scrolls instead of shrinking */
+padAttr=function(off){const n=S.n;if(n<=60){const c=n>30?7:n>24?6:n>16?5:4,r=Math.ceil(n/c);return `style="--c:${c};--r:${r};--off:${off}px"`}
+ const c=n>100?10:8;return `style="--c:${c};--r:${Math.ceil(n/c)};--off:${off}px;--bh:46px" data-big="1"`};
+
+/* order acts with many people: type the number that arrived */
+function bigKey(a){if(S.n<=30||a.k!=='order')return '';
+ return `<form class="bkey" data-bkey="1" onsubmit="return false"><input id="bkn" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="מספר שהגיע" aria-label="מספר שהגיע">
+ <button class="p" data-a="bkadd" type="button">הגיע</button></form>`}
+A['bkadd']=()=>{const i=$('#bkn'),n=i?+i.value:0;UI.bkf=true;if(!n){return 'skip'}
+ if(n<1||n>S.n){toast(`אין מספר ${n}. יש ${S.n} משתתפים`);i.value='';return 'skip'}
+ if(isOut(n)){toast(`${n} ${ST[S.st[n].t].l}`);i.value='';return 'skip'}
+ const a=act(),list=a.rounds[a.ri].nums;if(list.includes(n)){toast(`${n} כבר נרשם במקום ${list.indexOf(n)+1}`);i.value='';return 'skip'}
+ A.tap({n:String(n)});flash(String(n),'מקום '+(list.indexOf(n)+1))};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='bkn'){e.preventDefault();const b=document.querySelector('[data-a="bkadd"]');if(b)b.click()}});
+
+/* ===== teams ===== */
+function sesScore(){/* lower is better: average relative place in arrival orders, plus counts in score acts */
+ const sum={},cnt={};const add=(n,v)=>{sum[n]=(sum[n]||0)+v;cnt[n]=(cnt[n]||0)+1};
+ S.acts.forEach(a=>{if(a.k==='order')(a.rounds||[]).forEach(r=>{const L=r.nums.length;if(L<2)return;r.nums.forEach((n,i)=>add(n,i/(L-1)))});
+  if(a.k==='score'){const v=Object.entries(a.scores||{}).filter(([,x])=>filled(x)).map(([n,x])=>[+n,parseFloat(x)]).filter(([,x])=>!isNaN(x));
+   const mx=Math.max(...v.map(x=>x[1]),0);if(mx>0)v.forEach(([n,x])=>add(n,1-x/mx))}});
+ const out={};Object.keys(sum).forEach(n=>out[n]=sum[n]/cnt[n]);return out}
+function rnd(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function makeTeams(k,mode,seed){const R=rnd(seed),ppl=nums().filter(n=>!isOut(n)),sc=sesScore(),has=Object.keys(sc).length>0&&mode==='bal';
+ let L=ppl.map(n=>({n,s:has?(sc[n]!=null?sc[n]:.6)+R()*.08:R()}));L.sort((a,b)=>a.s-b.s);
+ const T=Array.from({length:k},()=>[]);L.forEach((x,i)=>{const r=Math.floor(i/k),j=i%k;T[r%2?k-1-j:j].push(x.n)});
+ return {k,mode:has?'bal':'rnd',teams:T.map(t=>t.sort((a,b)=>a-b))}}
+const bName=n=>{const m=ROSTER.maps[String(S.sid)]||{},pid=m[n],p=pid&&ROSTER.people.find(x=>x.pid===pid);return p?p.name:''};
+function teamsText(o){return `*חלוקה לצוותים${S.group?' · '+S.group:''}*\n${S.date}\n\n`+o.teams.map((t,i)=>`*צוות ${i+1}* (${t.length}): ${t.map(n=>{const nm=bName(n);return nm?`${n} ${nm}`:n}).join(', ')}`).join('\n')}
+function teamsSheet(){const sh=$('#sh'),el=$('#shin');sh.classList.add('open');
+ const act=nums().filter(n=>!isOut(n)).length,k=UI.bk||Math.max(2,Math.min(10,Math.round(act/6))),mode=UI.bm||'bal',o=makeTeams(k,mode,UI.bseed||7);UI.bt=o;
+ const K=[2,3,4,5,6,8,10,12].filter(x=>x<=Math.max(2,act));
+ el.innerHTML=`<div class="grab"></div><div class="row"><h2 class="sp">חלוקה לצוותים</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <p class="hint" style="margin:0 0 10px">${act} משתתפים פעילים${act<nums().length?` (בלי ${nums().length-act} שפרשו)`:''}</p>
+ <span class="lbl">כמה צוותים?</span><div class="chips bkc">${K.map(x=>`<button class="${x===k?'on':''}" data-a="h-btk" data-k="${x}">${x}<small>${Math.floor(act/x)}${act%x?'–'+Math.ceil(act/x):''} בצוות</small></button>`).join('')}</div>
+ <span class="lbl" style="margin-top:12px">איך לחלק?</span><div class="seg"><button class="${mode==='bal'?'on':''}" data-a="h-btm" data-k="bal">מאוזן לפי התוצאות</button><button class="${mode==='rnd'?'on':''}" data-a="h-btm" data-k="rnd">אקראי</button></div>
+ ${mode==='bal'&&o.mode!=='bal'?'<p class="hint">עוד אין תוצאות באימון הזה, אז החלוקה אקראית. אחרי האקט הראשון היא תתאזן לפי הביצועים.</p>':mode==='bal'?'<p class="hint">החזקים והחלשים מתחלקים שווה בין הצוותים, לפי האקטים שכבר נרשמו היום.</p>':''}
+ <div class="bteams">${o.teams.map((t,i)=>`<div class="bteam" style="--h:${(i*47)%360}"><b>צוות ${i+1}<small>${t.length}</small></b><div>${t.map(n=>{const nm=bName(n);return `<span${nm?` title="${esc(nm)}"`:''}>${n}${nm?`<i>${esc(nm.split(' ')[0])}</i>`:''}</span>`}).join('')}</div></div>`).join('')}</div>
+ <div class="row" style="margin-top:14px;gap:8px"><button class="g" data-a="h-btre">לערבב שוב</button><a class="wa sp" id="btwa" href="https://wa.me/?text=${encodeURIComponent(teamsText(o))}" target="_blank" rel="noopener">לשלוח בווטסאפ</a></div>
+ <button class="g" style="width:100%;margin-top:8px" data-a="h-btsave">לשמור את החלוקה לאימון</button>`}
+const _hSheetB=hSheet;
+hSheet=function(){if(UI.sheet!=='h-teams')return _hSheetB();teamsSheet()};
+const BTA={
+ 'h-teams':()=>{UI.sheet='h-teams';UI.bseed=UI.bseed||7},
+ 'h-btk':d=>{UI.bk=+d.k},
+ 'h-btm':d=>{UI.bm=d.k},
+ 'h-btre':()=>{UI.bseed=(UI.bseed||7)+1;buzz(8)},
+ 'h-btsave':()=>{const o=UI.bt;if(!o)return;S.teams={k:o.k,mode:o.mode,teams:o.teams,at:Date.now()};save();UI.sheet=null;toast('החלוקה נשמרה לאימון הזה')}};
+Object.assign(HA,BTA);Object.assign(TA,BTA);
+
+/* the team button sits in the act header; saved teams show as a line */
+const _vRunB=vRun;
+vRun=function(){let h=_vRunB();if(!S.acts.length||S.picking)return h;const a=act();
+ if(S.n>=8)h=h.replace(/(<button class="s g" data-a="notes">)/,`<button class="s g bteamb" data-a="h-teams" aria-label="חלוקה לצוותים">צוותים${S.teams?' · '+S.teams.k:''}</button>$1`);
+ const k=bigKey(a);if(k)h=h.replace(/(<div class="pad[^"]*" id="pad")/,k+'$1');
+ return h};
+/* keep the number field focused after each entry */
+const _renderB=render;
+render=function(){_renderB();if(UI.bkf){UI.bkf=false;const i=$('#bkn');if(i){i.value='';i.focus({preventScroll:true})}}};
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
