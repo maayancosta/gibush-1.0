@@ -1413,10 +1413,16 @@ a.wa.wide{display:flex;justify-content:center;align-items:center;text-decoration
 .ovpain{border-color:#F3C2BC;background:#FFF7F6}.ovpain b{display:block;color:var(--bad)}
 .ovj small{display:block;color:var(--mut);margin-bottom:4px}.ovj p{margin:4px 0}
 .lgout{color:var(--bad);margin-top:18px}
-.lockw{min-height:70vh;display:grid;place-items:center}
-.lockc{text-align:center;max-width:320px;width:100%}
-.lockc h1{margin:14px 0 6px}.lockc p{color:var(--mut);margin:0 0 8px}
 .lockm{display:inline-block;width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--acc) 12%,#fff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C8A12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/32px no-repeat}
+
+.gate{min-height:86vh;display:grid;place-items:center;padding-top:20px}
+.gatec{width:100%;max-width:380px}
+.gatec>h1{margin:14px 0 2px;font-size:30px}.gatec>p{color:var(--mut);margin:0 0 18px}
+.gatem{display:inline-block;width:64px;height:64px;border-radius:18px;background:var(--acc) url("gibush-192.png") center/cover no-repeat;box-shadow:0 10px 24px -10px var(--glow)}
+.gtab{margin-bottom:6px}
+.gform input{font-size:17px}
+.gsw{text-align:center;margin-top:14px}
+.clok{color:var(--acc);font-weight:600;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -5193,7 +5199,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215175144',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215180343',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5973,22 +5979,68 @@ TA['t-rswok']=TA['t-rsw'];
 {const _sr=TA['t-setrole'];TA['t-setrole']=d=>{if(d.r!==GAPP){location.href=otherApp();return 'skip'}return _sr(d)}}
 /* a coach invite opened in the trainee app (or the other way round) moves to the right app */
 
-/* ---- log out: leaves the account and locks the app on this phone; what is saved stays ---- */
-const KOUT='gibush-out-'+GAPP;
-const isLoggedOut=()=>{try{return localStorage.getItem(KOUT)==='1'}catch(e){return false}};
-function logoutSheetHTML(){return `<div class="grab"></div><h2>להתנתק?</h2><p class="hint">${signedIn()?'תצא מהחשבון. ':''}מה ששמור בטלפון נשאר, וכשתתחבר שוב הכול יחכה לך.</p>
+/* ---- an account is required: sign in or create one; the phone remembers you until you log out ---- */
+const GATE=cloudOn()&&!(navigator.webdriver&&!/[?&]sb=/.test(location.search));
+const ga=()=>UI.ga||(UI.ga={tab:'in'});
+const AERR=m=>/invalid login/i.test(m)?'האימייל או הסיסמה לא נכונים':/already registered|already exists/i.test(m)?'יש כבר חשבון עם האימייל הזה. אפשר להתחבר':
+ /at least 6|weak/i.test(m)?'הסיסמה צריכה להיות לפחות 6 תווים':/not confirmed/i.test(m)?'צריך לאשר את האימייל לפני הכניסה':/rate limit/i.test(m)?'יותר מדי ניסיונות. נסה שוב בעוד כמה דקות':/fetch|network|abort/i.test(m)?'אין חיבור לאינטרנט':m;
+function gateHTML(){const g=ga(),inn=g.tab==='in',coach=GAPP==='coach';
+ if(g.wipe)return `<div class="wrap gate"><div class="gatec"><span class="lockm" aria-hidden="true"></span><h1>חשבון אחר</h1>
+  <p>בטלפון הזה שמורים נתונים של חשבון אחר. כדי להמשיך עם החשבון שלך, הם יימחקו מהטלפון. הם לא נמחקים מהחשבון ההוא.</p>
+  <button class="d wide" data-a="c-gwipe">למחוק מהטלפון ולהמשיך</button><button class="g wide" data-a="c-gcancel">ביטול</button></div></div>`;
+ return `<div class="wrap gate"><div class="gatec"><span class="gatem" aria-hidden="true"></span><h1>${coach?'גיבוש מאמן':'גיבוש'}</h1><p>${coach?'ניהול הקבוצה, הרישום והחניכים':'האימונים, היומן וההתקדמות שלך'}</p>
+ <div class="seg gtab" role="tablist"><button class="${inn?'on':''}" role="tab" aria-selected="${inn}" data-a="c-gtab" data-k="in">התחברות</button><button class="${!inn?'on':''}" role="tab" aria-selected="${!inn}" data-a="c-gtab" data-k="up">חשבון חדש</button></div>
+ <form class="gform" onsubmit="return false">
+ ${!inn?`<label class="lbl" for="gname">שם מלא</label><input id="gname" autocomplete="name" maxlength="60" data-ga="name" value="${esc(g.name||'')}">`:''}
+ <label class="lbl" for="gmail">אימייל</label><input id="gmail" type="email" inputmode="email" autocomplete="email" dir="ltr" data-ga="email" value="${esc(g.email||CS.email||'')}">
+ <label class="lbl" for="gpass">סיסמה</label><input id="gpass" type="password" autocomplete="${inn?'current-password':'new-password'}" dir="ltr" data-ga="pass" minlength="6" value="${esc(g.pass||'')}">
+ ${!inn?'<p class="hint" style="margin:4px 0 0">לפחות 6 תווים</p>':''}
+ ${g.err?`<p class="clerr" role="alert">${esc(g.err)}</p>`:''}${g.msg?`<p class="clok" role="status">${esc(g.msg)}</p>`:''}
+ <button class="p wide" data-a="c-gauth" ${g.busy?'disabled':''}>${g.busy?'רגע…':inn?'להתחבר':'ליצור חשבון'}</button></form>
+ <p class="hint gsw">${inn?'אין לך חשבון? <button class="lnkb" data-a="c-gtab" data-k="up">ליצור חשבון חדש</button>':'כבר יש לך חשבון? <button class="lnkb" data-a="c-gtab" data-k="in">להתחבר</button>'}</p></div></div>`}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.ga){ga()[t.dataset.ga]=t.value;ga().err=''}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('.gform')){e.preventDefault();const b=document.querySelector('[data-a="c-gauth"]');if(b)b.click()}});
+const DATAKEYS=()=>GAPP==='coach'?BKEYS.coach:BKEYS.trainee;
+const hasLocalData=()=>GAPP==='coach'?(hasData(S)||(H||[]).length>0||!!HUB.profile.onboarded):!!(T.ob||(T.log||[]).length||(T.jr||[]).length);
+function adopt(uid){CS.owner=CS.owner||{};const o=CS.owner[GAPP];
+ if(o&&o!==uid&&hasLocalData()){ga().wipe=uid;return false}CS.owner[GAPP]=uid;csSave();return true}
+function afterIn(){ga().pass='';ga().err='';ga().msg='';if(cl().join&&cl().jcode)UI.sheet=GAPP==='coach'?'h-cloud':'t-cloud';cRefresh().then(()=>{render();cloudSync(true)});
+ if(GAPP==='trainee'&&ga().name&&!T.name){T.name=ga().name.trim().slice(0,40);tSave()}if(GAPP==='coach'&&ga().name&&!HUB.profile.name){HUB.profile.name=ga().name.trim().slice(0,40);hSave()}}
+const GA={
+ 'c-gtab':d=>{const g=ga();g.tab=d.k;g.err='';g.msg=''},
+ 'c-gauth':()=>{const g=ga(),inn=g.tab==='in',em=(($('#gmail')||{}).value||'').trim().toLowerCase(),pw=($('#gpass')||{}).value||'',nm=(($('#gname')||{}).value||'').trim();
+  g.email=em;g.name=nm;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){g.err='כתובת אימייל לא תקינה';return}if(pw.length<6){g.err='הסיסמה צריכה להיות לפחות 6 תווים';return}if(!inn&&nm.length<2){g.err='צריך שם מלא';return}
+  g.busy=true;g.err='';render();
+  (async()=>{try{let j;
+    if(inn)j=await sbRaw('/auth/v1/token?grant_type=password',{method:'POST',body:{email:em,password:pw},auth:false});
+    else{j=await sbRaw('/auth/v1/signup',{method:'POST',body:{email:em,password:pw,data:{full_name:nm}},auth:false});
+     if(!j.access_token){g.tab='in';g.msg='החשבון נוצר. שלחנו לך מייל לאישור, ואחרי האישור אפשר להתחבר.';return}}
+    const ses=sess(j);ses.email=ses.email||em;
+    if(!adopt(ses.uid)){g.pending=ses;return}
+    CS.s=ses;CS.email=em;csSave();afterIn()}
+   catch(e){g.err=AERR(e.message||'')}finally{g.busy=false;render()}})();return 'skip'},
+ 'c-gwipe':()=>{const g=ga(),ses=g.pending;if(!ses)return;try{if(GAPP==='coach'){A.newok&&0}}catch(e){}
+  DATAKEYS().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  CS.s=ses;CS.email=ses.email;CS.owner=CS.owner||{};CS.owner[GAPP]=ses.uid;CS.h={};CS.ctx=null;csSave();g.wipe=null;g.pending=null;location.reload()},
+ 'c-gcancel':()=>{const g=ga();g.wipe=null;g.pending=null;g.pass=''}};
+Object.assign(TA,GA);Object.assign(HA,GA);Object.assign(A,GA);
+/* first account on this phone keeps what is already here */
+if(signedIn()&&CS.s.uid){CS.owner=CS.owner||{};if(!CS.owner[GAPP]){CS.owner[GAPP]=CS.s.uid;csSave()}}
+
+/* ---- log out: back to the sign-in screen; what is saved stays on the phone ---- */
+function logoutSheetHTML(){return `<div class="grab"></div><h2>להתנתק?</h2><p class="hint">תחזור למסך הכניסה. מה ששמור בטלפון נשאר, וכשתתחבר שוב לאותו חשבון הכול יחכה לך.</p>
  <div class="row"><button class="d sp" data-a="c-logoutok">להתנתק</button><button class="g" data-a="close">ביטול</button></div>`}
 {const _ts=tSheet;tSheet=function(){if(UI.sheet!=='t-logout')return _ts();$('#sh').classList.add('open');$('#shin').innerHTML=logoutSheetHTML()}}
 {const _hs=hSheet;hSheet=function(){if(UI.sheet!=='h-logout')return _hs();$('#sh').classList.add('open');$('#shin').innerHTML=logoutSheetHTML()}}
 const LA={
  'c-logout':()=>{UI.sheet=GAPP==='coach'?'h-logout':'t-logout'},
- 'c-logoutok':()=>{try{if(ROLE.r==='coach')save()}catch(e){}CS={email:CS.email};csSave();UI.cl={};UI.sheet=null;try{localStorage.setItem(KOUT,'1')}catch(e){}scrollTo(0,0)},
- 'c-login':()=>{try{localStorage.removeItem(KOUT)}catch(e){}if(cloudOn())UI.sheet=GAPP==='coach'?'h-cloud':'t-cloud'}};
+ 'c-logoutok':()=>{try{if(ROLE.r==='coach')save()}catch(e){}const tok=CS.s&&CS.s.access_token;
+  if(tok)fetch(CLOUD.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+tok}}).catch(()=>{});
+  CS={email:CS.email,owner:CS.owner};csSave();UI.cl={};UI.ga={tab:'in'};UI.sheet=null;scrollTo(0,0)}};
 Object.assign(TA,LA);Object.assign(HA,LA);Object.assign(A,LA);
-{const _r=render;render=function(){if(!isLoggedOut())return _r();
+{const _r=render;render=function(){if(!GATE||signedIn()&&!ga().wipe)return _r();
  $('#top').innerHTML='';const tb=$('#tabs');tb.hidden=true;tb.innerHTML='';$('#dock').innerHTML='';document.body.classList.remove('dock');
- $('#app').innerHTML=`<div class="wrap lockw"><div class="lockc"><span class="lockm" aria-hidden="true"></span><h1>${GAPP==='coach'?'גיבוש מאמן':'גיבוש'}</h1><p>התנתקת. מה ששמור בטלפון נשאר.</p>
-  <button class="p wide" data-a="c-login">להתחבר</button></div></div>`;renderSheet()}}
+ $('#app').innerHTML=gateHTML();$('#sh').classList.remove('open')}}
 /* the button: at the bottom of "אני" in both apps */
 const logoutBtn=`<button class="g wide lgout" data-a="c-logout">התנתקות</button>`;
 {const _ts=tSet;tSet=function(){return _ts().replace(/<\/div><\/div>$/,'</div>'+logoutBtn+'</div>')}}
