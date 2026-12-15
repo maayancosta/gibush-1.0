@@ -5205,7 +5205,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215193529',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215214820',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -6040,7 +6040,8 @@ Object.assign(TA,GA);Object.assign(HA,GA);Object.assign(A,GA);
 if(signedIn()&&CS.s.uid){CS.owner=CS.owner||{};if(!CS.owner[GAPP]){CS.owner[GAPP]=CS.s.uid;csSave()}}
 
 /* ---- log out: back to the sign-in screen; what is saved stays on the phone ---- */
-function logoutSheetHTML(){return `<div class="grab"></div><h2>להתנתק?</h2><p class="hint">תחזור למסך הכניסה. מה ששמור בטלפון נשאר, וכשתתחבר שוב לאותו חשבון הכול יחכה לך.</p>
+const FRESH_ON_LOGOUT=true;
+function logoutSheetHTML(){return `<div class="grab"></div><h2>להתנתק?</h2><p class="hint">${FRESH_ON_LOGOUT?'תחזור למסך הכניסה. בגרסת הניסיון הנתונים בטלפון נמחקים, וכשתתחבר שוב ההרשמה תתחיל מההתחלה.':'תחזור למסך הכניסה. מה ששמור בטלפון נשאר, וכשתתחבר שוב לאותו חשבון הכול יחכה לך.'}</p>
  <div class="row"><button class="d sp" data-a="c-logoutok">להתנתק</button><button class="g" data-a="close">ביטול</button></div>`}
 {const _ts=tSheet;tSheet=function(){if(UI.sheet!=='t-logout')return _ts();$('#sh').classList.add('open');$('#shin').innerHTML=logoutSheetHTML()}}
 {const _hs=hSheet;hSheet=function(){if(UI.sheet!=='h-logout')return _hs();$('#sh').classList.add('open');$('#shin').innerHTML=logoutSheetHTML()}}
@@ -6048,6 +6049,8 @@ const LA={
  'c-logout':()=>{UI.sheet=GAPP==='coach'?'h-logout':'t-logout'},
  'c-logoutok':()=>{try{if(ROLE.r==='coach')save()}catch(e){}const tok=CS.s&&CS.s.access_token;
   if(tok)fetch(CLOUD.url+'/auth/v1/logout',{method:'POST',headers:{apikey:CLOUD.key,Authorization:'Bearer '+tok}}).catch(()=>{});
+  /* pre-launch testing: logging out wipes this app's data on the phone, so the next sign-in starts the full signup again. Set FRESH_ON_LOGOUT=false at launch. */
+  if(FRESH_ON_LOGOUT){DATAKEYS().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});const ow=CS.owner||{};delete ow[GAPP];CS={email:CS.email,owner:ow};csSave();location.reload();return 'skip'}
   CS={email:CS.email,owner:CS.owner};csSave();UI.cl={};UI.ga={tab:'in'};UI.sheet=null;scrollTo(0,0)}};
 Object.assign(TA,LA);Object.assign(HA,LA);Object.assign(A,LA);
 {const _r=render;render=function(){if(!GATE||signedIn()&&!ga().wipe)return _r();
