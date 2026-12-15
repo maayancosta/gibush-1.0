@@ -1369,6 +1369,49 @@ ul.wwhy li{margin:2px 0}
 .bteam span{display:inline-grid;justify-items:center;min-width:34px;padding:3px 6px;border-radius:8px;background:var(--bg2);font-weight:700;font-size:15px;line-height:1.15}
 .bteam span i{font-style:normal;font-weight:500;font-size:10px;color:var(--mut);max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #btwa{display:flex;align-items:center;justify-content:center;text-decoration:none}
+/* ---------- cloud: account, organization board ---------- */
+.wide{width:100%;margin-top:12px}
+.clcode{font-size:22px;font-weight:700;letter-spacing:.12em;text-align:center;text-transform:uppercase}
+.clerr{color:var(--bad);font-weight:600;margin:10px 0 0}
+.clwho{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg2);margin-bottom:12px}
+.clwho small{display:block;color:var(--mut);font-size:12px}.clwho b{font-size:15px}
+.clorg b{display:block;font-size:18px}.clorg span{color:var(--mut);font-size:14px}
+.clinv{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}.clinv b{display:block}.clinv span{color:var(--mut)}
+.clsync{color:var(--mut);font-size:13.5px;margin:12px 0 0}.clsync .bad{color:var(--bad)}
+.clminor{background:#FFF6E5;border-radius:10px;padding:8px 10px}
+.clrow .clic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z'/%3E%3C/svg%3E") center/20px no-repeat}
+.clrow .clic.on{background-color:color-mix(in srgb,var(--acc) 14%,#fff);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C8A12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z'/%3E%3Cpath d='M9.5 13l2 2 3.5-4'/%3E%3C/svg%3E")}
+.clorgc{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin:10px 0;background:linear-gradient(100deg,color-mix(in srgb,var(--acc) 10%,#fff),#fff 70%);border-color:color-mix(in srgb,var(--acc) 30%,var(--line))}
+.clorgc small{display:block;color:var(--mut);font-size:12.5px}.clorgc b{display:block;font-size:17px}.clorgc em{font-style:normal;color:var(--acc);font-weight:700}
+.clorgc.off{background:#fff}
+.clgs{margin-top:4px}
+/* org board */
+.ovg{margin:6px 0 12px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ovg::-webkit-scrollbar{display:none}
+.ovk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.ovk>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;box-shadow:var(--sh1)}
+.ovk b{display:block;font-size:24px;font-weight:800}.ovk small{color:var(--mut);font-size:12px}
+.ovk .warn b{color:var(--bad)}.ovk.sm b{font-size:19px}
+.ovalert{border-color:color-mix(in srgb,var(--bad) 30%,var(--line))}.ovalert>b{display:block;margin-bottom:6px}
+.ova{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 2px;font-weight:500;min-height:44px}
+.ova i{font-style:normal;display:inline-block;min-width:24px;margin-inline-end:6px;padding:0 5px;border-radius:6px;background:var(--bg2);font-weight:800;text-align:center}
+.ova.k0::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-inline-end:8px}
+.ovtools{gap:8px;margin:6px 0 8px}.ovtools select{flex:none;width:auto}
+.ovl{display:grid;gap:6px}
+.ovr{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:400;min-height:60px}
+.ovr.off{opacity:.55}
+.ovn{flex:none;display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--bg2);font-weight:800;font-style:normal;font-size:15px}
+.ovr b{display:block;font-size:15.5px}.ovr small{display:block;color:var(--mut);font-size:12.5px}
+.ovr .mi{font-style:normal;font-size:11px;font-weight:600;color:#9A6A10;background:#FFF3D6;border-radius:6px;padding:1px 5px}
+.ovb{font-style:normal;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.ovb.pain{background:#FDE7E4;color:var(--bad)}.ovb.jr{background:#EEF3FF;color:#1F3B85}
+.ovinv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ovgr{padding:8px 0;border-bottom:1px solid var(--line)}.ovgr small{color:var(--mut)}
+.ivc{text-align:center;margin-top:14px}.ivc small{display:block;color:var(--mut)}.ivc b{display:block;font-size:32px;letter-spacing:.14em;font-weight:900;margin:4px 0}.ivc span{color:var(--mut);font-size:13px}
+a.wa.wide{display:flex;justify-content:center;align-items:center;text-decoration:none}
+.ovres{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.ovres .row{padding:8px 12px;border-top:1px solid var(--line);font-size:14px}.ovres .row:first-child{border-top:0}
+.ovpain{border-color:#F3C2BC;background:#FFF7F6}.ovpain b{display:block;color:var(--bad)}
+.ovj small{display:block;color:var(--mut);margin-bottom:4px}.ovj p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -5144,7 +5187,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215165148',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215172146',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5729,6 +5772,278 @@ vRun=function(){let h=_vRunB();if(!S.acts.length||S.picking)return h;const a=act
 /* keep the number field focused after each entry */
 const _renderB=render;
 render=function(){_renderB();if(UI.bkf){UI.bkf=false;const i=$('#bkn');if(i){i.value='';i.focus({preventScroll:true})}}};
+/* ---------- cloud: accounts, organizations, invites, and sync that keeps working offline ----------
+   The phone stays the source while you train; whenever there is a connection the app quietly
+   sends what changed and pulls what the organization published. Without cloud keys the app works
+   exactly as before. */
+const CLOUD={url:'__SB_URL__',key:'__SB_KEY__'};
+(()=>{try{const o=new URLSearchParams(location.search).get('sb');if(o&&navigator.webdriver){const [u,k]=o.split('|');CLOUD.url=u;CLOUD.key=k}}catch(e){}})();
+const cloudOn=()=>(/^https:\/\//.test(CLOUD.url)||(navigator.webdriver&&/^http:\/\/127\.0\.0\.1/.test(CLOUD.url)))&&CLOUD.key.length>10;
+const KC='gibush-cloud-v1';
+let CS=(()=>{const v=rd(KC);return isObj(v)?v:{}})();
+const csSave=()=>wr(KC,CS);
+const cl=()=>UI.cl||(UI.cl={});
+
+/* ---- HTTP ---- */
+async function sbRaw(path,{method='GET',body,headers={},auth=true,timeout=15000}={}){
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),timeout);
+ const h=Object.assign({apikey:CLOUD.key,'Content-Type':'application/json'},headers);
+ if(auth){const tok=await sbToken();if(!tok)throw new Error('לא מחובר');h.Authorization='Bearer '+tok}
+ try{const r=await fetch(CLOUD.url+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),signal:ctl.signal});
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+  if(!r.ok){const m=(j&&(j.message||j.msg||j.error_description||j.error))||('שגיאה '+r.status);const e=new Error(m);e.status=r.status;throw e}
+  return j}
+ finally{clearTimeout(t)}}
+async function sbToken(){const s=CS.s;if(!s||!s.refresh_token)return null;
+ if((s.expires_at||0)-60>Date.now()/1000)return s.access_token;
+ try{const j=await sbRaw('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token},auth:false});CS.s=sess(j);csSave();return CS.s.access_token}
+ catch(e){if(e.status===400||e.status===401){CS.s=null;csSave()}return null}}
+const sess=j=>({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),uid:j.user&&j.user.id,email:j.user&&j.user.email});
+const rpc=(fn,args)=>sbRaw('/rest/v1/rpc/'+fn,{method:'POST',body:args||{}});
+const rest=(t,q)=>sbRaw('/rest/v1/'+t+(q?'?'+q:''));
+const upsert=(t,rows,on)=>rows.length?sbRaw(`/rest/v1/${t}?on_conflict=${on}`,{method:'POST',body:rows,headers:{Prefer:'resolution=merge-duplicates,return=minimal'}}):Promise.resolve();
+const signedIn=()=>!!(CS.s&&CS.s.refresh_token);
+
+/* ---- who am I ---- */
+async function cRefresh(){if(!signedIn())return;try{CS.ctx=await rpc('my_context');CS.err='';
+ const st=CS.ctx.staff||[];if(!st.find(o=>o.org_id===CS.oid))CS.oid=st[0]?st[0].org_id:'';
+ const tr=CS.ctx.trainee||[];if(!tr.find(o=>o.id===CS.tid))CS.tid=tr[0]?tr[0].id:'';csSave()}catch(e){CS.err=e.message;csSave()}}
+const myOrg=()=>((CS.ctx&&CS.ctx.staff)||[]).find(o=>o.org_id===CS.oid)||null;
+const myTr=()=>((CS.ctx&&CS.ctx.trainee)||[]).find(o=>o.id===CS.tid)||null;
+const clAgo=t=>{const m=Math.round((Date.now()-t)/60e3);return m<1?'עכשיו':m<60?'לפני '+m+' דק׳':m<1440?'לפני '+Math.round(m/60)+' שע׳':'לפני '+Math.round(m/1440)+' ימים'};
+const RN={owner:'בעלים',admin:'מנהל',coach:'מאמן',assistant:'עוזר מאמן'};
+
+/* ---- sync ---- */
+const hsh=o=>{const s=JSON.stringify(o);let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h+':'+s.length};
+const iso=d=>{const t=pDate(d);if(!t)return /^\d{4}-\d\d-\d\d$/.test(d||'')?d:null;const x=new Date(t);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const uuid4=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+async function pushIf(key,rows,fn){CS.h=CS.h||{};const h=hsh(rows);if(CS.h[key]===h)return false;await fn();CS.h[key]=h;csSave();return true}
+async function syncTrainee(){const tr=myTr();if(!tr)return;const tid=tr.id,since=aAdd(todayIso(),-120);let dirty=false;
+ const W=new Map();(T.log||[]).filter(l=>l.date>=since).forEach(l=>{const title=String(l.title||l.id||'אימון').slice(0,80);W.set(l.date+'|'+title,{trainee_id:tid,date:l.date,title,done:l.done,rpe:l.done==='no'?null:l.rpe,minutes:l.min||0})});
+ await pushIf('w:'+tid,[...W.values()],()=>upsert('workouts',[...W.values()],'trainee_id,date,title'));
+ const C=(T.check||[]).filter(c=>c.date>=since).map(c=>({trainee_id:tid,date:c.date,sleep:aClamp(+c.sleep||2,1,3),energy:aClamp(+c.energy||2,1,3),sore:aClamp(+c.sore||2,1,3)}));
+ await pushIf('c:'+tid,C,()=>upsert('checks',C,'trainee_id,date'));
+ (T.pain||[]).forEach(p=>{if(!p.cid){p.cid=uuid4();dirty=true}});(T.tests||[]).forEach(x=>{if(!x.cid){x.cid=uuid4();dirty=true}});if(dirty)tSave();
+ const P=(T.pain||[]).map(p=>({id:p.cid,trainee_id:tid,area:String(p.area).slice(0,30),level:aClamp(+p.sev||1,1,3),started:p.from,resolved:p.to||null}));
+ await pushIf('p:'+tid,P,()=>upsert('pain',P,'id'));
+ const KK=['run3','pull','push','sit','plank','sprint'],X=(T.tests||[]).map(x=>({id:x.cid,trainee_id:tid,date:x.d,kind:KK.includes(x.k)?x.k:'other',value:+x.v}));
+ await pushIf('x:'+tid,X,()=>upsert('tests',X,'id'));
+ const J=(T.jr||[]).map(e=>({trainee_id:tid,date:e.date,title:e.t||null,keep:e.k||null,fix:e.f||null,free:e.n||null,shared:!!tr.share_journal}));
+ await pushIf('j:'+tid,J,()=>upsert('journal',J,'trainee_id,date'));
+ /* what the organization published */
+ try{const r=await rest('content','select=data,version&org_id=eq.'+tr.org_id);const c=r&&r[0];if(c&&c.version!==CS.cver&&c.data&&Object.keys(c.data).length){
+  const id='org-'+tr.org_id.slice(0,8),old=FEED.coaches[id];FEED.coaches[id]=Object.assign(normPack(c.data),{ver:c.version,at:Date.now(),mute:old?!!old.mute:false});
+  if(!FEED.main||!FEED.coaches[FEED.main])FEED.main=id;fSave();CS.cver=c.version;csSave()}}catch(e){}}
+async function cgNums(g){CS.gn=CS.gn||{};try{const r=await rpc('group_numbers',{g});CS.gn[g]={at:Date.now(),m:Object.fromEntries(r.map(x=>[x.number,x.trainee_id]))};csSave()}catch(e){}return (CS.gn[g]||{}).m||{}}
+async function syncSession(s){if(!s||!s.cgid||!s.sid||!hasData(s))return;const o=myOrg();if(!o)return;const d=iso(s.date);if(!d)return;
+ const body={org_id:o.org_id,group_id:s.cgid,local_id:String(s.sid),date:d,prog:s.prog||null,title:(s.acts||[]).map(a=>a.name).join(' · ').slice(0,80)||null,n:s.n,data:s};
+ if(CS.h&&CS.h['s:'+s.sid]===hsh(body))return;
+ const r=await sbRaw('/rest/v1/sessions?on_conflict=org_id,created_by,local_id',{method:'POST',body:[body],headers:{Prefer:'resolution=merge-duplicates,return=representation'}});
+ const sid=r&&r[0]&&r[0].id;if(!sid)return;const m=await cgNums(s.cgid),outs=s.st||{};
+ const ST2={quit:'quit',inj:'injured',dq:'dq'},A2=[],R2=[];
+ Object.entries(m).forEach(([num,tid])=>{num=+num;A2.push({session_id:sid,trainee_id:tid,status:num>s.n?'absent':(outs[num]?ST2[outs[num].t]||'quit':'present')})});
+ (s.acts||[]).forEach(a=>{if(a.k==='order')(a.rounds||[]).forEach((rd,ri)=>{const L=rd.nums.length;if(!L)return;rd.nums.forEach((n,i)=>{const tid=m[n];if(tid)R2.push({session_id:sid,trainee_id:tid,act:(a.name+((a.rounds.length>1)?' '+(ri+1):'')).slice(0,60),kind:'order',place:i+1,of_n:a.top?s.n:Math.max(L,s.n)})})});
+  if(a.k==='score')Object.entries(a.scores||{}).forEach(([n,v])=>{const tid=m[n],x=parseFloat(v);if(tid&&!isNaN(x))R2.push({session_id:sid,trainee_id:tid,act:a.name.slice(0,60),kind:'score',value:x,unit:a.scale==='10'?'/10':(a.u||null)})})});
+ await upsert('attendance',A2,'session_id,trainee_id');
+ await sbRaw('/rest/v1/results?session_id=eq.'+sid,{method:'DELETE'});if(R2.length)await sbRaw('/rest/v1/results',{method:'POST',body:R2,headers:{Prefer:'return=minimal'}});
+ CS.h=CS.h||{};CS.h['s:'+s.sid]=hsh(body);csSave()}
+async function syncCoach(){const o=myOrg();if(!o)return;
+ if(o.role!=='assistant'){const pub=hubPublic();await pushIf('pub:'+o.org_id,pub,()=>sbRaw('/rest/v1/content?org_id=eq.'+o.org_id,{method:'PATCH',body:{data:pub,version:Math.floor(Date.now()/1000)},headers:{Prefer:'return=minimal'}}))}
+ const L=[S,...(H||[]).slice(0,40)];for(const s of L){try{await syncSession(s)}catch(e){CS.err=e.message}}}
+let SYNCING=false,SYNCT=null;
+async function cloudSync(force){if(!cloudOn()||!signedIn()||SYNCING||!navigator.onLine)return;SYNCING=true;
+ try{if(force||!CS.ctx||Date.now()-(CS.ctxAt||0)>10*60e3){await cRefresh();CS.ctxAt=Date.now()}
+  if(ROLE.r==='trainee')await syncTrainee();if(ROLE.r==='coach')await syncCoach();CS.last=Date.now();CS.err=''}
+ catch(e){CS.err=e.message}finally{SYNCING=false;csSave();if(UI.sheet==='t-cloud'||UI.sheet==='h-cloud'||UI.hv==='org')try{render()}catch(e){}}}
+const cloudSoon=()=>{if(!cloudOn()||!signedIn())return;clearTimeout(SYNCT);SYNCT=setTimeout(()=>cloudSync(),2500)};
+addEventListener('online',()=>cloudSync());setInterval(()=>{if(document.visibilityState==='visible')cloudSync()},5*60e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudSoon()});
+/* after anything the person does, sync a moment later (cheap: unchanged data is skipped) */
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-a]'))cloudSoon()});
+document.addEventListener('change',()=>cloudSoon());
+
+/* ---- the account sheet (one for both roles) ---- */
+function clErr(){const c=cl();return c.err?`<p class="clerr" role="alert">${esc(c.err)}</p>`:''}
+function cloudSheetHTML(){const c=cl(),coach=ROLE.r==='coach',head=t=>`<div class="grab"></div><div class="row"><h2 class="sp">${t}</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>`;
+ if(!cloudOn())return head('חשבון')+'<p class="hint">החיבור לענן עוד לא הופעל באפליקציה הזאת.</p>';
+ if(!signedIn()){const sent=c.step==='code';
+  return head(coach?'כניסה למאמנים':'כניסה לחשבון')+`<p class="hint" style="margin-top:0">${coach?'עם חשבון, כל המאמנים בארגון רואים את אותם חניכים, תוצאות ונוכחות, מכל טלפון.':'עם חשבון, המאמן רואה את האימונים שלך, והכול נשמר גם אם תחליף טלפון.'}</p>
+  ${c.join?`<div class="card clinv"><b>הוזמנת ל${esc(c.join.org||'קבוצה')}</b>${c.join.group?`<span>${esc(c.join.group)}</span>`:''}</div>`:''}
+  <label class="lbl" for="clm">אימייל</label><input id="clm" type="email" inputmode="email" autocomplete="email" data-cl="email" value="${esc(c.email||CS.email||'')}" ${sent?'disabled':''} placeholder="name@gmail.com">
+  ${sent?`<label class="lbl" for="clc">הקוד שקיבלת במייל</label><input id="clc" inputmode="numeric" autocomplete="one-time-code" maxlength="8" data-cl="code" class="clcode" value="${esc(c.code||'')}" placeholder="123456">
+   ${clErr()}<button class="p wide" data-a="c-verify" ${c.busy?'disabled':''}>${c.busy?'בודק…':'כניסה'}</button><button class="lnkb" data-a="c-back">לשנות אימייל</button>`
+  :`${clErr()}<button class="p wide" data-a="c-send" ${c.busy?'disabled':''}>${c.busy?'שולח…':'שלחו לי קוד'}</button><p class="hint">בלי סיסמה. בכל כניסה נשלח קוד חד-פעמי למייל.</p>`}`}
+ const ctx=CS.ctx||{},who=`<div class="clwho"><span class="sp"><small>מחובר בתור</small><b dir="ltr">${esc(CS.s.email||'')}</b></span><button class="lnkb" data-a="c-out">יציאה</button></div>`;
+ const sync=`<p class="clsync">${CS.err?`<span class="bad">לא הצליח לסנכרן: ${esc(CS.err)}</span>`:CS.last?`סונכרן ${clAgo(CS.last)}`:'עוד לא סונכרן'} · <button class="lnkb" data-a="c-sync">${SYNCING?'מסנכרן…':'לסנכרן עכשיו'}</button></p>`;
+ if(coach){const st=ctx.staff||[],o=myOrg();
+  if(!o)return head('הארגון שלך')+who+`<p class="hint">כדי לעבוד עם כל הצוות, פתח ארגון או הצטרף עם קוד שקיבלת ממנהל.</p>
+   <div class="card"><b>ארגון חדש</b><label class="lbl" for="clon">שם הארגון</label><input id="clon" data-cl="oname" maxlength="80" placeholder="למשל: כושר קרבי השרון" value="${esc(c.oname||'')}">
+   <label class="lbl" for="cloc">עיר</label><input id="cloc" data-cl="ocity" maxlength="60" value="${esc(c.ocity||'')}"><label class="lbl" for="clmy">השם שלך</label><input id="clmy" data-cl="myname" maxlength="60" value="${esc(c.myname||HUB.profile.name||'')}">
+   <button class="p wide" data-a="c-org" ${c.busy?'disabled':''}>לפתוח ארגון</button></div>
+   <div class="card"><b>יש לי קוד מאמן</b><input data-cl="jcode" class="clcode" maxlength="10" placeholder="ABCD2345" value="${esc(c.jcode||'')}" aria-label="קוד הזמנה"><button class="g wide" data-a="c-join" ${c.busy?'disabled':''}>להצטרף</button></div>${clErr()}`;
+  return head('הארגון שלך')+who+`<div class="card clorg"><b>${esc(o.org)}</b><span>${RN[o.role]||o.role} · ${o.groups.length} ${o.groups.length===1?'קבוצה':'קבוצות'}</span>
+   ${st.length>1?`<div class="chips">${st.map(x=>`<button class="${x.org_id===o.org_id?'on':''}" data-a="c-pick" data-k="${x.org_id}">${esc(x.org)}</button>`).join('')}</div>`:''}
+   <button class="p wide" data-a="c-orgview">לוח הארגון</button></div>${sync}${clErr()}`}
+ const t=myTr();
+ if(!t)return head('הקבוצה שלך')+who+`<p class="hint">הכנס את הקוד שקיבלת מהמאמן.</p>${c.join?`<div class="card clinv"><b>${esc(c.join.org||'')}</b>${c.join.group?`<span>${esc(c.join.group)}</span>`:''}</div>`:''}
+  <label class="lbl" for="cljc">קוד הזמנה</label><input id="cljc" data-cl="jcode" class="clcode" maxlength="10" placeholder="ABCD2345" value="${esc(c.jcode||'')}">
+  <label class="lbl" for="cljn">שם מלא</label><input id="cljn" data-cl="name" maxlength="60" value="${esc(c.name||T.name||'')}">
+  <label class="lbl" for="cljb">שנת לידה</label><input id="cljb" data-cl="birth" inputmode="numeric" maxlength="4" placeholder="2008" value="${esc(c.birth||'')}">
+  ${clErr()}<button class="p wide" data-a="c-join" ${c.busy?'disabled':''}>להצטרף לקבוצה</button>`;
+ const g=(t.groups||[])[0];
+ return head('הקבוצה שלך')+who+`<div class="card clorg"><b>${esc(t.org)}</b><span>${g?esc(g.name)+(g.number?` · מספר ${g.number}`:''):'עוד לא שובצת לקבוצה'}</span></div>
+  <span class="lbl">מה המאמנים רואים</span>
+  <div class="swr"><div><b>האימונים והבריאות שלי</b><span>אימונים, בדיקת בוקר, כאבים ומבחנים</span></div><button class="sw ${t.share_health?'on':''}" role="switch" aria-checked="${!!t.share_health}" data-a="c-share" data-k="share_health" aria-label="לשתף אימונים ובריאות"></button></div>
+  <div class="swr"><div><b>היומן שלי</b><span>מה לשמר ומה לשפר, אחרי כל אימון</span></div><button class="sw ${t.share_journal?'on':''}" role="switch" aria-checked="${!!t.share_journal}" data-a="c-share" data-k="share_journal" aria-label="לשתף את היומן"></button></div>
+  ${t.minor&&!t.guardian_consent?'<p class="hint clminor">מתחת לגיל 18 המאמנים רואים את האימונים והבריאות רק אחרי אישור של הורה. המאמן מסמן את האישור אחרי שקיבל אותו.</p>':''}
+  <p class="hint">התוצאות והנוכחות מהאימונים עם המאמן תמיד גלויות לו.</p>${sync}${clErr()}`}
+const _tSheetC=tSheet;tSheet=function(){if(UI.sheet!=='t-cloud')return _tSheetC();$('#sh').classList.add('open');$('#shin').innerHTML=cloudSheetHTML()};
+const _hSheetC=hSheet;hSheet=function(){if(UI.sheet!=='h-cloud')return _hSheetC();$('#sh').classList.add('open');$('#shin').innerHTML=cloudSheetHTML()};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.cl){cl()[t.dataset.cl]=t.value;if(cl().err){cl().err=''}}});
+const clBusy=async(fn)=>{const c=cl();c.busy=true;c.err='';render();try{await fn()}catch(e){c.err=e.message||'משהו השתבש'}finally{c.busy=false;render()}};
+const clv=id=>{const x=$('#'+id);return x?x.value.trim():''};
+const CA={
+ 'c-open':()=>{UI.sheet=ROLE.r==='coach'?'h-cloud':'t-cloud';if(signedIn())cloudSync(true)},
+ 'c-send':()=>{const em=(clv('clm')||'').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){cl().err='כתובת אימייל לא תקינה';return}
+  clBusy(async()=>{await sbRaw('/auth/v1/otp',{method:'POST',body:{email:em,create_user:true},auth:false});cl().email=em;CS.email=em;csSave();cl().step='code';setTimeout(()=>{const i=$('#clc');if(i)i.focus()},50)});return 'skip'},
+ 'c-back':()=>{cl().step='';cl().code=''},
+ 'c-verify':()=>{const em=cl().email||CS.email,code=clv('clc');if(!/^\d{6,8}$/.test(code)){cl().err='הקוד הוא 6 ספרות מהמייל';return}
+  clBusy(async()=>{try{const j=await sbRaw('/auth/v1/verify',{method:'POST',body:{type:'email',email:em,token:code},auth:false});CS.s=sess(j);csSave()}
+   catch(e){throw new Error(/expired|invalid/i.test(e.message)?'הקוד לא נכון או שפג תוקפו. אפשר לבקש קוד חדש':e.message)}
+   cl().step='';cl().code='';await cRefresh();if(cl().join&&cl().jcode)await doJoin();cloudSync(true)});return 'skip'},
+ 'c-out':()=>{CS={email:CS.email};csSave();UI.cl={};toast('יצאת מהחשבון. מה שבטלפון נשאר')},
+ 'c-sync':()=>{cloudSync(true);return 'skip'},
+ 'c-org':()=>{const n=clv('clon');if(n.length<2){cl().err='צריך שם לארגון';return}
+  clBusy(async()=>{const id=await rpc('create_org',{name:n,city:clv('cloc')||null,my_name:clv('clmy')||null});CS.oid=id;await cRefresh();toast('הארגון נפתח');UI.sheet=null;UI.hv='org';UI.hub=true;cloudSync(true)});return 'skip'},
+ 'c-join':()=>{const c=cl();c.jcode=(clv('cljc')||c.jcode||'').toUpperCase().replace(/\s/g,'');clBusy(doJoin);return 'skip'},
+ 'c-pick':d=>{CS.oid=d.k;csSave();CS.h=CS.h||{}},
+ 'c-share':d=>{const t=myTr();if(!t)return;const v=!t[d.k];t[d.k]=v;
+  clBusy(async()=>{await sbRaw('/rest/v1/trainees?id=eq.'+t.id,{method:'PATCH',body:{[d.k]:v},headers:{Prefer:'return=minimal'}});CS.h={};csSave();cloudSync(true);toast(v?'משותף עם המאמנים':'לא משותף יותר')});return 'skip'},
+ 'c-orgview':()=>{UI.sheet=null;UI.hv='org';UI.hub=true;scrollTo(0,0);OV().rows=null;orgLoad()}};
+async function doJoin(){const c=cl(),code=(c.jcode||'').toUpperCase();if(!/^[A-Z2-9]{6,10}$/.test(code))throw new Error('קוד ההזמנה הוא 8 אותיות ומספרים');
+ const nm=(clv('cljn')||c.name||T.name||HUB.profile.name||'').trim();if(ROLE.r!=='coach'&&nm.length<2)throw new Error('צריך שם מלא');
+ const b=+(clv('cljb')||c.birth||0);
+ const r=await rpc('join_with_code',{c:code,name:nm||'מאמן',birth:b>=1950&&b<=2020?b:null,prog:ROLE.r==='trainee'?(T.prog||null):null});
+ if(r.trainee_id)CS.tid=r.trainee_id;else CS.oid=r.org_id;c.join=null;c.jcode='';await cRefresh();
+ toast(r.role==='trainee'?'הצטרפת לקבוצה':'הצטרפת לצוות המאמנים');cloudSync(true)}
+Object.assign(TA,CA);Object.assign(HA,CA);Object.assign(A,CA);
+
+/* ---- invite links: ?join=CODE opens the right role and the sign-in ---- */
+(()=>{let q=null;try{q=new URLSearchParams(location.search).get('join')}catch(e){}if(!q||!cloudOn())return;q=q.toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,10);
+ try{history.replaceState(null,'',location.pathname+location.search.replace(/[?&]join=[^&]*/,'').replace(/^&/,'?')+location.hash)}catch(e){}
+ cl().jcode=q;cl().join={org:''};
+ sbRaw('/rest/v1/rpc/invite_info',{method:'POST',body:{c:q},auth:false}).then(i=>{if(!i)return;cl().join=i;const r=i.role==='trainee'?'trainee':'coach';
+  if(ROLE.r!==r){setRole(r)}if(r==='trainee'&&!T.ob){T.ob=true;T.name=T.name||'';tSave()}UI.sheet=r==='coach'?'h-cloud':'t-cloud';render()}).catch(()=>{})})();
+
+/* ---- entry points ---- */
+function cloudRow(){if(!cloudOn())return '';const t=myTr(),o=myOrg(),coach=ROLE.r==='coach';
+ const sub=!signedIn()?(coach?'כל הצוות על אותם חניכים':'המאמן רואה את האימונים שלך'):coach?(o?esc(o.org)+' · '+(RN[o.role]||''):'עוד לא בארגון'):(t?esc(t.org):'עוד לא בקבוצה');
+ return `<button class="mrow mbtn clrow" data-a="c-open"><span class="clic ${signedIn()?'on':''}" aria-hidden="true"></span><span class="sp"><b>${signedIn()?'החשבון והקבוצה':'חשבון וקבוצה'}</b><small>${sub}</small></span>${S2CHEV}</button>`}
+{const _ts=tSet;tSet=function(){const h=_ts();return h.replace('<div class="mlist">','<div class="mlist">'+cloudRow())}}
+{const _hm=hMe;hMe=function(){const h=_hm();if(!cloudOn())return h;const i=h.indexOf('</h1>');return i<0?h:h.slice(0,h.indexOf('</div>',i)+6)+`<div class="mlist" style="margin:10px 0 16px">${cloudRow()}</div>`+h.slice(h.indexOf('</div>',i)+6)}}
+{const _hd=hDash;hDash=function(){const h=_hd();if(!cloudOn())return h;const o=myOrg();
+ const card=o?`<button class="card clorgc" data-a="c-orgview"><span class="sp"><small>${RN[o.role]||''}</small><b>${esc(o.org)}</b></span><em>לוח הארגון ←</em></button>`
+  :`<button class="card clorgc off" data-a="c-open"><span class="sp"><b>לחבר את כל הצוות</b><small>חשבון אחד לארגון: כל המאמנים, כל החניכים, מכל טלפון</small></span><em>←</em></button>`;
+ const i=h.indexOf('</div>',h.indexOf('class="ah'));return i<0?h:h.slice(0,i+6)+card+h.slice(i+6)}}
+/* a recorded session belongs to a cloud group */
+{const _dc=detailsCard;detailsCard=function(){const h=_dc(),o=myOrg();if(!o||!o.groups.length)return h;
+ return h.replace(/<\/div>\s*$/,`<div style="margin-top:12px"><span class="lbl">הקבוצה בארגון</span><div class="chips clgs">${o.groups.map(g=>`<button class="${S.cgid===g.id?'on':''}" data-a="c-sg" data-k="${g.id}">${esc(g.name)}</button>`).join('')}</div>
+ <p class="hint" style="margin:4px 0 0">${S.cgid?'הנוכחות והתוצאות יישמרו לכל חניך לפי המספר שלו בקבוצה.':'בחר קבוצה כדי שהתוצאות ייכנסו לכרטיס של כל חניך.'}</p></div></div>`)}}
+A['c-sg']=d=>{S.cgid=S.cgid===d.k?'':d.k;save()};TA['c-sg']=A['c-sg'];
+setTimeout(()=>{if(cloudOn()&&signedIn())cloudSync(true)},1500);
+
+/* ---- two apps from one code: /coach/ is "גיבוש מאמן" ---- */
+if(window.GAPP==='coach'&&ROLE.r!=='coach'){setRole('coach');try{render()}catch(e){}}
+{const _vr=vRole;vRole=function(){const h=_vr();if(window.GAPP==='coach')return h;return h.replace(/(<p class="hint rnote">)/,'<a class="lnkb rcoach" href="coach/">מאמן? יש אפליקציה נפרדת למאמנים</a>$1')}}
+/* ---------- the organization board: every trainee the coach may see, what needs attention, invites and groups ---------- */
+const OV=()=>UI.ov||(UI.ov={g:'',q:'',sort:'num',rows:null,staff:null});
+const appBase=()=>{const u=location.origin+location.pathname;return u.replace(/coach\/(index\.html)?$/,'').replace(/index\.html$/,'')};
+async function orgLoad(){const o=myOrg();if(!o)return;const v=OV();v.loading=true;v.err='';try{render()}catch(e){}
+ try{v.rows=await rpc('roster_stats',{o:o.org_id,g:v.g||null});v.at=Date.now();
+  if(['owner','admin'].includes(o.role))v.staff=await rest('org_members','select=user_id,role,full_name&org_id=eq.'+o.org_id+'&order=role')}
+ catch(e){v.err=e.message}finally{v.loading=false;try{render()}catch(e){}}}
+function ovAlerts(R){const A2=[];R.forEach(r=>{if(!r.active)return;const who=`${r.number?`<i>${r.number}</i>`:''}${esc(r.full_name)}`;
+  if(r.open_pain)A2.push([0,r,`${who} דיווח על כאב`]);
+  if(r.sessions_28>=3&&r.present_28/r.sessions_28<.6)A2.push([1,r,`${who} הגיע ל-${r.present_28} מתוך ${r.sessions_28} אימונים`]);
+  if(r.last_check!=null&&r.last_check<=4)A2.push([2,r,`${who} מרגיש לא טוב בבדיקת הבוקר האחרונה`]);
+  if(r.load_7>3000)A2.push([3,r,`${who} עם עומס גבוה השבוע`])});
+ return A2.sort((a,b)=>a[0]-b[0])}
+function hOrg(){const o=myOrg();if(!o)return `<div class="wrap"><div class="empty">עוד אין ארגון. <button class="p" data-a="c-open">לחבר</button></div></div>`;
+ const v=OV(),adm=['owner','admin'].includes(o.role);if(!v.rows&&!v.loading&&!v.err)setTimeout(orgLoad,0);
+ const R=(v.rows||[]).filter(r=>!v.q||r.full_name.includes(v.q)||String(r.number||'')===v.q.trim());
+ const sk={num:(a,b)=>(a.number||999)-(b.number||999),att:(a,b)=>pc(a)-pc(b),res:(a,b)=>(a.avg_pct??101)-(b.avg_pct??101),name:(a,b)=>a.full_name.localeCompare(b.full_name,'he')}[v.sort];R.sort(sk);
+ const act=(v.rows||[]).filter(r=>r.active),withS=act.filter(r=>r.sessions_28),att=withS.length?Math.round(100*withS.reduce((s,r)=>s+r.present_28/r.sessions_28,0)/withS.length):null;
+ const al=ovAlerts(v.rows||[]);
+ return `<div class="wrap ovw"><div class="ah"><small>${RN[o.role]||''} · ${o.groups.length} ${o.groups.length===1?'קבוצה':'קבוצות'}</small><h1>${esc(o.org)}</h1></div>
+ <div class="chips ovg"><button class="${!v.g?'on':''}" data-a="h-ovg" data-k="">כל הקבוצות</button>${o.groups.map(g=>`<button class="${v.g===g.id?'on':''}" data-a="h-ovg" data-k="${g.id}">${esc(g.name)}</button>`).join('')}</div>
+ <div class="ovk"><div><b>${act.length}</b><small>חניכים</small></div><div><b>${att==null?'–':att+'%'}</b><small>נוכחות, 4 שבועות</small></div><div class="${al.filter(x=>x[0]===0).length?'warn':''}"><b>${(v.rows||[]).filter(r=>r.open_pain).length}</b><small>עם כאב</small></div></div>
+ ${v.err?`<p class="clerr">${esc(v.err)} <button class="lnkb" data-a="h-ovr">לנסות שוב</button></p>`:''}
+ ${al.length?`<div class="card ovalert"><b>דורש תשומת לב</b>${al.slice(0,8).map(([k,r,t])=>`<button class="ova k${k}" data-a="h-ovt" data-id="${r.trainee_id}">${t}</button>`).join('')}${al.length>8?`<small>ועוד ${al.length-8}</small>`:''}</div>`:''}
+ <div class="row ovtools"><input class="sp" data-ovq="1" placeholder="חיפוש לפי שם או מספר" value="${esc(v.q)}" aria-label="חיפוש חניך">
+ <select data-ovs="1" aria-label="מיון">${[['num','לפי מספר'],['name','לפי שם'],['att','נוכחות נמוכה קודם'],['res','תוצאות נמוכות קודם']].map(([k,l])=>`<option value="${k}" ${v.sort===k?'selected':''}>${l}</option>`).join('')}</select></div>
+ <div class="ovl">${v.loading&&!v.rows?'<div class="empty">טוען…</div>':R.map(r=>`<button class="ovr ${r.active?'':'off'}" data-a="h-ovt" data-id="${r.trainee_id}"><span class="ovn">${r.number||'–'}</span><span class="sp"><b>${esc(r.full_name)}${r.minor?' <i class="mi">קטין</i>':''}</b>
+  <small>${r.sessions_28?`נוכחות ${Math.round(100*r.present_28/r.sessions_28)}%`:'בלי אימונים עדיין'}${r.avg_pct!=null?` · תוצאות ${r.avg_pct}%`:''}${r.workouts_7?` · ${r.workouts_7} אימונים לבד`:''}</small></span>
+  ${r.open_pain?'<i class="ovb pain">כאב</i>':''}${r.journal_shared?`<i class="ovb jr">${r.journal_shared} ביומן</i>`:''}</button>`).join('')||(v.rows?'<div class="empty">עוד אין חניכים. הזמן אותם עם קוד.</div>':'')}</div>
+ <div class="sec">הזמנות</div><div class="ovinv">
+ <button class="g" data-a="h-ovinv" data-r="trainee">הזמנת חניכים</button>${adm?'<button class="g" data-a="h-ovinv" data-r="coach">הזמנת מאמן</button>':''}</div>
+ ${adm?`<div class="sec">ניהול</div><div class="mlist">
+ <details class="mrow" data-acc="ov" data-k="groups"${TU.acc_ov==='groups'?' open':''}><summary><span class="sp"><b>קבוצות</b><small>${o.groups.length} פעילות</small></span>${S2CHEV}</summary><div class="mbody">
+  ${o.groups.map(g=>`<div class="row ovgr"><span class="sp">${esc(g.name)}</span><small>${g.prog&&PROG[g.prog]?PROG[g.prog].n:''}</small></div>`).join('')}
+  <div class="row" style="gap:8px;margin-top:10px"><input style="flex:1;min-width:0" data-ovgn="1" maxlength="60" placeholder="שם קבוצה חדשה" aria-label="שם קבוצה חדשה"><button class="p" data-a="h-ovgadd">הוספה</button></div></div></details>
+ <details class="mrow" data-acc="ov" data-k="staff"${TU.acc_ov==='staff'?' open':''}><summary><span class="sp"><b>צוות</b><small>${v.staff?v.staff.length+' אנשים':''}</small></span>${S2CHEV}</summary><div class="mbody">
+  ${(v.staff||[]).map(m=>`<div class="row ovgr"><span class="sp">${esc(m.full_name||'ללא שם')}</span><small>${RN[m.role]||m.role}</small></div>`).join('')}</div></details></div>`:''}
+ <p class="hint" style="text-align:center;margin-top:14px">${v.at?'עודכן '+clAgo(v.at):''} · <button class="lnkb" data-a="h-ovr">רענון</button></p></div>`}
+const pc=r=>r.sessions_28?r.present_28/r.sessions_28:2;
+{const _hr=hRender;hRender=function(){if(UI.hv!=='org')return _hr();UI.hv='dash';_hr();UI.hv='org';$('#app').innerHTML=hOrg();renderSheet()}}
+
+/* one trainee */
+async function ovLoadT(id){const v=OV();v.t={id,loading:true};try{render()}catch(e){}
+ try{const [tr,att,res,w,p,j]=await Promise.all([rest('trainees','select=*&id=eq.'+id),
+   rest('attendance','select=status,session_id&trainee_id=eq.'+id),rest('results','select=act,kind,place,of_n,value,unit,session_id&trainee_id=eq.'+id+'&order=id.desc&limit=30'),
+   rest('workouts','select=date,title,done,rpe,minutes&trainee_id=eq.'+id+'&order=date.desc&limit=14'),rest('pain','select=area,level,started,resolved&trainee_id=eq.'+id+'&order=started.desc&limit=10'),
+   rest('journal','select=date,title,keep,fix,free&trainee_id=eq.'+id+'&order=date.desc&limit=6')]);
+  v.t={id,tr:tr[0],att,res,w,p,j}}catch(e){v.t={id,err:e.message}}try{render()}catch(e){}}
+function ovSheet(){const v=OV(),t=v.t||{},r=(v.rows||[]).find(x=>x.trainee_id===t.id)||{};const sh=$('#sh'),el=$('#shin');sh.classList.add('open');
+ const head=`<div class="grab"></div><div class="row"><h2 class="sp">${r.number?`<i class="ovn">${r.number}</i> `:''}${esc(r.full_name||'')}</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>`;
+ if(t.loading){el.innerHTML=head+'<div class="empty">טוען…</div>';return}if(t.err){el.innerHTML=head+`<p class="clerr">${esc(t.err)}</p>`;return}
+ const tr=t.tr||{},minor=r.minor,AR=typeof AREAS==='object'?AREAS:{};
+ const pres=(t.att||[]).filter(a=>a.status==='present'||a.status==='late').length;
+ el.innerHTML=head+`<div class="ovk sm"><div><b>${(t.att||[]).length?Math.round(100*pres/t.att.length)+'%':'–'}</b><small>נוכחות</small></div><div><b>${r.avg_pct!=null?r.avg_pct+'%':'–'}</b><small>תוצאות</small></div><div><b>${r.workouts_7||0}</b><small>לבד השבוע</small></div></div>
+ ${minor?`<div class="swr"><div><b>אישור הורה</b><span>בלי אישור, אימונים, בריאות ויומן נשארים אצל החניך</span></div><button class="sw ${tr.guardian_consent?'on':''}" role="switch" aria-checked="${!!tr.guardian_consent}" data-a="h-ovgc" aria-label="אישור הורה התקבל"></button></div>`:''}
+ ${(t.p||[]).filter(x=>!x.resolved).length?`<div class="card ovpain"><b>כאב פתוח</b>${t.p.filter(x=>!x.resolved).map(x=>`<div>${esc(AR[x.area]||x.area)} · ${['','קל','בינוני','חזק'][x.level]||''} · מ-${esc(x.started.split('-').reverse().slice(0,2).join('.'))}</div>`).join('')}</div>`:''}
+ ${(t.res||[]).length?`<span class="lbl">תוצאות אחרונות</span><div class="ovres">${t.res.slice(0,10).map(x=>`<div class="row"><span class="sp">${esc(x.act)}</span><b>${x.kind==='order'?`${x.place} מתוך ${x.of_n}`:esc(String(x.value))+(x.unit?' '+esc(x.unit):'')}</b></div>`).join('')}</div>`:''}
+ ${(t.w||[]).length?`<span class="lbl">אימונים לבד</span><div class="ovres">${t.w.map(x=>`<div class="row"><span class="sp">${esc(x.date.split('-').reverse().slice(0,2).join('.'))} · ${esc(x.title||'')}</span><b>${x.done==='no'?'לא הספיק':(x.done==='part'?'חלקי':'בוצע')+(x.rpe?' · '+x.rpe+'/10':'')}</b></div>`).join('')}</div>`:(tr.share_health===false?'<p class="hint">החניך לא משתף את האימונים שלו.</p>':'')}
+ ${(t.j||[]).length?`<span class="lbl">מהיומן</span>${t.j.map(x=>`<div class="card ovj"><small>${esc(x.date.split('-').reverse().join('.'))}${x.title?' · '+esc(x.title):''}</small>${x.keep?`<p><mark class="mk">לשמר</mark> ${esc(x.keep)}</p>`:''}${x.fix?`<p><mark class="mf">לשפר</mark> ${esc(x.fix)}</p>`:''}${x.free?`<p>${esc(x.free)}</p>`:''}</div>`).join('')}`:''}`}
+{const _hs=hSheet;hSheet=function(){if(UI.sheet!=='h-ovt'&&UI.sheet!=='h-ovinv')return _hs();if(UI.sheet==='h-ovt')return ovSheet();invSheet()}}
+
+/* invites */
+function invSheet(){const v=OV(),o=myOrg(),i=v.inv||{},sh=$('#sh'),el=$('#shin');sh.classList.add('open');const tr=i.role==='trainee';
+ const link=i.code?appBase()+(tr?'':'coach/')+'?join='+i.code:'';
+ const msg=i.code?(tr?`הצטרפות ל${o.org}${i.gname?' · '+i.gname:''} באפליקציית גיבוש:\n${link}\n\nאו קוד: ${i.code}`:`הזמנה לצוות המאמנים של ${o.org} בגיבוש:\n${link}`):'';
+ el.innerHTML=`<div class="grab"></div><div class="row"><h2 class="sp">${tr?'הזמנת חניכים':'הזמנת מאמן'}</h2><button class="x" data-a="close" aria-label="סגור">✕</button></div>
+ <span class="lbl">לאיזו קבוצה?</span><div class="chips">${tr?'':`<button class="${!i.g?'on':''}" data-a="h-ivg" data-k="">כל הארגון</button>`}${o.groups.map(g=>`<button class="${i.g===g.id?'on':''}" data-a="h-ivg" data-k="${g.id}">${esc(g.name)}</button>`).join('')}</div>
+ ${!tr?`<span class="lbl" style="margin-top:10px">תפקיד</span><div class="seg">${[['coach','מאמן'],['assistant','עוזר מאמן'],...(o.role==='owner'?[['admin','מנהל']]:[])].map(([k,l])=>`<button class="${(i.r2||'coach')===k?'on':''}" data-a="h-ivr" data-k="${k}">${l}</button>`).join('')}</div>`:''}
+ ${tr&&!o.groups.length?'<p class="hint">קודם צריך ליצור קבוצה בלוח הארגון.</p>':''}
+ ${i.code?`<div class="card ivc"><small>קוד הזמנה</small><b dir="ltr">${i.code}</b><span>${tr?'תקף 30 יום, עד 200 חניכים. כל מי שמצטרף מקבל מספר קבוע בקבוצה.':'תקף 30 יום.'}</span></div>
+  <a class="wa wide" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">לשלוח בווטסאפ</a><button class="g wide" style="margin-top:8px" data-a="h-ivcopy">להעתיק קישור</button>`
+ :`${i.err?`<p class="clerr">${esc(i.err)}</p>`:''}<button class="p wide" data-a="h-ivmake" ${i.busy||(tr&&!i.g)?'disabled':''}>${i.busy?'יוצר…':'ליצור קוד'}</button>`}`;v.invLink=link}
+const OA={
+ 'h-ovg':d=>{OV().g=d.k;OV().rows=null;orgLoad();return 'skip'},
+ 'h-ovr':()=>{cRefresh().then(orgLoad);return 'skip'},
+ 'h-ovt':d=>{UI.sheet='h-ovt';ovLoadT(d.id);return 'skip'},
+ 'h-ovgc':()=>{const v=OV(),t=v.t;if(!t||!t.tr)return 'skip';const nv=!t.tr.guardian_consent;
+  sbRaw('/rest/v1/trainees?id=eq.'+t.id,{method:'PATCH',body:{guardian_consent:nv},headers:{Prefer:'return=minimal'}}).then(()=>{t.tr.guardian_consent=nv;toast(nv?'אישור ההורה נרשם':'אישור ההורה בוטל');ovLoadT(t.id)}).catch(e=>toast(e.message));return 'skip'},
+ 'h-ovinv':d=>{const o=myOrg();OV().inv={role:d.r,g:d.r==='trainee'&&o.groups.length===1?o.groups[0].id:'',r2:'coach'};UI.sheet='h-ovinv'},
+ 'h-ivg':d=>{const i=OV().inv;i.g=d.k;i.code='';i.gname=(myOrg().groups.find(g=>g.id===d.k)||{}).name||''},
+ 'h-ivr':d=>{const i=OV().inv;i.r2=d.k;i.code=''},
+ 'h-ivmake':()=>{const i=OV().inv,o=myOrg();i.busy=true;i.err='';render();
+  rpc('new_invite',{o:o.org_id,g:i.g||null,r:i.role==='trainee'?'trainee':i.r2||'coach'}).then(c=>{i.code=c}).catch(e=>{i.err=e.message}).finally(()=>{i.busy=false;render()});return 'skip'},
+ 'h-ivcopy':()=>{const l=OV().invLink;try{navigator.clipboard.writeText(l);toast('הקישור הועתק')}catch(e){toast(l)}return 'skip'},
+ 'h-ovgadd':()=>{const inp=document.querySelector('[data-ovgn]'),n=inp?inp.value.trim():'',o=myOrg();if(n.length<1){toast('צריך שם לקבוצה');return 'skip'}
+  sbRaw('/rest/v1/groups',{method:'POST',body:{org_id:o.org_id,name:n,prog:HUB.profile.prog||S.prog||null},headers:{Prefer:'return=minimal'}}).then(()=>{toast('הקבוצה נוספה');return cRefresh()}).then(()=>render()).catch(e=>toast(e.message));return 'skip'}};
+Object.assign(HA,OA);Object.assign(TA,OA);Object.assign(A,OA);
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.ovq){OV().q=t.value;const c=t.selectionStart;render();const i=document.querySelector('[data-ovq]');if(i){i.focus();try{i.setSelectionRange(c,c)}catch(x){}}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ovs){OV().sort=t.value;render()}});
 
 if(navigator.webdriver)window.GB=c=>eval(c);
 render();
