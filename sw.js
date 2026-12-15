@@ -1,5 +1,5 @@
-const V='gibush-v20261215225625';
-const CORE=['./','index.html','app.webmanifest','coach/index.html','coach.webmanifest','gibush-192.png','gibush-512.png'];
+const V='gibush-v20261215230312';
+const CORE=['./','index.html','app.webmanifest','coach/index.html','coach.webmanifest','gibush-192.png','gibush-512.png','coach-192.png','coach-512.png'];
 /* manifest and icons always from the network first, so the home-screen name and icon can update */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
