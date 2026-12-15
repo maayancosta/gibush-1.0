@@ -260,4 +260,4 @@ language sql stable security invoker set search_path = public as $$
 $$;
 
 grant execute on function public.new_invite, public.invite_info, public.join_with_code, public.roster_stats to authenticated;
-revoke execute on function public.join_with_code from anon;
+revoke execute on function public.join_with_code from public, anon;

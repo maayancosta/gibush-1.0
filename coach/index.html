@@ -2614,6 +2614,7 @@ function tNormSelf(x){if(!x||typeof x!=='object')return null;const S2=(v,m)=>Str
 /* ---------- link encoding: gzip + base64url, plain base64url fallback ---------- */
 const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const coachBase=()=>{const u=shareBase(),i=u.indexOf('?');return i<0?u.replace(/\/?$/,'/')+'coach/':u.slice(0,i).replace(/\/?$/,'/')+'coach/'+u.slice(i)};
 const tEncSync=obj=>'j'+b64u(new TextEncoder().encode(JSON.stringify(obj)));
 function countUp(){const e=document.querySelector('.cnt-up');if(!e)return;const k='cnt:'+today();if(FEED.done[k]||matchMedia('(prefers-reduced-motion: reduce)').matches)return;FEED.done[k]=1;fSave();const to=+e.dataset.to,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);e.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};e.textContent='0';requestAnimationFrame(f)}
 async function tEnc(obj){const raw=new TextEncoder().encode(JSON.stringify(obj));
@@ -2749,7 +2750,7 @@ function tDetail(){const x=T.items.find(i=>i.id===TU.open);
  ${tDetailBody(x)}
  <div class="row" style="margin-top:22px">${x.gc?`<button class="g sp" data-a="t-renum" data-id="${esc(x.id)}">טעיתי במספר</button>`:''}<button class="d sp" data-a="t-del" data-id="${esc(x.id)}">מחק את האימון</button></div>
  ${x.gc?'':'<p class="hint">טעות במספר? בקש מהמאמן את הקישור הקבוצתי של האימון ובחר בו את המספר הנכון.</p>'}
- ${x.cid?(T.name?`<a class="g tbig2 wa" href="${esc(waLink(`היי, באימון מ-${x.date} הייתי מספר ${x.num} · ${T.name}\n${shareBase()}#m=${tEncSync({v:1,k:'me',cid:x.cid,sid:x.sid,num:x.num,name:T.name,date:x.date})}`))}" target="_blank" rel="noopener">עדכן את המאמן שהייתי ${x.num}</a>`:`<button class="g tbig2" data-a="t-go" data-v="tset">כדי לעדכן את המאמן במספר, הוסף שם בהגדרות</button>`):''}</div>`}
+ ${x.cid?(T.name?`<a class="g tbig2 wa" href="${esc(waLink(`היי, באימון מ-${x.date} הייתי מספר ${x.num} · ${T.name}\n${coachBase()}#m=${tEncSync({v:1,k:'me',cid:x.cid,sid:x.sid,num:x.num,name:T.name,date:x.date})}`))}" target="_blank" rel="noopener">עדכן את המאמן שהייתי ${x.num}</a>`:`<button class="g tbig2" data-a="t-go" data-v="tset">כדי לעדכן את המאמן במספר, הוסף שם בהגדרות</button>`):''}</div>`}
 
 /* ---------- progress ---------- */
 function tAnalyze(Cdesc,selfItems){if(!Cdesc)Cdesc=coachItems();if(!selfItems)selfItems=T.items.filter(x=>x.src==='self');const C=Cdesc.slice().reverse().filter(p=>p.sc),by={};
@@ -2898,7 +2899,7 @@ function tFromHash(){const h=location.hash||'';if(!/^#[tpm]=/.test(h))return;
  if(ROLE.r!=='trainee')setRole('trainee');ROLE.pick=false;render();tStartImport(h)}
 
 /* ---------- coach: share with trainees ---------- */
-const shareBase=()=>{let u=location.href.split('#')[0];try{const x=new URL(u);x.searchParams.delete('role');u=x.toString()}catch(e){}return u};
+const shareBase=()=>{let u=location.href.split('#')[0];try{const x=new URL(u);x.searchParams.delete('role');x.pathname=x.pathname.replace(/\/coach\/(index\.html)?$/,'/');u=x.toString()}catch(e){}return u};
 function shareSig(o){return JSON.stringify([o.num,o.sc,o.nt,o.st,o.msg,o.pick,o.each,o.pack,S.sid,S.n])}
 async function shareBuild(){const o=UI.sh;if(!o)return;const sig=shareSig(o);if(o.sig===sig&&o.out){paintShare();return}
  o.sig=sig;o.out=null;paintShare();
@@ -4227,7 +4228,7 @@ function weekSum(){const w=curWeek(),v=weekView(w),train=v.days.filter(d=>d.type
  const done=L.reduce((s,l)=>s+(l.done==='done'?1:l.done==='part'?0.5:0),0),R=L.filter(l=>l.done!=='no'&&l.rpe).map(l=>l.rpe);
  const sg=adaptSignals(T,Date.now());return {wk:w.wk,of:train.length,done,rpe:R.length?Math.round(aAvg(R)*10)/10:0,pain:activePain(T,todayIso()).length>0,pend:w.pend||0,lvl:w.eff,pof:sg.of||0,pdone:sg.done||0}}
 async function wsumBuild(){const c=mainCoach(),s=weekSum(),o={v:1,k:'wk',cid:FEED.main||'',name:(T.name||'').slice(0,40),gid:T.prof.groupId||'',wk:s.wk,of:s.of,done:s.done,rpe:s.rpe,pain:s.pain?1:0,pend:s.pend,lvl:s.lvl,pof:s.pof,pdone:s.pdone};
- try{const code=await tEnc(o);TU.ws={link:shareBase()+'#m='+code};if(UI.sheet==='t-wsum')renderSheet()}catch(e){toast('לא הצלחתי להכין קישור')}}
+ try{const code=await tEnc(o);TU.ws={link:coachBase()+'#m='+code};if(UI.sheet==='t-wsum')renderSheet()}catch(e){toast('לא הצלחתי להכין קישור')}}
 
 /* ---------- actions ---------- */
 Object.assign(TA,{
@@ -4944,7 +4945,7 @@ function hMe(){const p=HUB.profile,c=HUB.planCfg,G=HUB.groups;
  ${sec('מה החניכים רואים עליי',7,`<p class="hint" style="margin:6px 0 0">${p.intro?esc(p.intro):'עוד לא כתבת כמה מילים על הקבוצה.'}</p>`)}
  <div class="sec">גיבוי ומעבר</div>
  <div class="card mesec"><button class="g mebtn" data-a="h-go" data-v="publish">גיבוי ושחזור של הנתונים</button><button class="g mebtn" data-a="h-close">לרשום אימון</button>
- <button class="g mebtn" data-a="t-rsw">מעבר למצב חניך / יציאה למסך הפתיחה</button><p class="hint">הנתונים נשמרים במכשיר הזה. יציאה לא מוחקת כלום, ואפשר לחזור בכל רגע.</p></div></div>`}
+ <button class="g mebtn" data-a="t-rsw">לאפליקציית החניכים</button><p class="hint">אפליקציה נפרדת לחניכים, באותו טלפון. שום דבר לא נמחק.</p></div></div>`}
 
 Object.assign(HA,{
  'h-coblater':()=>{UI.cobLater=true;UI.hub=false;UI.cob=null;scrollTo(0,0)},
@@ -4961,7 +4962,7 @@ tSet=function(){const h=_tSetUI().replace('<h1>הגדרות ונתונים</h1>'
  const card=`<div class="mehead">${avatar(T.name||'ח')}<div><h1>${esc(T.name||'החניך')}</h1><small>${esc([T.prog?PROG[T.prog].n:'',AGEN[p.age]?'גיל '+AGEN[p.age]:'',g?g.name:p.group?'בקבוצה':'מתאמן לבד'].filter(Boolean).join(' · '))}</small></div></div>
  <div class="card mesec"><div class="row"><b class="sp">הפרופיל שלי</b><button class="s g" data-a="t-prof">עריכה</button></div>
  <dl class="afacts">${p.done?`<div><dt>רמה</dt><dd>${LVLN((curWeek()||{}).eff||p.level||1)}</dd></div><div><dt>לבד בשבוע</dt><dd>${p.soloDays??'—'}</dd></div><div><dt>מתאמן</dt><dd>${FMT.trainedM(p.trainedM===''?0:p.trainedM)}</dd></div><div><dt>גיבוש</dt><dd>${esc(T.gdate||'לא נקבע')}</dd></div>`:'<div><dt>תוכנית</dt><dd>עוד לא נבנתה</dd></div>'}</dl></div>
- <div class="card mesec"><button class="g mebtn" data-a="t-rsw">מעבר למצב מאמן / יציאה למסך הפתיחה</button><p class="hint">יציאה לא מוחקת כלום. הנתונים שלך נשארים בטלפון ואפשר לחזור בכל רגע.</p></div>`;
+ <div class="card mesec"><button class="g mebtn" data-a="t-rsw">לאפליקציית המאמנים</button><p class="hint">אפליקציה נפרדת למאמנים, באותו טלפון. שום דבר לא נמחק.</p></div>`;
  const i=h.indexOf('</div>',h.indexOf('class="ah"'));return i>0?h.slice(0,i+6)+card+h.slice(i+6):card+h};
 
 /* brand colour for the colour wave and charts */
@@ -5187,7 +5188,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215172146',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261215174411',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5210,7 +5211,7 @@ Object.assign(TA,{
  't-fs':d=>{UIP.fs=+d.v||0;try{localStorage.setItem(KUI,JSON.stringify(UIP))}catch(e){}applyFs()},
  't-upd':async()=>{try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(!r){toast('יש לך את הגרסה האחרונה');return 'skip'}await r.update();
   if(r.waiting||r.installing)toast('יש גרסה חדשה',()=>location.reload());else toast('יש לך את הגרסה האחרונה')}catch(e){toast('אין חיבור לאינטרנט כרגע')}return 'skip'},
- 't-invcoach':()=>{const url=location.origin+location.pathname+'?role=coach',txt='מצאתי אפליקציה לאימוני כושר קרבי. למאמנים יש בה רישום אימונים, תוכנית לכל חניך ומעקב:\n'+url;
+ 't-invcoach':()=>{const url=location.origin+location.pathname.replace(/coach\/(index\.html)?$/,'').replace(/index\.html$/,'')+'coach/',txt='מצאתי אפליקציה לאימוני כושר קרבי. למאמנים יש בה רישום אימונים, תוכנית לכל חניך ומעקב:\n'+url;
   if(navigator.share)navigator.share({text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');return 'skip'}});
 Object.assign(HA,{'t-about':TA['t-about']});
 /* entry points: trainee settings, coach profile */
@@ -5567,7 +5568,7 @@ tSet=function(){const h=_tSetS2(),tp=s2tpl(h),w=tp.content.querySelector('.wrap'
   s2row('me','data','גיבוי ונתונים','הכול נשמר רק בטלפון שלך',G.data),
   G.inst?`<button class="mrow mbtn" data-a="t-inst"><span class="sp"><b>להתקין את האפליקציה</b><small>אייקון במסך הבית</small></span>${S2CHEV}</button>`:'',
   G.about?`<button class="mrow mbtn abtn" data-a="t-about"><span class="sp"><b>גודל טקסט, אודות ותמיכה</b></span>${S2CHEV}</button>`:'',
-  G.mode?s2row('me','mode','מעבר למצב מאמן','או יציאה למסך הפתיחה',G.mode):''].join('');
+  G.mode?s2row('me','mode','אני גם מאמן','פותח את אפליקציית המאמנים',G.mode):''].join('');
  return `<div class="wrap mewrap">${G.head}${G.jr}${tiles}<div class="sec">הגדרות</div><div class="mlist">${rows}</div></div>`};
 TA['t-meopen']=d=>{TU.acc_me=d.k;setTimeout(()=>{const el=document.querySelector(`details[data-acc="me"][data-k="${d.k}"]`);if(el)el.scrollIntoView({behavior:MOTION_OFF()?'auto':'smooth',block:'center'})},60)};
 
@@ -5776,7 +5777,7 @@ render=function(){_renderB();if(UI.bkf){UI.bkf=false;const i=$('#bkn');if(i){i.v
    The phone stays the source while you train; whenever there is a connection the app quietly
    sends what changed and pulls what the organization published. Without cloud keys the app works
    exactly as before. */
-const CLOUD={url:'__SB_URL__',key:'__SB_KEY__'};
+const CLOUD={url:'https://hvdnskjhimtgrsiybrkq.supabase.co',key:'sb_publishable_XhEiupuUQth125ZiXL3V9w_s-9RPJpO'};
 (()=>{try{const o=new URLSearchParams(location.search).get('sb');if(o&&navigator.webdriver){const [u,k]=o.split('|');CLOUD.url=u;CLOUD.key=k}}catch(e){}})();
 const cloudOn=()=>(/^https:\/\//.test(CLOUD.url)||(navigator.webdriver&&/^http:\/\/127\.0\.0\.1/.test(CLOUD.url)))&&CLOUD.key.length>10;
 const KC='gibush-cloud-v1';
@@ -5803,6 +5804,10 @@ const rpc=(fn,args)=>sbRaw('/rest/v1/rpc/'+fn,{method:'POST',body:args||{}});
 const rest=(t,q)=>sbRaw('/rest/v1/'+t+(q?'?'+q:''));
 const upsert=(t,rows,on)=>rows.length?sbRaw(`/rest/v1/${t}?on_conflict=${on}`,{method:'POST',body:rows,headers:{Prefer:'resolution=merge-duplicates,return=minimal'}}):Promise.resolve();
 const signedIn=()=>!!(CS.s&&CS.s.refresh_token);
+/* the email link also works: the tokens arrive in the address */
+(()=>{const h=location.hash||'';if(!/access_token=/.test(h)||!/refresh_token=/.test(h))return;const p=new URLSearchParams(h.slice(1));
+ CS.s={access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_at:+p.get('expires_at')||Math.floor(Date.now()/1000)+(+p.get('expires_in')||3600)};csSave();
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{cRefresh().then(()=>{UI.sheet=ROLE.r==='coach'?'h-cloud':'t-cloud';render();cloudSync(true)})},300)})();
 
 /* ---- who am I ---- */
 async function cRefresh(){if(!signedIn())return;try{CS.ctx=await rpc('my_context');CS.err='';
@@ -5952,9 +5957,16 @@ function cloudRow(){if(!cloudOn())return '';const t=myTr(),o=myOrg(),coach=ROLE.
 A['c-sg']=d=>{S.cgid=S.cgid===d.k?'':d.k;save()};TA['c-sg']=A['c-sg'];
 setTimeout(()=>{if(cloudOn()&&signedIn())cloudSync(true)},1500);
 
-/* ---- two apps from one code: /coach/ is "גיבוש מאמן" ---- */
-if(window.GAPP==='coach'&&ROLE.r!=='coach'){setRole('coach');try{render()}catch(e){}}
-{const _vr=vRole;vRole=function(){const h=_vr();if(window.GAPP==='coach')return h;return h.replace(/(<p class="hint rnote">)/,'<a class="lnkb rcoach" href="coach/">מאמן? יש אפליקציה נפרדת למאמנים</a>$1')}}
+/* ---- two separate apps from one code: the root is "גיבוש" for trainees, /coach/ is "גיבוש מאמן" ----
+   Each app is locked to its role. Switching role opens the other app (same phone, same data). */
+const GAPP=window.GAPP==='coach'?'coach':'trainee';
+try{localStorage.setItem('gibush-app-split','1')}catch(e){}
+if(ROLE.r!==GAPP||ROLE.pick){setRole(GAPP);ROLE.pick=false}
+const otherApp=()=>GAPP==='coach'?'./':'coach/';
+TA['t-rsw']=()=>{if(ROLE.r==='coach'){try{save()}catch(e){}}location.href=otherApp();return 'skip'};
+TA['t-rswok']=TA['t-rsw'];
+{const _sr=TA['t-setrole'];TA['t-setrole']=d=>{if(d.r!==GAPP){location.href=otherApp();return 'skip'}return _sr(d)}}
+/* a coach invite opened in the trainee app (or the other way round) moves to the right app */
 /* ---------- the organization board: every trainee the coach may see, what needs attention, invites and groups ---------- */
 const OV=()=>UI.ov||(UI.ov={g:'',q:'',sort:'num',rows:null,staff:null});
 const appBase=()=>{const u=location.origin+location.pathname;return u.replace(/coach\/(index\.html)?$/,'').replace(/index\.html$/,'')};
