@@ -1429,6 +1429,8 @@ a.wa.wide{display:flex;justify-content:center;align-items:center;text-decoration
 .geye{position:absolute;inset-inline-start:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;padding:0;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6857' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:none}
 .geye.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234C8A12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3l18 18M10.6 10.6a3 3 0 0 0 4.2 4.2M9.4 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.1 6.1C3.6 7.8 2 12 2 12s3.5 7 10 7a9.8 9.8 0 0 0 4-.8'/%3E%3C/svg%3E")}
 .geye:active{transform:translateY(-50%) scale(.92)}
+
+.gforgot{display:block;margin:2px 0 10px;font-size:14px}
 /* coach signup: one question per screen */
 .cqbar{height:4px;border-radius:2px;background:var(--line);margin:4px 0 18px;overflow:hidden}
 .cqbar i{display:block;height:100%;background:var(--acc);border-radius:2px;transition:width .35s var(--out,ease)}
@@ -5352,7 +5354,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261215235733',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261216123552',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5971,6 +5973,7 @@ const signedIn=()=>!!(CS.s&&CS.s.refresh_token);
 /* the email link also works: the tokens arrive in the address */
 (()=>{const h=location.hash||'';if(!/access_token=/.test(h)||!/refresh_token=/.test(h))return;const p=new URLSearchParams(h.slice(1));
  CS.s={access_token:p.get('access_token'),refresh_token:p.get('refresh_token'),expires_at:+p.get('expires_at')||Math.floor(Date.now()/1000)+(+p.get('expires_in')||3600)};csSave();
+ if(p.get('type')==='recovery'){UI.ga={tab:'newpw'};try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return}
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>{cRefresh().then(()=>{UI.sheet=ROLE.r==='coach'?'h-cloud':'t-cloud';render();cloudSync(true)})},300)})();
 
 /* ---- who am I ---- */
@@ -6137,7 +6140,13 @@ const GATE=cloudOn()&&!(navigator.webdriver&&!/[?&]sb=/.test(location.search));
 const ga=()=>UI.ga||(UI.ga={tab:'in'});
 const AERR=m=>/invalid login/i.test(m)?'האימייל או הסיסמה לא נכונים':/already registered|already exists/i.test(m)?'יש כבר חשבון עם האימייל הזה. אפשר להתחבר':
  /at least 6|weak/i.test(m)?'הסיסמה צריכה להיות לפחות 6 תווים':/not confirmed/i.test(m)?'החשבון עוד לא אושר במייל. פתח את המייל מ-Supabase ולחץ על הקישור':/rate limit/i.test(m)?'יותר מדי ניסיונות. נסה שוב בעוד כמה דקות':/fetch|network|abort/i.test(m)?'אין חיבור לאינטרנט':m;
-function gateHTML(){const g=ga(),inn=g.tab==='in',coach=GAPP==='coach';
+function gateAlt(g,coach){const head=`<div class="wrap gate"><div class="gatec"><span class="gatem" aria-hidden="true"></span><h1>${coach?'גיבוש מאמן':'גיבוש'}</h1>`,msg=`${g.err?`<p class="clerr" role="alert">${esc(g.err)}</p>`:''}${g.msg?`<p class="clok" role="status">${esc(g.msg)}</p>`:''}`;
+ if(g.tab==='forgot')return head+`<p>נשלח לך קישור לבחירת סיסמה חדשה</p><form class="gform" onsubmit="return false"><label class="lbl" for="gmail">אימייל</label><input id="gmail" type="email" inputmode="email" autocomplete="email" dir="ltr" data-ga="email" value="${esc(g.email||CS.email||'')}">
+  ${msg}<button class="p wide" data-a="c-grec" ${g.busy?'disabled':''}>${g.busy?'רגע…':'לשלוח קישור'}</button></form><p class="hint gsw"><button class="lnkb" data-a="c-gtab" data-k="in">חזרה להתחברות</button></p></div></div>`;
+ return head+`<p>בוחרים סיסמה חדשה</p><form class="gform" onsubmit="return false"><label class="lbl" for="gpass">סיסמה חדשה</label><div class="gpw"><input id="gpass" type="${g.show?'text':'password'}" autocomplete="new-password" dir="ltr" data-ga="pass" minlength="6" value="${esc(g.pass||'')}">
+  <button type="button" class="geye ${g.show?'on':''}" data-a="c-geye" aria-label="${g.show?'להסתיר סיסמה':'להציג סיסמה'}" aria-pressed="${!!g.show}"></button></div><p class="hint" style="margin:4px 0 0">לפחות 6 תווים</p>
+  ${msg}<button class="p wide" data-a="c-gnewpw" ${g.busy?'disabled':''}>${g.busy?'רגע…':'לשמור ולהיכנס'}</button></form></div></div>`}
+function gateHTML(){{const g0=ga();if(g0.tab==='forgot'||g0.tab==='newpw')return gateAlt(g0,GAPP==='coach')}const g=ga(),inn=g.tab==='in',coach=GAPP==='coach';
  if(g.wipe)return `<div class="wrap gate"><div class="gatec"><span class="lockm" aria-hidden="true"></span><h1>חשבון אחר</h1>
   <p>בטלפון הזה שמורים נתונים של חשבון אחר. כדי להמשיך עם החשבון שלך, הם יימחקו מהטלפון. הם לא נמחקים מהחשבון ההוא.</p>
   <button class="d wide" data-a="c-gwipe">למחוק מהטלפון ולהמשיך</button><button class="g wide" data-a="c-gcancel">ביטול</button></div></div>`;
@@ -6150,7 +6159,7 @@ function gateHTML(){const g=ga(),inn=g.tab==='in',coach=GAPP==='coach';
  <button type="button" class="geye ${g.show?'on':''}" data-a="c-geye" aria-label="${g.show?'להסתיר סיסמה':'להציג סיסמה'}" aria-pressed="${!!g.show}"></button></div>
  ${!inn?'<p class="hint" style="margin:4px 0 0">לפחות 6 תווים</p>':''}
  ${g.err?`<p class="clerr" role="alert">${esc(g.err)}</p>`:''}${g.msg?`<p class="clok" role="status">${esc(g.msg)}</p>`:''}
- ${g.unconf?`<button type="button" class="lnkb" data-a="c-gresend">לשלוח שוב את מייל האישור</button>`:''}
+ ${g.unconf?`<button type="button" class="lnkb" data-a="c-gresend">לשלוח שוב את מייל האישור</button>`:''}${inn?`<button type="button" class="lnkb gforgot" data-a="c-gtab" data-k="forgot">שכחתי סיסמה</button>`:''}
  <button class="p wide" data-a="c-gauth" ${g.busy?'disabled':''}>${g.busy?'רגע…':inn?'להתחבר':'ליצור חשבון'}</button></form>
  <p class="hint gsw">${inn?'אין לך חשבון? <button class="lnkb" data-a="c-gtab" data-k="up">ליצור חשבון חדש</button>':'כבר יש לך חשבון? <button class="lnkb" data-a="c-gtab" data-k="in">להתחבר</button>'}</p></div></div>`}
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.ga){ga()[t.dataset.ga]=t.value;ga().err=''}});
@@ -6181,13 +6190,19 @@ const GA={
  'c-gwipe':()=>{const g=ga(),ses=g.pending;if(!ses)return;try{if(GAPP==='coach'){A.newok&&0}}catch(e){}
   DATAKEYS().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
   CS.s=ses;CS.email=ses.email;CS.owner=CS.owner||{};CS.owner[GAPP]=ses.uid;CS.h={};CS.ctx=null;csSave();g.wipe=null;g.pending=null;location.reload()},
+ 'c-grec':()=>{const g=ga(),em=(($('#gmail')||{}).value||'').trim().toLowerCase();g.email=em;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){g.err='כתובת אימייל לא תקינה';return}
+  g.busy=true;g.err='';render();const to=location.origin+location.pathname;
+  sbRaw('/auth/v1/recover?redirect_to='+encodeURIComponent(to),{method:'POST',body:{email:em},auth:false}).then(()=>{g.msg='אם יש חשבון עם המייל הזה, שלחנו אליו קישור. בדוק גם בספאם.'}).catch(e=>{g.err=AERR(e.message||'')}).finally(()=>{g.busy=false;render()});return 'skip'},
+ 'c-gnewpw':()=>{const g=ga(),pw=($('#gpass')||{}).value||'';if(pw.length<6){g.err='הסיסמה צריכה להיות לפחות 6 תווים';return}
+  g.busy=true;g.err='';render();sbRaw('/auth/v1/user',{method:'PUT',body:{password:pw}}).then(async()=>{try{const u=await sbRaw('/auth/v1/user');if(u&&u.id){CS.s.uid=u.id;CS.s.email=u.email;CS.email=u.email}}catch(e){}
+   UI.ga={tab:'in'};if(CS.s.uid&&!adopt(CS.s.uid)){const ses=CS.s;CS.s=null;ga().pending=ses;csSave();return}csSave();toast('הסיסמה עודכנה');afterIn()}).catch(e=>{g.err=AERR(e.message||'')}).finally(()=>{g.busy=false;render()});return 'skip'},
  'c-gcancel':()=>{const g=ga();g.wipe=null;g.pending=null;g.pass=''}};
 Object.assign(TA,GA);Object.assign(HA,GA);Object.assign(A,GA);
 /* first account on this phone keeps what is already here */
 if(signedIn()&&CS.s.uid){CS.owner=CS.owner||{};if(!CS.owner[GAPP]){CS.owner[GAPP]=CS.s.uid;csSave()}}
 
 /* ---- log out: back to the sign-in screen; what is saved stays on the phone ---- */
-const FRESH_ON_LOGOUT=true;
+const FRESH_ON_LOGOUT=false;
 function logoutSheetHTML(){return `<div class="grab"></div><h2>להתנתק?</h2><p class="hint">${FRESH_ON_LOGOUT?'תחזור למסך הכניסה. בגרסת הניסיון הנתונים בטלפון נמחקים, וכשתתחבר שוב ההרשמה תתחיל מההתחלה.':'תחזור למסך הכניסה. מה ששמור בטלפון נשאר, וכשתתחבר שוב לאותו חשבון הכול יחכה לך.'}</p>
  <div class="row"><button class="d sp" data-a="c-logoutok">להתנתק</button><button class="g" data-a="close">ביטול</button></div>`}
 {const _ts=tSheet;tSheet=function(){if(UI.sheet!=='t-logout')return _ts();$('#sh').classList.add('open');$('#shin').innerHTML=logoutSheetHTML()}}
@@ -6200,7 +6215,7 @@ const LA={
   if(FRESH_ON_LOGOUT){DATAKEYS().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});const ow=CS.owner||{};delete ow[GAPP];CS={email:CS.email,owner:ow};csSave();location.reload();return 'skip'}
   CS={email:CS.email,owner:CS.owner};csSave();UI.cl={};UI.ga={tab:'in'};UI.sheet=null;scrollTo(0,0)}};
 Object.assign(TA,LA);Object.assign(HA,LA);Object.assign(A,LA);
-{const _r=render;render=function(){if(!GATE||signedIn()&&!ga().wipe)return _r();
+{const _r=render;render=function(){if(!GATE||signedIn()&&!ga().wipe&&ga().tab!=='newpw')return _r();
  $('#top').innerHTML='';const tb=$('#tabs');tb.hidden=true;tb.innerHTML='';$('#dock').innerHTML='';document.body.classList.remove('dock');
  $('#app').innerHTML=gateHTML();$('#sh').classList.remove('open')}}
 /* the button: at the bottom of "אני" in both apps */
