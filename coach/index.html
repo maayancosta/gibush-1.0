@@ -1646,6 +1646,9 @@ button.hc{cursor:pointer}
 .nxlvb{margin-top:8px;color:#B4572E}
 .nxlv{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.nxlv p{margin:0 0 10px;font-size:14.5px}
 .nxgrpb{margin-top:18px}
+
+.nxplan{margin:14px 0}.nxplan>.row{align-items:center;margin-bottom:6px}.nxplan h2{font-size:1.05rem;margin:0}.nxplan .htop2{margin-top:0}
+.nxplanmk{display:flex;gap:12px;align-items:center;width:100%;text-align:start;margin:14px 0;padding:16px;border-radius:16px;border:1.5px dashed var(--ac,#2b6);background:transparent;font:inherit;color:inherit;cursor:pointer}.nxplanmk>span:first-child{font-size:1.6rem}.nxplanmk b{display:block}.nxplanmk small{opacity:.7}
 </style>
 </head>
 <body>
@@ -5422,7 +5425,7 @@ const _tSetI=tSet;tSet=function(){const h=_tSetI(),c=installCard('me'),i=h.index
 const _hMeI=hMe;hMe=function(){const h=_hMeI(),c=installCard('me'),i=h.indexOf('<div class="sec">גיבוי ומעבר</div>');return c&&i>0?h.slice(0,i)+c+h.slice(i):h};
 const _hDashI=hDash;hDash=function(){const h=_hDashI(),c=installCard('home');if(!c)return h;const i=h.indexOf('<div class="sec">כל הכלים</div>');return i>0?h.slice(0,i)+c+h.slice(i):h};
 /* ---------- about & support (both roles), text size, invite a coach ---------- */
-const APPV='20261216134210',SUPPORT_WA='',KUI='gibush-ui-v1';
+const APPV='20261216141241',SUPPORT_WA='',KUI='gibush-ui-v1';
 let UIP=(()=>{try{return JSON.parse(localStorage.getItem(KUI)||'{}')||{}}catch(e){return {}}})();if(!isObj(UIP))UIP={};
 function applyFs(){const z=[1,1.12,1.25][+UIP.fs||0]||1;document.documentElement.style.zoom=z===1?'':String(z);document.documentElement.dataset.fs=String(+UIP.fs||0)}
 applyFs();
@@ -5883,7 +5886,7 @@ tLearn=function(){const h=_tLearnS2(),q=(TU.lq||'').trim(),cat=TU.lc||'';const t
  return tp.innerHTML};
 
 /* ===== trainee signup: one question per screen, picking moves on by itself ===== */
-const s2quick=()=>{const o=obState();return !T.ob&&o.step===1&&!o.full};
+const s2quick=()=>{const o=obState();return (!T.ob||TU.nxq)&&o.step===1&&!o.full};
 const _tWizardS2=tWizard;
 tWizard=function(edit){const h=_tWizardS2(edit);if(edit||!h.includes('tquick'))return h;const tp=s2tpl(h),R=tp.content;
  const progs=R.querySelector('.progs'),age=R.querySelector('.obq:not(.objr)'),full=R.querySelector('[data-a="t-obfull"]'),sm=R.querySelector('.ah small');
@@ -6834,7 +6837,7 @@ T.gatt=Array.isArray(T.gatt)?T.gatt:[];T.rsvp=isObj(T.rsvp)?T.rsvp:{};T.msgs=Arr
 {const f=cloudRow;cloudRow=function(){if(GAPP==='coach'||!cloudOn())return f();const t=myTr(),g=t&&(t.groups||[])[0];
  return `<button class="mrow mbtn clrow" data-a="t-mygrp"><span class="clic ${t?'on':''}" aria-hidden="true"></span><span class="sp"><b>הקבוצה שלי</b><small>${t?esc((g?g.name+' · ':'')+t.org):'עוד לא בקבוצה'}</small></span>${S2CHEV}</button>`}}
 /* the toast after signup talked about a plan */
-['t-obquick','t-obfin','t-obdone'].forEach(k=>{const f=TA[k];if(!f)return;TA[k]=d=>{const r=f(d);if(!SOLO){T.view='thome';const e=$('#toast');if(e&&/התוכנית/.test(e.textContent))e.textContent=myTr()?'ברוך הבא לקבוצה':'מוכן. עכשיו להצטרף לקבוצה'}return r}});
+['t-obquick','t-obfin','t-obdone'].forEach(k=>{const f=TA[k];if(!f)return;TA[k]=d=>{const q=TU.nxq,r=f(d);if(q){if(!TU.ob){TU.nxq=false;if(!SOLO)T.view='thome'}else T.view='tprofile';return r}if(!SOLO){T.view='thome';const e=$('#toast');if(e&&/התוכנית/.test(e.textContent))e.textContent=myTr()?'ברוך הבא לקבוצה':'מוכן. עכשיו להצטרף לקבוצה'}return r}});
 /* team card and page: the group's name when the coach did not write a team name */
 {const f=teamCard;teamCard=function(c){const t=myTr(),g=t&&(t.groups||[])[0],h=f(c);if(c.profile&&c.profile.team||!t)return h;return h.replace('הקבוצה שלי',esc(g?g.name:t.org)).replace(/<small>[^<]*<\/small>/,`<small>${esc(t.org)}</small>`)}}
 {const f=teamHTML;teamHTML=function(c,o){const h=f(c,o);return o&&o.preview||!myTr()?h:h+`<button class="g wide nxgrpb" data-a="t-mygrp">הקבוצה שלי: מספר, החלפה או יציאה</button>`}}
@@ -6899,14 +6902,19 @@ function nxGrpSheet(){const c=cl(),L=((CS.ctx&&CS.ctx.trainee)||[]),head=`<div c
   ${TU.lv===g.id?`<div class="nxlv"><p>לעזוב את ${esc(g.name)}? המאמן לא יראה יותר את מה שתכתוב מעכשיו. אפשר לחזור בכל רגע עם קוד.</p><div class="row" style="gap:8px"><button class="d sp" data-a="t-nxleave" data-g="${g.id}">כן, לעזוב</button><button class="g" data-a="t-nxlv" data-g="">ביטול</button></div></div>`
   :`<button class="lnkb nxlvb" data-a="t-nxlv" data-g="${g.id}">לעזוב את הקבוצה</button>`}</div>`).join('')).join('');
  return head+rows+(TU.more?`<div class="sec">קבוצה נוספת</div>`+form:`<button class="g wide" style="margin-top:6px" data-a="t-nxmore">להצטרף לקבוצה נוספת</button>`)}
-{const f=tHome;tHome=function(){if(SOLO||!T.ob)return f();setTimeout(()=>{try{bdgCheck()}catch(e){}},0);const c=mainCoach(),s=streakN(),g=gibDays(),hv=bdgHave().length;
+/* the training plan from the old home: the week strip and today's card */
+function nxPlan(h){if(!T.prof||!T.prof.done)return `<button class="nxplanmk" data-a="t-nxplan"><span aria-hidden="true">📋</span><span class="sp"><b>לבנות את תוכנית האימונים שלי</b><small>שתי שאלות קצרות, והתוכנית לשבוע מוכנה</small></span></button>`;
+ const tp=document.createElement('template');tp.innerHTML=h;const R=tp.content,top=R.querySelector('.htop2'),td=R.querySelector('.card.td');if(!top&&!td)return '';
+ if(top){const c=top.querySelector('.hchips');if(c)c.remove()}
+ return `<div class="nxplan"><div class="row"><h2 class="sp">התוכנית שלי השבוע</h2><button class="g s" data-a="t-go" data-v="tplan">כל השבוע</button></div>${top?top.outerHTML:''}${td?td.outerHTML:''}</div>`}
+{const f=tHome;tHome=function(){if(SOLO||!T.ob)return f();setTimeout(()=>{try{bdgCheck()}catch(e){}},0);let pl='';try{pl=nxPlan(f())}catch(e){}const c=mainCoach(),s=streakN(),g=gibDays(),hv=bdgHave().length;
  const chips=[s?`<span class="hc fire"><i aria-hidden="true">🔥</i><b>${s}</b> ברצף</span>`:'',g!=null?`<span class="hc"><i aria-hidden="true">⏳</i>${g===0?'<b>היום הגיבוש</b>':`עוד <b>${g}</b> ימים לגיבוש`}</span>`:'',
   hv?`<button class="hc" data-a="t-bdg"><i aria-hidden="true">🏅</i><b>${hv}</b> ${hv===1?'הישג':'הישגים'}</button>`:''].filter(Boolean).join('');
  return `<div class="wrap thm2"><div class="ah"><h1>שלום${T.name?', '+esc(nxFirst(T.name)):''}</h1></div>${chips?`<div class="hchips">${chips}</div>`:''}
- ${nxCtxCard()}${nxNextCard()}${c?teamCard(c):nxGroupCard()}
+ ${nxCtxCard()}${nxNextCard()}${pl}${c?teamCard(c):nxGroupCard()}
  <div class="nxacts"><button class="nxbig" data-a="t-msgnew"><span aria-hidden="true">💬</span><b>לכתוב למאמן</b></button><button class="nxbig" data-a="t-jnew"><span aria-hidden="true">✍️</span><b>לכתוב ביומן</b></button></div></div>`}}
 /* the quick signup asks only what we use */
-{const f=tWizard;tWizard=function(e){const h=f(e);return SOLO?h:h.replace(/<button[^>]*data-a="t-obfull"[^>]*>[\s\S]*?<\/button>/,'')}}
+{const f=tWizard;tWizard=function(e){const o=obState();if(e&&TU.nxq&&o.step===1&&!o.full)e=false;const h=f(e);return SOLO?h:h.replace(/<button[^>]*data-a="t-obfull"[^>]*>[\s\S]*?<\/button>/,'')}}
 
 /* ---- journal: a draft that survives, and "more" folded ---- */
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.jw&&TU.jw){clearTimeout(TU.jdt);TU.jdt=setTimeout(jDraftKeep,250)}});
@@ -6914,6 +6922,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.j
 
 /* ---- actions ---- */
 Object.assign(TA,{
+ 't-nxplan':()=>{TU.ob=null;TU.nxq=true;obState().step=1;T.view='tprofile';tSave();scrollTo(0,0)},
  't-jmore':()=>{const o=TU.jw;if(!o)return;['k','f'].forEach(x=>{const el=$('#jw'+x);if(el)o[x]=el.value});o.more=true;setTimeout(()=>{const n=$('#jwn');if(n)n.focus()},40)},
  't-rsvp':d=>{const was=T.rsvp[d.id];T.rsvp[d.id]=was===d.v?undefined:d.v;if(!T.rsvp[d.id])delete T.rsvp[d.id];tSave();nxSyncSoon();
   if(d.v==='no'&&was!=='no'){setTimeout(()=>nxToast('לכתוב למאמן למה?',()=>{TU.mk='absent';TU.mtxt='לא מגיע לאימון של '+(nxDay(nxScheds().find(s=>s.id===d.id)||{})||'')+', כי ';UI.sheet='t-msg';render()},'לכתוב'),60)}},
